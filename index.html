@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BUPENA XI - Search</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7fb;font-family:Arial}
+.header{background:linear-gradient(135deg,#ff3b30,#ff7a00);color:#fff;padding:28px 20px 18px;text-align:center;border-radius:0 0 28px 28px}
+.header h1{margin:0;font-size:36px;letter-spacing:2px}.header p{margin:6px 0 0;opacity:.95;font-size:13px}
+.search-box{background:#fff;border-radius:14px;display:flex;align-items:center;padding:4px 12px;margin:16px 16px 0;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+.search-box span{font-size:18px}.search-box input{border:none;outline:none;padding:12px 8px;width:100%;font-size:15px}
+.search-box button{border:none;background:#eee;padding:8px 10px;border-radius:10px}
+.wrap{padding:16px}
+.card{background:#fff;border-radius:20px;overflow:hidden;margin-bottom:14px;box-shadow:0 4px 15px rgba(0,0,0,.07)}
+.card-top{padding:16px;display:flex;align-items:center;gap:12px}
+.icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff}
+.eko{background:linear-gradient(135deg,#ffb800,#ff7a00)}.indo{background:linear-gradient(135deg,#2196f3,#00bcd4)}.eng{background:linear-gradient(135deg,#9c27b0,#e91e63)}.fis{background:linear-gradient(135deg,#00c853,#00bfa5)}
+.card-top h3{margin:0}.card-top p{margin:3px 0 0;color:#888;font-size:12px}
+.card button{width:100%;border:none;padding:13px;font-weight:bold;color:#fff}
+.eko-btn{background:#ff7a00}.indo-btn{background:#2196f3}.eng-btn{background:#e91e63}.fis-btn{background:#00bfa5}
+.page{display:none;padding:16px}.page.show{display:block}
+.back{background:#222;color:#fff;border:none;padding:12px;border-radius:12px;width:100%;font-weight:bold}
+.box{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;border-left:5px solid #ff3b30;line-height:1.6;font-size:14px}
+.box b{color:#ff3b30}
+.no{ text-align:center;color:#888;padding:20px;display:none}
+.footer{text-align:center;color:#aaa;font-size:11px;padding:15px}
+</style></head>
+<body>
+<div class="header"><h1>BUPENA</h1><p>SMA / MA Kelas XI • Kurikulum Merdeka</p></div>
+
+<div id="home" class="page show">
+<div class="search-box"><span>🔍</span><input id="cariHome" oninput="cariHome()" placeholder="Cari buku... contoh: Fisika, Ekonomi"><button onclick="document.getElementById('cariHome').value='';cariHome()">✖</button></div>
+<div class="wrap" id="listBuku">
+<div class="card" data-cari="ekonomi eko"><div class="card-top"><div class="icon eko">📊</div><div><h3>Ekonomi</h3><p>Kelas XI • 6 Bab</p></div></div><button class="eko-btn" onclick="buka('eko')">BUKA MATERI →</button></div>
+<div class="card" data-cari="bahasa indonesia indo"><div class="card-top"><div class="icon indo">📚</div><div><h3>Bahasa Indonesia</h3><p>Kelas XI • 5 Bab</p></div></div><button class="indo-btn" onclick="buka('indo')">BUKA MATERI →</button></div>
+<div class="card" data-cari="english inggris eng"><div class="card-top"><div class="icon eng">🇬🇧</div><div><h3>English</h3><p>Grade XI • 5 Unit</p></div></div><button class="eng-btn" onclick="buka('eng')">BUKA MATERI →</button></div>
+<div class="card" data-cari="fisika fis"><div class="card-top"><div class="icon fis">⚛️</div><div><h3>Fisika</h3><p>Kelas XI • 6 Bab</p></div></div><button class="fis-btn" onclick="buka('fis')">BUKA MATERI →</button></div>
+</div>
+<div id="noHome" class="no">😢 Nggak ketemu, Bang! Coba kata lain.</div>
+<div class="footer">Programmed By : Bang Afri @2026</div>
+</div>
+
+<div id="book" class="page">
+<button class="back" onclick="kembali()">← KEMBALI</button>
+<h2 id="judul" style="margin:16px 0 12px"></h2>
+<div class="search-box" style="margin:0 0 14px"><span>🔍</span><input id="cariBab" oninput="cariBab()" placeholder="Cari bab... contoh: Inflasi, Kalor"><button onclick="document.getElementById('cariBab').value='';cariBab()">✖</button></div>
+<div id="isi"></div><div id="noBab" class="no">😢 Bab nggak ketemu, Bang!</div>
+</div>
+
+<script>
+var DATA={
+eko:{t:"📊 EKONOMI - Kelas XI",bab:[
+["Bab 1: Badan Usaha & Koperasi","BUMN punya negara (PLN, Pertamina), BUMS punya swasta. Koperasi usaha bareng, asas kekeluargaan."],
+["Bab 2: Pendapatan Nasional","GDP, GNP, Pendapatan Per Kapita = GDP / jumlah penduduk."],
+["Bab 3: Ketenagakerjaan","Pengangguran: musiman, friksional, struktural, konjungtural. Solusi: buka lapangan kerja."],
+["Bab 4: Inflasi","Inflasi = harga naik terus. Contoh gorengan 1000 jadi 2000. Atasi: BI naikin suku bunga."],
+["Bab 5: APBN, APBD & Pajak","APBN = dompet negara. Pajak = iuran wajib buat bangun jalan, sekolah."],
+["Bab 6: Pertumbuhan Ekonomi","Pertumbuhan = GDP naik. Faktor: modal, tenaga kerja, teknologi."]]},
+indo:{t:"📚 BAHASA INDONESIA - Kelas XI",bab:[
+["Bab 1: Teks Prosedur","Tujuan - Bahan - Langkah. Kata: pertama, kedua, kemudian, terakhir."],
+["Bab 2: Teks Eksplanasi","Pernyataan Umum - Deretan Penjelas - Interpretasi. Contoh: Kenapa banjir?"],
+["Bab 3: Teks Ceramah","Pembuka - Isi - Penutup. Bahasa sopan, persuasif."],
+["Bab 4: Cerpen","Tema, Tokoh, Alur, Latar, Sudut Pandang, Amanat."],
+["Bab 5: Proposal","Latar Belakang - Tujuan - Rencana - Anggaran."]]},
+eng:{t:"🇬🇧 ENGLISH - Grade XI",bab:[
+["Unit 1: Suggestion & Offer","I suggest..., How about...?, Can I help you?"],
+["Unit 2: Opinion & Thought","In my opinion..., I think..., I believe..."],
+["Unit 3: Personal Letter","Heading - Greeting - Body - Closing."],
+["Unit 4: Cause & Effect","Because, Due to, As a result, Therefore."],
+["Unit 5: Analytical Exposition","Thesis - Arguments - Reiteration."]]},
+fis:{t:"⚛️ FISIKA - Kelas XI",bab:[
+["Bab 1: Kinematika Gerak","GLB: v = s/t. GLBB: ada percepatan. Parabola: lempar bola."],
+["Bab 2: Dinamika Gerak","Newton 1, 2: F = m.a, 3: aksi = reaksi."],
+["Bab 3: Usaha & Energi","W = F x s. Energi kinetik karena gerak, potensial karena tinggi."],
+["Bab 4: Fluida","P = F/A. Archimedes: benda di air terasa ringan."],
+["Bab 5: Kalor","Q = m x c x delta T. Besi panas memuai."],
+["Bab 6: Gelombang & Bunyi","Transversal kayak tali, Longitudinal kayak slinki. v = lambda x f."]]}
+};
+var cur="eko";
+function buka(k){cur=k;document.getElementById('home').classList.remove('show');document.getElementById('book').classList.add('show');document.getElementById('judul').innerText=DATA[k].t;document.getElementById('cariBab').value='';renderBab('');window.scrollTo(0,0);}
+function renderBab(q){var h="";var n=0;DATA[cur].bab.forEach(function(b){if((b[0]+b[1]).toLowerCase().includes(q)){h+='<div class="box"><b>'+b[0]+'</b><br>'+b[1]+'</div>';n++}});document.getElementById('isi').innerHTML=h;document.getElementById('noBab').style.display=n==0?'block':'none';}
+function cariBab(){renderBab(document.getElementById('cariBab').value.toLowerCase());}
+function kembali(){document.getElementById('book').classList.remove('show');document.getElementById('home').classList.add('show');}
+function cariHome(){var q=document.getElementById('cariHome').value.toLowerCase();var n=0;document.querySelectorAll('#listBuku .card').forEach(function(c){var show=c.getAttribute('data-cari').includes(q);c.style.display=show?'block':'none';if(show)n++});document.getElementById('noHome').style.display=n==0?'block':'none';}
+</script>
+</body></html>
