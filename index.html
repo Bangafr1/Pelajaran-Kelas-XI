@@ -6,7 +6,7 @@
 <div id="detail" class="detail"><div class="dhead"><h2 id="dTitle"></h2><button id="btnBack">← Kembali ke Menu</button></div><div id="dBody" style="padding:10px"></div></div>
 <div id="ai"><div class="aibox"><div class="ahead"><img src="shakira.jpg"><div><b>SHAKIRA AI 💖</b></div><button id="settingBtn" style="margin-left:auto;background:rgba(255,255,255,.25);border:0;color:#fff;padding:6px 9px;border-radius:50%">⚙️</button><button id="closeAI" style="background:rgba(255,255,255,.25);border:0;color:#fff;padding:6px 10px;border-radius:50%">✕</button></div>
 <div class="keybox" id="keybox"><b>Gemini Key (Opsional):</b><br><input id="geminiKey" type="password" placeholder="Paste Key di sini..."><button id="saveGeminiBtn">💾 Simpan</button> <button id="clearGeminiBtn" style="background:#fee2e2;color:#991b1b">Hapus</button><div id="keyInfo" style="margin-top:6px;color:#166534;font-weight:700"></div></div>
-<div class="achat" id="chat"><div class="msg">Halo! Aku Shakira AI 💖<br><br>Tanya aja apa yang kamu bingung!</div><span class="chip" data-q="Apa itu inflasi?">Apa itu inflasi?</span><span class="chip" data-q="Jelaskan BUMN, BUMS, BUMD">BUMN BUMS BUMD</span><span class="chip" data-q="Rumus GLBB">Rumus GLBB</span><span class="chip" data-q="Apa itu mol kimia?">Mol Kimia</span></div><div class="ainput"><input id="q" placeholder="Tanya apa aja..."><button id="sendBtn">Kirim</button></div></div></div>
+<div class="achat" id="chat"><div class="msg">Halo! Aku Shakira AI 💖<br><br>Tanya aja apa yang kamu bingung!<br><br>Soal hitung-hitungan kayak 1+2, 12x5, 2x+5=15 langsung aku hitungin kok!</div><span class="chip" data-q="1+2">1+2 = ?</span><span class="chip" data-q="2x + 5 = 15, berapa x?">2x+5=15</span><span class="chip" data-q="Apa itu inflasi?">Apa itu inflasi?</span><span class="chip" data-q="Apa itu mol kimia?">Mol Kimia</span></div><div class="ainput"><input id="q" placeholder="Tanya apa aja... contoh: 1+2 atau Apa itu inflasi?"><button id="sendBtn">Kirim</button></div></div></div>
 <script>
 var B=function(t,ps){var s="<div class=box><h4>"+t+"</h4>";ps.forEach(function(p){s+="<p>"+p+"</p>";});return s+"</div>";};
 var M=function(t){return "<span class=merah>"+t+"</span>";};
@@ -146,6 +146,35 @@ document.getElementById('ai').onclick=function(e){if(e.target.id==='ai')this.cla
 document.getElementById('settingBtn').onclick=function(){var kb=document.getElementById('keybox'); kb.classList.toggle('show'); if(kb.classList.contains('show')){var g=localStorage.getItem('gemini_key')||""; if(g)document.getElementById('geminiKey').value=g; document.getElementById('keyInfo').textContent=g?'✅ Key tersimpan':'Belum ada Key.';}};
 document.getElementById('saveGeminiBtn').onclick=function(){var k=document.getElementById('geminiKey').value.trim(); if(k.length<10){alert('Key-nya kependekan, cek lagi');return;} localStorage.setItem('gemini_key',k); document.getElementById('keyInfo').textContent='✅ Tersimpan!'; alert('Berhasil tersimpan!');};
 document.getElementById('clearGeminiBtn').onclick=function(){localStorage.removeItem('gemini_key'); document.getElementById('geminiKey').value=''; document.getElementById('keyInfo').textContent='Key dihapus.';};
+function fmt(n){ if(!isFinite(n)) return n; if(Math.abs(n-Math.round(n))<0.000001) return Math.round(n); return Math.round(n*100)/100; }
+function calcMath(q){
+var raw=q.trim();
+var s=raw.toLowerCase().replace(/berapa|hitung|hasil|tolong|jawab|berapa\?/g,'').replace(/x/g,'*').replace(/×/g,'*').replace(/÷/g,'/').replace(/:/g,'/').replace(/,/g,'.').replace(/\s+/g,'').replace(/=$/,'');
+if(s.includes('=')){
+var parts=s.split('=');
+if(parts.length===2 && parts[1]!=='' && !parts[0].includes('*')===false){}
+// Persamaan linear 1 variabel: ax + b = c  contoh 2*+5=15, 3*-7=8
+var m=parts[0].match(/^([\-]?\d*\.?\d*)\*?([a-z])(([\+\-]\d*\.?\d*)?)$/);
+if(m && parts[1]!=='' && !isNaN(parseFloat(parts[1]))){
+var a=parseFloat(m[1]===''||m[1]==='-'? (m[1]==='-'? -1:1):m[1]); var b=parseFloat(m[3]||0); var c=parseFloat(parts[1]); var v=(c-b)/a; var varName=m[2];
+return raw+" \n\nCara:\n"+raw+"\n"+a+varName+" = "+c+" - ("+b+")\n"+a+varName+" = "+fmt(c-b)+"\n"+varName+" = "+fmt(c-b)+" / "+a+"\n\n✅ Jawabannya: "+varName+" = "+fmt(v);
+}
+}
+if(/^[0-9\.\+\-\*\/\(\)\%\^]+$/.test(s) && /[\+\-\*\/\%]/.test(s) && s.length>=3 && s.length<30){
+try{
+var expr=s.replace(/%/g,'/100').replace(/\^/g,'**');
+if(!/^[0-9\.\+\-\*\/\(\)\s]+$/.test(expr)) return null;
+var hasil=Function('"use strict";return ('+expr+')')();
+if(!isFinite(hasil)) return null;
+return raw+" \n\nCara:\n"+raw+" = "+fmt(hasil)+"\n\n✅ Jawabannya: "+fmt(hasil);
+}catch(e){ return null; }
+}
+if(raw.toLowerCase().match(/(\d+)%\s*dari\s*(\d+)/)){
+var mm=raw.toLowerCase().match(/(\d+)%\s*dari\s*(\d+)/); var p=parseFloat(mm[1]); var total=parseFloat(mm[2]); var h=p/100*total;
+return raw+"\n\nCara:\n"+p+"% dari "+total+" = "+p+"/100 x "+total+" = "+fmt(h)+"\n\n✅ Jawabannya: "+fmt(h);
+}
+return null;
+}
 function offline(q){
 var s=q.toLowerCase();
 if(s.includes('inflasi'))return "INFLASI:\nInflasi adalah kenaikan harga umum & terus menerus.\n• Ringan: <10%\n• Sedang: 10-30%\n• Berat: 30-100%\n• Hiper: >100%\n• Demand Pull: permintaan > penawaran.\n• Cost Push: biaya produksi naik (BBM, upah).";
@@ -177,9 +206,9 @@ if(s.includes('ujian')||s.includes('sering keluar'))return "SOAL SERING KELUAR U
 if(s.includes('soal'))return "CONTOH SOAL:\n1. BUMN adalah... Jawab: milik negara ✅\n2. Massa 10g, Mr=20, mol = 0,5 mol ✅\n3. GLB v=10, t=5, s = 50 m ✅";
 return null;
 }
-function isErrorText(t){ if(!t) return true; var x=t.trim(); if(x.startsWith('{') && (x.includes('"status"')||x.includes('"error"'))) return true; if(x.toLowerCase().includes('isn\'t on the classic api')||x.toLowerCase().includes('not_found')) return true; if(x.length<10) return true; return false; }
+function isErrorText(t){ if(!t) return true; var x=t.trim().toLowerCase(); if(x.startsWith('{') && (x.includes('"status"')||x.includes('"error"'))) return true; if(x.includes('free limit reached')||x.includes('isn\'t on the classic api')||x.includes('pollinations')||x.includes('get unlimited')||x.includes('not_found')) return true; if(x.length<10) return true; return false; }
 async function askMetaAI(val){
-var prompt="Kamu adalah Shakira AI, guru SMA Kelas XI yang ramah. Jawab bahasa Indonesia mudah dipahami anak SMA, kasih penjelasan lengkap, poin penting, contoh soal jika diminta. Jawab hanya sesuai pertanyaan, jangan ngawur, jangan tampilkan kode JSON. Pertanyaan: "+val;
+var prompt="Kamu adalah Shakira AI, guru SMA Kelas XI yang ramah. Jawab bahasa Indonesia mudah dipahami anak SMA, kasih penjelasan lengkap, poin penting, contoh soal jika diminta. Jawab hanya sesuai pertanyaan, jangan ngawur, jangan tampilkan kode JSON, jangan tampilkan link. Pertanyaan: "+val;
 var res=await fetch("https://text.pollinations.ai/"+encodeURIComponent(prompt));
 var txt=await res.text(); if(isErrorText(txt)) throw new Error('meta_error'); return txt;
 }
@@ -196,15 +225,17 @@ var data=await res.json(); if(data.error) throw new Error(data.error.message); v
 throw lastErr||new Error('gemini_error');
 }
 async function send(){var inp=document.getElementById('q'); var val=inp.value.trim(); if(!val)return; var chat=document.getElementById('chat'); chat.innerHTML+='<div class="msg me">'+val+'</div>'; inp.value=''; var id='L'+Date.now(); chat.innerHTML+='<div class=msg id="'+id+'">Shakira lagi mikir... 💭</div>'; chat.scrollTop=chat.scrollHeight;
+var hitung=calcMath(val);
+if(hitung){document.getElementById(id).innerHTML=hitung.replace(/\n/g,'<br>'); chat.scrollTop=chat.scrollHeight; return;}
 var cepat=offline(val);
 if(cepat){document.getElementById(id).innerHTML=cepat.replace(/\n/g,'<br>'); chat.scrollTop=chat.scrollHeight; return;}
 try{
 var jawaban="";
-if(localStorage.getItem('gemini_key')){ try{ jawaban=await askGemini(val); }catch(e){ jawaban=await askMetaAI(val); } }
+if(localStorage.getItem('gemini_key')){ try{ jawaban=await askGemini(val); }catch(e){ try{ jawaban=await askMetaAI(val); }catch(e2){ throw e2; } } }
 else { jawaban=await askMetaAI(val); }
 if(isErrorText(jawaban)) throw new Error('bad');
 document.getElementById(id).innerHTML=jawaban.replace(/\n/g,'<br>');
-}catch(e){document.getElementById(id).innerHTML='Maaf, lagi sibuk. Coba tanya dengan kata kunci materi ya, contoh:<br>• "Apa itu inflasi?"<br>• "Rumus GLBB"<br>• "Jelaskan BUMN"<br>• "Apa itu mol kimia?"';}
+}catch(e){document.getElementById(id).innerHTML='Maaf, AI-nya lagi istirahat sebentar. Coba lagi 10 detik lagi ya, atau tanya dengan kata kunci materi, contoh:<br>• "Apa itu inflasi?"<br>• "Rumus GLBB"<br>• "Jelaskan BUMN"<br>• "1+2"';}
 chat.scrollTop=chat.scrollHeight;}
 document.getElementById('sendBtn').onclick=send;
 document.getElementById('q').onkeypress=function(e){if(e.key==='Enter')send();};
