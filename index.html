@@ -2,291 +2,349 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width,initial-scale=1">
-<title>BUPENA XI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BUPENA XI - Lengkap</title>
 <style>
-*{box-sizing:border-box;
-font-family:Arial;margin:0;padding:0}
+*{box-sizing:border-box;font-family:Arial;margin:0;padding:0}
 body{background:#eef2ff}
-.header{
-background:linear-gradient(90deg,#ff5722,#ff9800);
-color:#fff;text-align:center;
-padding:8px;border-radius:0 0 18px 18px}
+.header{background:linear-gradient(90deg,#ff5722,#ff9800);color:#fff;text-align:center;padding:8px;border-radius:0 0 18px 18px}
 .header h1{letter-spacing:8px}
 .header p{font-size:10px}
-.shakira{
-background:#fce7f3;
-margin:6px 8px 0;padding:10px;
-border-radius:14px;display:flex;
-gap:10px;align-items:center;
-border:1px solid #f9a8d4;
-cursor:pointer;overflow:hidden}
-.shakira img{
-width:48px;height:48px;
-border-radius:50%;object-fit:cover}
-.grid{
-display:grid;
-grid-template-columns:1fr 1fr 1fr;
-gap:6px;padding:8px}
-.card{
-background:#fff;border-radius:12px;
-text-align:center;
-box-shadow:0 2px 6px rgba(0,0,0,.1);
-cursor:pointer;overflow:hidden}
+.shakira{background:#fce7f3;margin:6px 8px 0;padding:10px;border-radius:14px;display:flex;gap:10px;align-items:center;border:1px solid #f9a8d4;cursor:pointer;overflow:hidden}
+.shakira img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px}
+.card{background:#fff;border-radius:12px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.1);cursor:pointer;overflow:hidden}
 .card div{padding:8px 2px}
 .card .ic{font-size:22px}
 .card b{font-size:11px}
 .card small{font-size:9px;color:#888}
-.card button{
-width:100%;border:0;color:#fff;
-font-weight:800;padding:7px;cursor:pointer}
+.card button{width:100%;border:0;color:#fff;font-weight:800;padding:7px;cursor:pointer}
 .footer{text-align:center;padding:8px;font-size:12px}
-.wa{
-background:#22c55e;color:#fff;
-padding:6px 14px;border-radius:20px;
-display:inline-block;font-weight:700}
-.detail{
-display:none;position:fixed;inset:0;
-background:#eef2ff;z-index:50;
-overflow-y:auto;padding-bottom:20px}
+.wa{background:#22c55e;color:#fff;padding:6px 14px;border-radius:20px;display:inline-block;font-weight:700}
+.detail{display:none;position:fixed;inset:0;background:#eef2ff;z-index:50;overflow-y:auto;padding-bottom:20px}
 .detail.show{display:block}
-.dhead{
-background:linear-gradient(90deg,#ff5722,#ff9800);
-color:#fff;padding:12px;
-text-align:center;position:sticky;top:0}
-.dhead button{
-background:#fff;border:0;
-padding:7px 14px;border-radius:15px;
-font-weight:700;margin-top:6px}
-.box{
-background:#fff;margin:10px;
-border-radius:12px;padding:12px}
-.box h4{color:#ea580c;margin-bottom:6px}
-.box p{
-font-size:14px;line-height:1.65;
-margin:5px 0}
+.dhead{background:linear-gradient(90deg,#ff5722,#ff9800);color:#fff;padding:12px;text-align:center;position:sticky;top:0}
+.dhead button{background:#fff;border:0;padding:7px 14px;border-radius:15px;font-weight:700;margin-top:6px;cursor:pointer}
+.box{background:#fff;margin:10px;border-radius:12px;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.box h4{color:#ea580c;margin-bottom:6px;border-bottom:1px solid #ffedd5;padding-bottom:4px}
+.box p{font-size:13.5px;line-height:1.65;margin:6px 0}
 .merah{color:#e11d48;font-weight:800}
 .hijau{color:#006400;font-weight:800}
-#ai{
-position:fixed;inset:0;
-background:rgba(0,0,0,.6);
-z-index:99;display:none;align-items:flex-end}
+#ai{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;display:none;align-items:flex-end}
 #ai.open{display:flex}
-.aibox{
-background:#fff;width:100%;
-height:88vh;
-border-radius:20px 20px 0 0;
-display:flex;flex-direction:column}
-.ahead{
-background:linear-gradient(90deg,#0082fb,#be185d);
-color:#fff;padding:10px;
-display:flex;gap:10px;align-items:center}
-.ahead img{
-width:42px;height:42px;
-border-radius:50%;object-fit:cover}
-.achat{
-flex:1;padding:12px;
-overflow-y:auto;background:#fdf2f8}
-.msg{
-max-width:88%;padding:10px;
-border-radius:14px;margin-bottom:8px;
-font-size:14px;line-height:1.55;
-white-space:pre-wrap;background:#fff}
+.aibox{background:#fff;width:100%;height:88vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column}
+.ahead{background:linear-gradient(90deg,#0082fb,#be185d);color:#fff;padding:10px;display:flex;gap:10px;align-items:center}
+.ahead img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.achat{flex:1;padding:12px;overflow-y:auto;background:#fdf2f8}
+.msg{max-width:88%;padding:10px;border-radius:14px;margin-bottom:8px;font-size:14px;line-height:1.55;white-space:pre-wrap;background:#fff}
 .me{background:#be185d;color:#fff;margin-left:auto}
-.me img{
-width:100%;border-radius:10px;
-margin-bottom:6px;display:block}
+.me img{width:100%;border-radius:10px;margin-bottom:6px;display:block}
 .ainput{display:flex;padding:10px;gap:8px}
-.ainput input{
-flex:1;padding:11px;
-border-radius:20px;border:1px solid #ddd}
-.ainput button{
-background:#be185d;color:#fff;border:0;
-padding:11px 16px;border-radius:20px;
-font-weight:700}
-.chip{
-background:#fce7f3;color:#be185d;
-padding:6px 10px;border-radius:20px;
-font-size:12px;display:inline-block;
-margin:3px;cursor:pointer}
-.keybox{
-display:none;background:#fff3cd;
-padding:10px;font-size:12px;
-border-bottom:2px solid #f59e0b}
+.ainput input{flex:1;padding:11px;border-radius:20px;border:1px solid #ddd}
+.ainput button{background:#be185d;color:#fff;border:0;padding:11px 16px;border-radius:20px;font-weight:700;cursor:pointer}
+.chip{background:#fce7f3;color:#be185d;padding:6px 10px;border-radius:20px;font-size:12px;display:inline-block;margin:3px;cursor:pointer}
+.keybox{display:none;background:#fff3cd;padding:10px;font-size:12px;border-bottom:2px solid #f59e0b}
 .keybox.show{display:block}
-.keybox textarea{
-width:100%;padding:9px;
-border-radius:10px;
-border:1px solid #ddd;
-margin-top:6px;min-height:70px}
-.keybox button{
-background:#111;color:#fff;border:0;
-padding:8px 12px;border-radius:10px;
-font-weight:700;margin-top:6px}
-.judul-shakira{
-color:#FF0000!important;
-font-size:18px!important;
-font-weight:900!important;display:block}
-.tanya-wrap{
-display:block;overflow:hidden;
-white-space:nowrap;width:100%;margin-top:3px}
-.tanya-shakira{
-color:#29B6F6!important;
-font-size:16px!important;
-font-weight:900!important;
-display:inline-block;
-animation:geserKanan 10s linear infinite}
-@keyframes geserKanan{
-0%{transform:translateX(-100%)}
-100%{transform:translateX(100%)}}
-.panah-keren{
-margin-left:auto;
-background:linear-gradient(135deg,#ff1744,#ff9100,#ffea00)!important;
-color:#fff!important;
-width:48px!important;height:48px!important;
-border-radius:50%!important;
-display:flex!important;
-align-items:center!important;
-justify-content:center!important;
-font-size:22px!important;
-font-weight:900!important;flex-shrink:0;
-animation:panahKeren 1s infinite!important}
-@keyframes panahKeren{
-0%,100%{transform:translateX(0) scale(1)}
-50%{transform:translateX(4px) scale(1.12)}}
-.avatar-wrap{
-position:relative;
-width:48px;height:48px;flex-shrink:0}
-.avatar-wrap img{
-width:48px!important;height:48px!important;
-border-radius:50%!important;
-object-fit:cover!important;
-border:3px solid #ec4899!important}
-.love{
-position:absolute;font-size:13px;
-animation:loveTerbang 2s infinite;
-z-index:3;pointer-events:none}
-.love.l1{top:-8px;right:-2px}
-.love.l2{top:-4px;left:-4px;font-size:10px;animation-delay:.6s}
-.love.l3{bottom:-2px;right:-6px;font-size:11px;animation-delay:1.1s}
-@keyframes loveTerbang{
-0%{transform:translateY(0) scale(.7);opacity:0}
-30%{opacity:1}
-100%{transform:translateY(-22px) scale(1.3);opacity:0}}
-.avatar-wrap.kecil{width:42px;height:42px}
-.avatar-wrap.kecil img{
-width:42px!important;height:42px!important}
-.imgPrev{
-display:none;padding:0 10px 8px;background:#fff}
-.imgPrev img{
-max-width:130px;max-height:130px;
-border-radius:12px;border:1px solid #ddd;
-display:block}
-.imgPrev button{
-background:#fee2e2;color:#991b1b;border:0;
-padding:6px 11px;border-radius:20px;
-font-size:12px;font-weight:800;margin-top:5px}
+.keybox textarea{width:100%;padding:9px;border-radius:10px;border:1px solid #ddd;margin-top:6px;min-height:70px}
+.keybox button{background:#111;color:#fff;border:0;padding:8px 12px;border-radius:10px;font-weight:700;margin-top:6px;margin-right:4px;cursor:pointer}
+.test-res{margin-top:8px;padding:8px;border-radius:8px;background:#fff;border:1px solid #e5e7eb;font-size:11.5px;line-height:1.5;max-height:120px;overflow-y:auto;white-space:pre-line}
+.judul-shakira{color:#FF0000!important;font-size:18px!important;font-weight:900!important;display:block}
+.tanya-wrap{display:block;overflow:hidden;white-space:nowrap;width:100%;margin-top:3px}
+.tanya-shakira{color:#29B6F6!important;font-size:16px!important;font-weight:900!important;letter-spacing:0.5px;display:inline-block;text-shadow:0 1px 0 #fff,0 0 4px #B3E5FC;animation:geserKanan 10s linear infinite}
+@keyframes geserKanan{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.panah-keren{margin-left:auto;background:linear-gradient(135deg,#ff1744,#ff9100,#ffea00)!important;color:#fff!important;width:48px!important;height:48px!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:22px!important;font-weight:900!important;flex-shrink:0;animation:panahKeren 1s infinite!important}
+@keyframes panahKeren{0%,100%{transform:translateX(0) scale(1)}50%{transform:translateX(4px) scale(1.12)}}
+.avatar-wrap{position:relative;width:48px;height:48px;flex-shrink:0}
+.avatar-wrap img{width:48px!important;height:48px!important;border-radius:50%!important;object-fit:cover!important;border:3px solid #ec4899!important}
+.love{position:absolute;font-size:13px;animation:loveTerbang 2s infinite;z-index:3;pointer-events:none}
+.love.l1{top:-8px;right:-2px}.love.l2{top:-4px;left:-4px;font-size:10px;animation-delay:.6s}.love.l3{bottom:-2px;right:-6px;font-size:11px;animation-delay:1.1s}
+@keyframes loveTerbang{0%{transform:translateY(0) scale(.7);opacity:0}30%{opacity:1}100%{transform:translateY(-22px) scale(1.3);opacity:0}}
+.avatar-wrap.kecil{width:42px;height:42px}.avatar-wrap.kecil img{width:42px!important;height:42px!important}
+.imgPrev{display:none;padding:0 10px 8px;background:#fff}
+.imgPrev img{max-width:130px;max-height:130px;border-radius:12px;border:1px solid #ddd;display:block}
+.imgPrev button{background:#fee2e2;color:#991b1b;border:0;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:800;margin-top:5px}
 .typing{display:flex;align-items:center;gap:6px}
-.typing .pen{
-font-size:22px;display:inline-block;
-animation:menulis .6s infinite alternate}
-@keyframes menulis{
-0%{transform:rotate(-8deg)}
-100%{transform:rotate(10deg) translateY(-3px)}}
-.typing .dot{
-width:8px;height:8px;
-background:#be185d;border-radius:50%;
-display:inline-block;animation:loncat 1s infinite}
-.typing .dot.d2{animation-delay:.2s}
-.typing .dot.d3{animation-delay:.4s}
-@keyframes loncat{
-0%,100%{transform:translateY(0);opacity:.4}
-50%{transform:translateY(-6px);opacity:1}}
+.typing .pen{font-size:22px;display:inline-block;animation:menulis 0.6s infinite alternate}
+@keyframes menulis{0%{transform:rotate(-8deg) translateY(0)}100%{transform:rotate(10deg) translateY(-3px)}}
+.typing .dot{width:8px;height:8px;background:#be185d;border-radius:50%;display:inline-block;animation:loncat 1s infinite}
+.typing .dot.d2{animation-delay:0.2s}.typing .dot.d3{animation-delay:0.4s}
+@keyframes loncat{0%,100%{transform:translateY(0);opacity:0.4}50%{transform:translateY(-6px);opacity:1}}
 </style>
 </head>
 <body>
 <div class="header">
-<h1>BUPENA</h1>
-<p>Buku Pendamping Siswa • SMA / MA Kelas XI</p>
-<p>Kurikulum Merdeka • Rangkuman Komplit</p>
+  <h1>BUPENA</h1>
+  <p>Buku Pendamping Siswa • SMA / MA Kelas XI</p>
+  <p>Kurikulum Merdeka • Materi Lengkap Multi-Sumber</p>
 </div>
-<button id="shakiraBtn" class="shakira"
-style="width:calc(100% - 16px);text-align:left">
-<div class="avatar-wrap">
-<img src="shakira.jpg">
-<span class="love l1">💖</span>
-<span class="love l2">💗</span>
-<span class="love l3">💕</span>
-</div>
-<span style="flex:1;min-width:0">
-<b class="judul-shakira">SHAKIRA AI</b>
-<span class="tanya-wrap">
-<b class="tanya-shakira">Tanya Shakira sekarang</b>
-</span>
-</span>
-<span class="panah-keren">➜</span>
+
+<button id="shakiraBtn" class="shakira" style="width:calc(100% - 16px);text-align:left">
+  <div class="avatar-wrap">
+    <img src="shakira.jpg" alt="Shakira AI">
+    <span class="love l1">💖</span><span class="love l2">💗</span><span class="love l3">💕</span>
+  </div>
+  <span style="flex:1;min-width:0">
+    <b class="judul-shakira">SHAKIRA AI</b>
+    <span class="tanya-wrap"><b class="tanya-shakira">Tanya Shakira sekarang</b></span>
+  </span>
+  <span class="panah-keren">➜</span>
 </button>
+
 <div class="grid" id="grid"></div>
+
 <div class="footer">
-<div class="wa">💬 Contact Support : 085886601086</div>
-<p>Created by : <b style="color:#e11d48">Bang Afri @2026</b></p>
+  <div class="wa">💬 Contact Support : 085886601086</div>
+  <p>Created by : <b style="color:#e11d48">Bang Afri @2026</b></p>
 </div>
+
 <div id="detail" class="detail">
-<div class="dhead">
-<h2 id="dTitle"></h2>
-<button id="btnBack">← Kembali ke Menu</button>
+  <div class="dhead">
+    <h2 id="dTitle"></h2>
+    <button id="btnBack">← Kembali ke Menu</button>
+  </div>
+  <div id="dBody" style="padding:10px"></div>
 </div>
-<div id="dBody" style="padding:10px"></div>
+
+<div id="ai">
+  <div class="aibox">
+    <div class="ahead">
+      <div class="avatar-wrap kecil">
+        <img src="shakira.jpg" alt="Shakira">
+        <span class="love l1">💖</span><span class="love l2">💗</span><span class="love l3">💕</span>
+      </div>
+      <div><b>SHAKIRA AI 💖</b><br><small id="adminTrigger">Asisten Digital kamu</small></div>
+      <button id="closeAI" style="margin-left:auto;background:rgba(255,255,255,.25);border:0;color:#fff;padding:6px 10px;border-radius:50%;cursor:pointer">✕</button>
+    </div>
+    <div class="keybox" id="keybox">
+      <b>🔐 Mode Admin - Multi Gemini Key (Rahasia):</b><br>
+      <small>1 baris = 1 Key. Fallback otomatis jika kuota habis.</small>
+      <textarea id="geminiKey" placeholder="Paste Key 1 di baris 1&#10;Paste Key 2 di baris 2"></textarea>
+      <button id="saveGeminiBtn">💾 Simpan Semua Key</button>
+      <button id="testGeminiBtn" style="background:#0284c7">🔍 Tes Koneksi Key</button>
+      <button id="clearGeminiBtn" style="background:#fee2e2;color:#991b1b">Hapus Semua</button>
+      <button id="hideGeminiBtn" style="background:#666">Tutup</button>
+      <div id="keyInfo" style="margin-top:6px;color:#166534;font-weight:700"></div>
+      <div id="testResult" class="test-res" style="display:none"></div>
+    </div>
+    <div class="achat" id="chat">
+      <div class="msg">Halo bestie! Aku Shakira AI 💖 Tanya materi BUPENA XI, rumus, atau upload foto soal ya!</div>
+      <span class="chip" data-q="Apa itu inflasi dan bagaimana cara mengatasinya?">Apa itu inflasi?</span>
+      <span class="chip" data-q="Jelaskan hukum Newton 1, 2, dan 3 beserta contohnya">Hukum Newton</span>
+      <span class="chip" data-q="2x + 5 = 15, berapa x?">2x+5=15</span>
+      <span class="chip" data-q="Cara belajar efektif biar tidak mengantuk">Biar Ga Ngantuk</span>
+    </div>
+    <div class="ainput">
+      <button id="photoBtn" style="background:#f3f4f6;color:#111;font-size:20px;padding:10px 12px">📷</button>
+      <input type="file" id="fileInput" accept="image/*" style="display:none">
+      <input id="q" placeholder="Tanya apa aja...">
+      <button id="sendBtn">Kirim</button>
+    </div>
+    <div class="imgPrev" id="imgPrev">
+      <img id="imgThumb" alt="Preview">
+      <button id="removeImgBtn">Hapus Foto</button>
+    </div>
+  </div>
 </div>
-<div id="ai"><div class="aibox">
-<div class="ahead">
-<div class="avatar-wrap kecil">
-<img src="shakira.jpg">
-<span class="love l1">💖</span>
-<span class="love l2">💗</span>
-<span class="love l3">💕</span>
-</div>
-<div><b>SHAKIRA AI 💖</b><br>
-<small>Asisten Digital kamu</small></div>
-<button id="closeAI"
-style="margin-left:auto;background:rgba(255,255,255,.25);border:0;color:#fff;padding:6px 10px;border-radius:50%">✕</button>
-</div>
-<div class="keybox" id="keybox">
-<b>🔐 Mode Admin - Multi Gemini Key:</b><br>
-<small>1 baris = 1 Key. Shakira coba Key 1 dulu, kalau habis pindah ke Key 2, dst.</small>
-<textarea id="geminiKey"
-placeholder="Paste Key 1 di baris 1"></textarea>
-<button id="saveGeminiBtn">💾 Simpan Semua Key</button>
-<button id="showGeminiBtn" style="background:#2563eb">👁️ Lihat Key</button>
-<button id="clearGeminiBtn"
-style="background:#fee2e2;color:#991b1b">Hapus Semua</button>
-<button id="hideGeminiBtn" style="background:#666">Tutup</button>
-<div id="keyInfo"
-style="margin-top:6px;color:#166534;font-weight:700"></div>
-</div>
-<div class="achat" id="chat">
-<div class="msg">Halo bestie! Aku Shakira AI 💖<br><br>
-Aku Asisten Digital kamu, teman curhat + teman belajar yang paling setia.<br>
-Tanya aja apa yang kamu bingung, mau pelajaran, mau curhat, mau nanya soal foto, gas semua!</div>
-<span class="chip" data-q="Apa itu inflasi?">Apa itu inflasi?</span>
-<span class="chip" data-q="Bagaimana cara mengatasi mimisan?">Cara Atasi Mimisan</span>
-<span class="chip" data-q="2x + 5 = 15, berapa x?">2x+5=15</span>
-<span class="chip" data-q="Cara belajar biar ga ngantuk">Biar Ga Ngantuk</span>
-</div>
-<div class="ainput">
-<button id="photoBtn"
-style="background:#f3f4f6;color:#111;font-size:20px;padding:10px 12px">📷</button>
-<input type="file" id="fileInput" accept="image/*" style="display:none">
-<input id="q" placeholder="Tanya apa aja...">
-<button id="sendBtn">Kirim</button>
-</div>
-<div class="imgPrev" id="imgPrev">
-<img id="imgThumb">
-<button id="removeImgBtn">Hapus Foto</button>
-</div>
-</div></div>
-<script src="materi.js"></script>
-<script src="app.js"></script>
+
+<script>
+var B = function(t, ps){
+  var s = "<div class='box'><h4>" + t + "</h4>";
+  ps.forEach(function(p){ s += "<p>" + p + "</p>"; });
+  return s + "</div>";
+};
+var M = function(t){ return "<span class='merah'>" + t + "</span>"; };
+var H = function(t){ return "<span class='hijau'>" + t + "</span>"; };
+
+var DATA = {
+  ekonomi: { t: "📊 BUPENA Ekonomi", c: "6 Bab Lengkap", w: "#ff9800", isi: B("Bab 1: Badan Usaha", [M("BUMN/BUMS/BUMD/Koperasi") + " : klasifikasi kepemilikan modal, tujuan, dan mekanisme pembagian hasil."]) + B("Bab 2: Pendapatan Nasional", [H("GDP vs GNP") + " : wilayah vs kewarganegaraan; NNP, NNI, dan pendapatan per kapita."]) + B("Bab 3: Pertumbuhan & Pembangunan", [M("Pertumbuhan") + " : kenaikan PDB riil; pembangunan mencakup IPM dan pemerataan."]) + B("Bab 4: Ketenagakerjaan", [M("Pengangguran") + " : terbuka, terselubung, struktural, siklikal, friksional, musiman."]) + B("Bab 5: Inflasi", [M("IHK") + " : demand pull, cost push, imported inflation; dampak ke kreditur/debitur."]) + B("Bab 6: Moneter & Fiskal", [H("Kebijakan") + " : BI (suku bunga, GWM, OPT) & Pemerintah (APBN, pajak); ekspansif vs kontraktif."]) },
+  fisika: { t: "⚛️ BUPENA Fisika", c: "6 Bab Lengkap", w: "#009688", isi: B("Bab 1: Gerak Lurus", [H("GLB & GLBB") + " : s=v·t, vt=v0+a·t, s=v0·t+½a·t², vt²=v0²+2·a·s."]) + B("Bab 2: Parabola & Melingkar", [H("Rumus") + " : vx konstan, vy=v0sinθ-gt, as=v²/r."]) + B("Bab 3: Hukum Newton", [M("Hukum I-III") + " : ΣF=0, ΣF=m·a, aksi=-reaksi."]) + B("Bab 4: Usaha & Energi", [H("Rumus") + " : W=F·s·cosθ, EK=½mv², EP=mgh, P=W/t."]) + B("Bab 5: Momentum & Impuls", [H("Tumbukan") + " : p=mv, I=FΔt, e=1/0."]) + B("Bab 6: Fluida", [H("Fluida") + " : Ph=ρgh, Pascal, Archimedes, Kontinuitas, Bernoulli."]) },
+  kimia: { t: "🧪 BUPENA Kimia", c: "8 Bab Lengkap", w: "#ff5722", isi: B("Bab 1: Struktur Atom", [M("Model & Partikel") + " : isotop, isobar, isoton."]) + B("Bab 2: SPU", [H("Keperiodikan") + " : jari-jari, energi ionisasi, keelektronegatifan."]) + B("Bab 3: Ikatan Kimia", [M("Jenis") + " : ion, kovalen, logam, hidrogen."]) + B("Bab 4: Elektrolit", [M("Daya Hantar") + " : kuat, lemah, non-elektrolit."]) + B("Bab 5: Redoks", [H("Biloks") + " : oksidasi naik, reduksi turun."]) + B("Bab 6: Stoikiometri", [H("Mol") + " : n=m/Mr=V/22,4=M·V."]) + B("Bab 7: Termokimia", [M("Kalor & Hess") + " : eksoterm (ΔH<0), endoterm (ΔH>0)."]) + B("Bab 8: Laju & Kesetimbangan", [H("Le Chatelier") + " : pergeseran kesetimbangan."]) },
+  matematika: { t: "🔢 BUPENA Matematika", c: "6 Bab Lengkap", w: "#f5a623", isi: B("Bab 1: Fungsi", [H("Komposisi & Invers") + " : (f∘g)(x)=f(g(x))."]) + B("Bab 2: Lingkaran", [H("Persamaan") + " : (x-a)²+(y-b)²=r²."]) + B("Bab 3: Statistika", [H("Ukuran") + " : mean, median, modus, kuartil, simpangan baku."]) + B("Bab 4: Peluang", [H("Rumus") + " : P(A)=n(A)/n(S), komplemen, bebas."]) + B("Bab 5: Polinomial", [H("Teorema") + " : sisa P(k) & faktor."]) + B("Bab 6: Matriks", [H("Ordo 2×2") + " : det=ad-bc, invers."]) },
+  indonesia: { t: "📚 BUPENA Indonesia", c: "5 Bab Lengkap", w: "#2196f3", isi: B("Bab 1: Argumentasi", [M("Struktur") + " : pendahuluan, argumen, simpulan."]) + B("Bab 2: Cerpen", [M("Unsur") + " : intrinsik & ekstrinsik."]) + B("Bab 3: Negosiasi", [M("Tahap") + " : pengajuan, penawaran, persetujuan."]) + B("Bab 4: Biografi", [M("Ciri") + " : tokoh, peristiwa penting, reorientasi."]) + B("Bab 5: Karya Ilmiah", [H("Kaedah") + " : objektif, baku, kutipan & daftar pustaka."]) },
+  english: { t: "🇬🇧 BUPENA English", c: "5 Unit Lengkap", w: "#e91e63", isi: B("Unit 1: Opinion", [M("Phrases") + " : opinion, agreement, suggestion."]) + B("Unit 2: Narrative", [H("Tense") + " : Simple Past, orientation-complication-resolution."]) + B("Unit 3: Analytical", [M("Structure") + " : thesis, arguments, reiteration."]) + B("Unit 4: Hortatory", [M("Structure") + " : thesis, arguments, recommendation."]) + B("Unit 5: Song", [M("Devices") + " : metaphor, simile, personification."]) },
+  biologi: { t: "🧬 BUPENA Biologi", c: "6 Bab Lengkap", w: "#4caf50", isi: B("Bab 1: Sel", [M("Organel") + " : nukleus, mitokondria, ribosom, kloroplas."]) + B("Bab 2: Jaringan", [H("Pengangkut") + " : xilem & floem."]) + B("Bab 3: Gerak", [M("Sendi") + " : engsel, peluru, putar, pelana."]) + B("Bab 4: Darah", [M("Komponen") + " : jantung, eritrosit, leukosit, trombosit."]) + B("Bab 5: Pencernaan", [H("Enzim") + " : amilase, pepsin, lipase; alveolus."]) + B("Bab 6: Ekskresi", [M("Ginjal") + " : nefron (filtrasi, reabsorpsi, augmentasi)."]) },
+  pancasila: { t: "🇮🇩 BUPENA Pancasila", c: "6 Bab Lengkap", w: "#e53935", isi: B("Bab 1-6", [M("Pancasila, UUD 1945, HAM, Bhinneka, Demokrasi, Hak & Kewajiban") + " : keseimbangan hak dan kewajiban warga negara."]) },
+  arab: { t: "🕌 BUPENA Arab", c: "5 Bab Lengkap", w: "#009688", isi: B("Bab 1-5", [M("Nahwu & Sharaf") + " : Isim/Fi'il/Harf, Mubtada-Khobar, Dhomir, Madhi/Mudhori, Adad."]) },
+  pai: { t: "☪️ BUPENA PAI", c: "6 Bab Lengkap", w: "#2e7d32", isi: B("Bab 1-6", [M("Akidah, Fiqih, Akhlak & Sejarah") + " : Rukun Iman, Kitab/Rasul, Hari Akhir, Muamalah, Peradaban Islam."]) },
+  pjok: { t: "⚽ BUPENA PJOK", c: "5 Bab Lengkap", w: "#1976d2", isi: B("Bab 1-5", [H("Olahraga & Kebugaran") + " : bola besar/kecil, atletik, senam, daya tahan."]) },
+  bk: { t: "💬 BUPENA BK", c: "5 Bab Lengkap", w: "#7b1fa2", isi: B("Bab 1-5", [M("Pengembangan Diri") + " : konsep diri, Pomodoro, stres, karir, anti-bullying."]) },
+  sejarah: { t: "🏛️ BUPENA Sejarah", c: "5 Bab Lengkap", w: "#795548", isi: B("Bab 1-5", [M("Sejarah Indonesia") + " : Islamisasi, kerajaan, VOC, perlawanan, Sumpah Pemuda."]) },
+  pkwu: { t: "💡 BUPENA PKWU", c: "5 Bab Lengkap", w: "#ff8f00", isi: B("Bab 1-5", [H("Kewirausahaan") + " : peluang, produksi, budidaya, BEP, 4P."]) },
+  seni: { t: "🎨 BUPENA Seni", c: "5 Bab Lengkap", w: "#d81b60", isi: B("Bab 1-5", [M("Seni & Desain") + " : rupa, musik, tari, teater, prinsip desain."]) },
+  geografi: { t: "🌍 BUPENA Geografi", c: "6 Bab Lengkap", w: "#388e3c", isi: B("Bab 1-6", [M("Geografi") + " : Wallace/Weber, SDA, mitigasi, bencana, peta, penduduk."]) },
+  sosiologi: { t: "👥 BUPENA Sosiologi", c: "6 Bab Lengkap", w: "#6a1b9a", isi: B("Bab 1-6", [M("Sosiologi") + " : kelompok, interaksi, konflik, stratifikasi, lembaga, penyimpangan."]) },
+  informatika: { t: "💻 BUPENA Informatika", c: "6 Bab Lengkap", w: "#0288d1", isi: B("Bab 1-6", [H("Informatika") + " : komputasional, sistem komputer, jaringan, algoritma, data, keamanan siber."]) },
+  rumusfisika: { t: "📐 Rumus Fisika", c: "Rumus Kilat", w: "#7c4dff", isi: B("Rumus Kilat Fisika XI", [H("GLB/GLBB, Newton, Usaha, Momentum, Fluida") + " : ringkasan rumus inti."]) },
+  rumusmatematika: { t: "🧮 Rumus Matematika", c: "Rumus Kilat", w: "#0d47a1", isi: B("Rumus Kilat Matematika XI", [H("Lingkaran, Peluang, Sisa, Matriks") + " : ringkasan rumus inti."]) },
+  rumuskimia: { t: "⚗️ Rumus Kimia", c: "Rumus Kilat", w: "#ec407a", isi: B("Rumus Kilat Kimia XI", [H("Mol, STP, Pengenceran, Termokimia") + " : ringkasan rumus inti."]) }
+};
+
+var icons = { ekonomi:"📊",indonesia:"📚",english:"🇬🇧",fisika:"⚛️",kimia:"🧪",matematika:"🔢",pancasila:"🇮🇩",biologi:"🧬",arab:"🕌",pai:"☪️",pjok:"⚽",bk:"💬",sejarah:"🏛️",pkwu:"💡",seni:"🎨",geografi:"🌍",sosiologi:"👥",informatika:"💻",rumusfisika:"📐",rumusmatematika:"🧮",rumuskimia:"⚗️" };
+
+var grid = document.getElementById("grid");
+Object.keys(DATA).forEach(function(k){
+  var d = DATA[k];
+  var el = document.createElement("div");
+  el.className = "card";
+  el.innerHTML = "<div><div class='ic'>" + icons[k] + "</div><b>" + d.t.replace(/^[^\s]+\s/,"") + "</b><br><small>" + d.c + "</small></div><button style='background:" + d.w + "'>BUKA →</button>";
+  el.onclick = function(){
+    document.getElementById("dTitle").textContent = d.t;
+    document.getElementById("dBody").innerHTML = d.isi;
+    document.getElementById("detail").classList.add("show");
+    window.scrollTo(0,0);
+  };
+  grid.appendChild(el);
+});
+
+document.getElementById("btnBack").onclick = function(){ document.getElementById("detail").classList.remove("show"); };
+document.getElementById("shakiraBtn").onclick = function(){ document.getElementById("ai").classList.add("open"); };
+document.getElementById("closeAI").onclick = function(){ document.getElementById("ai").classList.remove("open"); };
+document.getElementById("ai").onclick = function(e){ if(e.target.id === "ai") this.classList.remove("open"); };
+
+var adminClicks = 0;
+document.getElementById("adminTrigger").onclick = function(){
+  adminClicks++;
+  if(adminClicks >= 3){
+    adminClicks = 0;
+    document.getElementById("geminiKey").value = getKeys().join("\n");
+    document.getElementById("keybox").classList.add("show");
+  }
+};
+function parseKeysFromText(raw){
+  return (raw || "").split(/[\n,]+/).map(function(x){ return x.trim(); }).filter(function(x){ return x.length > 10; });
+}
+function getKeys(){
+  var raw = localStorage.getItem("gemini_keys") || localStorage.getItem("gemini_key") || "";
+  return parseKeysFromText(raw);
+}
+document.getElementById("saveGeminiBtn").onclick = function(){
+  var arr = parseKeysFromText(document.getElementById("geminiKey").value);
+  if(!arr.length){ alert("Key belum valid."); return; }
+  localStorage.setItem("gemini_keys", arr.join("\n"));
+  document.getElementById("keyInfo").textContent = "Tersimpan " + arr.length + " Key.";
+};
+document.getElementById("clearGeminiBtn").onclick = function(){
+  localStorage.removeItem("gemini_keys");
+  localStorage.removeItem("gemini_key");
+  document.getElementById("geminiKey").value = "";
+  document.getElementById("keyInfo").textContent = "Semua Key dihapus.";
+  document.getElementById("testResult").style.display = "none";
+};
+document.getElementById("hideGeminiBtn").onclick = function(){ document.getElementById("keybox").classList.remove("show"); };
+
+document.getElementById("testGeminiBtn").onclick = async function(){
+  var keys = parseKeysFromText(document.getElementById("geminiKey").value);
+  if(!keys.length) keys = getKeys();
+  var resBox = document.getElementById("testResult");
+  resBox.style.display = "block";
+  if(!keys.length){
+    resBox.textContent = "❌ Tidak ada API Key untuk dites.";
+    return;
+  }
+  resBox.textContent = "⏳ Menguji " + keys.length + " Key...";
+  var lines = [];
+  for(var i = 0; i < keys.length; i++){
+    var k = keys[i];
+    var masked = k.slice(0, 6) + "..." + k.slice(-4);
+    try{
+      var resp = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(k));
+      if(resp.ok){
+        lines.push("Key #" + (i+1) + " (" + masked + "): ✅ Aktif");
+      }else if(resp.status === 429){
+        lines.push("Key #" + (i+1) + " (" + masked + "): ⚠️ Kuota Habis / Rate Limit (429)");
+      }else if(resp.status === 400 || resp.status === 403){
+        lines.push("Key #" + (i+1) + " (" + masked + "): ❌ Invalid / Ditolak (" + resp.status + ")");
+      }else{
+        lines.push("Key #" + (i+1) + " (" + masked + "): ⚠️ Status " + resp.status);
+      }
+    }catch(err){
+      lines.push("Key #" + (i+1) + " (" + masked + "): 🌐 Gagal jaringan / CORS");
+    }
+  }
+  resBox.textContent = lines.join("\n");
+};
+
+var selectedImageBase64 = "", selectedImageMime = "";
+document.getElementById("photoBtn").onclick = function(){ document.getElementById("fileInput").click(); };
+document.getElementById("fileInput").onchange = function(e){
+  var file = e.target.files[0];
+  if(!file) return;
+  selectedImageMime = file.type || "image/jpeg";
+  var reader = new FileReader();
+  reader.onload = function(){
+    selectedImageBase64 = reader.result.split(",")[1];
+    document.getElementById("imgThumb").src = reader.result;
+    document.getElementById("imgPrev").style.display = "block";
+  };
+  reader.readAsDataURL(file);
+};
+document.getElementById("removeImgBtn").onclick = function(){
+  selectedImageBase64 = ""; selectedImageMime = "";
+  document.getElementById("fileInput").value = "";
+  document.getElementById("imgPrev").style.display = "none";
+};
+
+function appendMsg(text, isMe, imgSrc){
+  var chat = document.getElementById("chat");
+  var div = document.createElement("div");
+  div.className = "msg" + (isMe ? " me" : "");
+  if(imgSrc){
+    var im = document.createElement("img");
+    im.src = imgSrc;
+    div.appendChild(im);
+  }
+  div.appendChild(document.createTextNode(text));
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+  return div;
+}
+
+async function askGemini(promptText){
+  var keys = getKeys();
+  if(!keys.length) return "API Key Gemini belum diatur. Ketuk 'Asisten Digital kamu' 3x untuk membuka Mode Admin.";
+  var parts = [{ text: "Jawab dalam bahasa Indonesia yang jelas dan ringkas untuk siswa SMA kelas XI: " + promptText }];
+  if(selectedImageBase64){
+    parts.push({ inline_data: { mime_type: selectedImageMime, data: selectedImageBase64 } });
+  }
+  for(var i = 0; i < keys.length; i++){
+    try{
+      var res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(keys[i]), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: parts }] })
+      });
+      var data = await res.json();
+      if(res.ok && data.candidates && data.candidates[0]){
+        return data.candidates[0].content.parts.map(function(p){ return p.text || ""; }).join("");
+      }
+    }catch(err){}
+  }
+  return "Semua API Key gagal merespons. Periksa kuota atau koneksi internet.";
+}
+
+async function sendQuestion(text){
+  var q = (text || document.getElementById("q").value).trim();
+  var prevSrc = selectedImageBase64 ? document.getElementById("imgThumb").src : "";
+  if(!q && !selectedImageBase64) return;
+  appendMsg(q || "[Foto soal]", true, prevSrc);
+  document.getElementById("q").value = "";
+  var typing = document.createElement("div");
+  typing.className = "msg typing";
+  typing.innerHTML = "<span class='pen'>✏️</span><span class='dot'></span><span class='dot d2'></span><span class='dot d3'></span>";
+  var chat = document.getElementById("chat");
+  chat.appendChild(typing);
+  chat.scrollTop = chat.scrollHeight;
+  var reply = await askGemini(q || "Jelaskan isi foto ini.");
+  typing.remove();
+  appendMsg(reply, false);
+  document.getElementById("removeImgBtn").click();
+}
+
+document.getElementById("sendBtn").onclick = function(){ sendQuestion(); };
+document.getElementById("q").onkeydown = function(e){ if(e.key === "Enter") sendQuestion(); };
+document.querySelectorAll(".chip").forEach(function(ch){
+  ch.onclick = function(){ sendQuestion(ch.getAttribute("data-q")); };
+});
+</script>
 </body>
 </html>
