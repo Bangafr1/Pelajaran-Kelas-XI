@@ -539,3 +539,429 @@ M("Bela Negara")+": Bukan hanya perang! Belajar sungguh-sungguh, taat hukum, jag
 M("Pajak")+": Iuran wajib untuk negara, dipakai untuk pembangunan: jalan, sekolah, rumah sakit, gaji guru, bansos. Jenis: PPh, PPN, PBB, Bea Cukai.",
 H("Trik")+": Hak=Dapat. Kewajiban=Lakukan. Bela negara=Pasal 27 Ayat 3 + Pasal 30. Pajak=Pasal 23A."
 ])},
+arab:{t:"🕌 BUPENA Arab",
+c:"5 Bab • Komplit",w:"#009688",isi:
+B("Bab 1: Isim, Fiil, Harf — Komplit",[
+M("Isim")+": Kata benda / nama. Contoh: كتاب (buku), مدرسة (sekolah), محمد. Ciri: bisa pakai ال, bisa tanwin, bisa didahului huruf jar.",
+M("Fiil")+": Kata kerja. Contoh: كتب (telah menulis), يقرأ (sedang membaca), ادرس (belajarlah!). Berubah sesuai waktu & pelaku.",
+M("Harf")+": Kata sambung, tidak punya arti sendiri. Contoh: في (di), إلى (ke), من (dari), على (di atas).",
+M("Isim")+": Mudzakkar (laki-laki, ولد) & Muannats (perempuan, بنت, biasanya akhiran ة). Mufrad (1), Mutsanna (2, akhiran ان), Jama' (banyak).",
+M("Fiil")+": Madhi (lampau), Mudhori (sekarang/akan), Amr (perintah).",
+H("Trik")+": Bisa dikasih ال → Isim. Bisa dikasih 'sudah/sedang/akan' → Fiil. Ga bisa sendiri → Harf."
+])
++B("Bab 2: Mubtada & Khobar — Komplit",[
+M("Jumlah Ismiyyah")+": Kalimat yang dimulai Isim. Terdiri dari Mubtada + Khobar. Contoh: محمد طالب (Muhammad adalah pelajar).",
+M("Mubtada")+": Subjek. Selalu marfu' (dhommah). Contoh: الكتاب جديد → الكتاب = mubtada.",
+M("Khobar")+": Predikat. Juga marfu'. Contoh: الكتاب جديد → جديد = khobar (baru).",
+M("Syarat")+": Mubtada biasanya ma'rifat (pakai ال / nama), Khobar biasanya nakirah. Contoh: هذا كتاب → هذا mubtada, كتاب khobar.",
+M("Khobar Mufrad")+": 1 kata. Contoh: الله أكبر.",
+M("Khobar Jumlah")+": Berupa kalimat. Contoh: محمد أبوه عالم.",
+M("Khobar Syibhu Jumlah")+": Berupa jar + majrur / zharf. Contoh: الكتاب على الطاولة.",
+H("Trik")+": Cari dulu mubtada (siapa/apanya), baru khobar (bagaimana/di mana/apa). Kalau dimulai Isim, pasti Jumlah Ismiyyah."
+])
++B("Bab 3: Dhomir — Komplit",[
+M("Dhomir")+": Kata ganti. Menggantikan Isim biar ga diulang-ulang.",
+M("Munfashil")+": Berdiri sendiri: أنا=saya, نحن=kami, أنتَ=kamu (lk), أنتِ=kamu (pr), أنتما=kalian berdua, أنتم=kalian (lk), أنتن=kalian (pr), هو=dia (lk), هي=dia (pr), هما=mereka berdua, هم=mereka (lk), هن=mereka (pr).",
+M("Muttashil")+": Nempel di akhir. Contoh: كتابي (bukuku), كتابك (bukumu), كتابه (bukunya).",
+M("Mustatir")+": Tersembunyi. Contoh: أقرأ (saya membaca) — أنا tersembunyi di dalam fiil.",
+M("Contoh")+": أنا طالب (Saya pelajar). هو معلم (Dia guru lk). هي معلمة (Dia guru pr). نحن مسلمون (Kami muslim).",
+H("Hafalan")+": Ana-Anta-Anti-Huwa-Hiya-Nahnu = Saya-Kamu lk-Kamu pr-Dia lk-Dia pr-Kami. 6 yang paling sering keluar."
+])
++B("Bab 4: Madhi & Mudhori — Komplit",[
+M("Madhi")+": Lampau, sudah terjadi. Pola: فَعَلَ. Contoh: كَتَبَ (telah menulis), قَرَأَ, ذَهَبَ. Ciri: harakat akhir fathah untuk huwa.",
+M("Tashrif Madhi")+": هو كتب, هي كتبت, أنت كتبت, أنا كتبت, نحن كتبنا, هم كتبوا, هن كتبن.",
+M("Mudhori")+": Sekarang/akan. Ciri: ada huruf mudhoro'ah di depan: أ / ن / ي / ت (anaitu). Contoh: يَكْتُبُ.",
+M("Tashrif Mudhori")+": هو يكتب, هي تكتب, أنت تكتب, أنا أكتب, نحن نكتب, هم يكتبون, هن يكتبن.",
+M("Amr")+": Perintah. Contoh: اكتب (tulislah!), اقرأ (bacalah!), اذهب (pergilah!).",
+M("Nahyi")+": Larangan, pakai لا + Mudhori. Contoh: لا تكتب (jangan menulis!).",
+H("Trik")+": Madhi=sudah. Mudhori=ada أ ن ي ت di depan. Amr=perintah. Nahyi=لا + Mudhori."
+])
++B("Bab 5: Angka & Waktu — Komplit",[
+M("Angka 1-10")+": ١ واحد, ٢ اثنان, ٣ ثلاثة, ٤ أربعة, ٥ خمسة, ٦ ستة, ٧ سبعة, ٨ ثمانية, ٩ تسعة, ١٠ عشرة.",
+M("Angka 11-20")+": ١١ أحد عشر, ١٢ اثنا عشر, ١٣ ثلاثة عشر, ١٤ أربعة عشر, ١٥ خمسة عشر, ٢٠ عشرون.",
+M("Puluhan")+": ٢٠ عشرون, ٣٠ ثلاثون, ٤٠ أربعون, ٥٠ خمسون, ٦٠ ستون, ٧٠ سبعون, ٨٠ ثمانون, ٩٠ تسعون, ١٠٠ مائة.",
+M("Hari")+": الأحد (Ahad), الاثنين (Senin), الثلاثاء (Selasa), الأربعاء (Rabu), الخميس (Kamis), الجمعة (Jumat), السبت (Sabtu).",
+M("Waktu")+": صباحا (pagi), نهارا (siang), ليلا (malam), اليوم (hari ini), غدا (besok), أمس (kemarin).",
+M("Kata Tanya")+": من (siapa), ماذا (apa), أين (di mana), متى (kapan), لماذا (mengapa), كيف (bagaimana), كم (berapa).",
+H("Trik")+": Angka 1-2 mengikuti mudzakkar/muannats. Angka 3-10 kebalikannya: bendanya mudzakkar, angkanya muannats (pakai ة)."
+])},
+pai:{t:"☪️ BUPENA PAI",
+c:"6 Bab • Komplit",w:"#2e7d32",isi:
+B("Bab 1: Iman — Komplit",[
+M("Rukun Iman")+": 6: 1) Allah, 2) Malaikat, 3) Kitab, 4) Rasul, 5) Hari Akhir, 6) Qadha & Qadar. Iman = percaya di hati, diucapkan lisan, diamalkan perbuatan.",
+M("Iman kepada Allah")+": Percaya Allah ada, Esa, tidak ada sekutu, Maha Sempurna, punya Asmaul Husna. Bukti: alam teratur, Al-Qur'an.",
+M("Iman kepada Malaikat")+": Dicipta dari cahaya, taat, tidak makan/minum, tidak berjenis kelamin. 10 wajib: Jibril (wahyu), Mikail (rezeki/hujan), Israfil (sangkakala), Izrail (cabut nyawa), Munkar-Nakir (tanya kubur), Raqib-Atid (catat amal), Malik (neraka), Ridwan (surga).",
+M("Qadha & Qadar")+": Qadha=ketetapan Allah. Qadar=perwujudan ketetapan. Ada yang tidak bisa diubah (jenis kelamin, ajal) dan yang bisa diusahakan (rezeki, ilmu) lewat ikhtiar + doa + tawakal.",
+H("Trik")+": Rukun Iman 6, Rukun Islam 5. Jangan ketuker."
+])
++B("Bab 2: Kitab & Rasul — Komplit",[
+M("Kitab")+": Taurat (Musa), Zabur (Daud), Injil (Isa), Al-Qur'an (Muhammad). Al-Qur'an penyempurna & penjaga kitab sebelumnya, dijamin keasliannya.",
+M("Ulul Azmi")+": 5 yang ketabahan luar biasa: Nuh, Ibrahim, Musa, Isa, Muhammad SAW.",
+M("Sifat Rasul")+": Shiddiq (jujur), Amanah (dapat dipercaya), Tabligh (menyampaikan), Fathanah (cerdas). Lawannya: Kadzib, Khianat, Kitman, Baladah.",
+M("Nabi vs Rasul")+": Nabi terima wahyu untuk dirinya, Rasul terima wahyu untuk disampaikan ke umat. Semua Rasul pasti Nabi, tidak semua Nabi adalah Rasul. Nabi 124.000, Rasul 313, wajib diketahui 25."
+])
++B("Bab 3: Hari Akhir — Komplit",[
+M("Hari Akhir")+": Kiamat Sugra (kecil: kematian, bencana) & Kubra (besar: hancur semesta). Tanda: Dajjal, Ya'juj Ma'juj, turunnya Isa, terbit matahari dari barat.",
+M("Barzakh")+": Alam kubur, antara dunia & akhirat. Ada nikmat/azab kubur, ditanya Munkar-Nakir.",
+M("Hisab & Jaza")+": Yaumul Hisab: perhitungan amal, ditimbang di Mizan. Yaumul Jaza: pembalasan (surga/neraka). Syafaat: pertolongan Nabi Muhammad.",
+M("Hikmah")+": Sadar hidup sementara, semangat beramal, takut dosa, sabar menghadapi musibah."
+])
++B("Bab 4: Akhlak — Komplit",[
+M("Terpuji")+": Jujur, amanah, sabar, syukur, tawadhu (rendah hati), pemaaf, tolong-menolong, hormat orang tua & guru, disiplin.",
+M("Tercela")+": Bohong, sombong (takabur), riya (pamer), hasad (iri), ghibah (gosip), namimah (adu domba), kikir, boros, durhaka.",
+M("Kepada Allah")+": Iman, ibadah, syukur, tawakal, ikhlas.",
+M("Kepada Orang Tua")+": Birrul walidain (berbakti), tidak membentak, mendoakan, membantu. Ridha Allah tergantung ridha orang tua.",
+M("Kepada Sesama")+": Jujur, tolong-menolong, tidak menyakiti, menghormati perbedaan."
+])
++B("Bab 5: Shalat & Puasa — Komplit",[
+M("Shalat")+": Subuh 2, Dzuhur 4, Ashar 4, Maghrib 3, Isya 4. Total 17 rakaat. Syarat: Islam, baligh, berakal, suci, tutup aurat, menghadap kiblat, masuk waktu, niat. Rukun: niat, takbiratul ihram, berdiri, baca Al-Fatihah, ruku, sujud, duduk, tahiyat, salam, tertib. Batal: hadas, najis, bicara sengaja, tertawa, makan/minum.",
+M("Puasa")+": Wajib Ramadhan, sunnah Senin-Kamis, Ayyamul Bidh, Arafah, Syawal. Batal: makan/minum sengaja, muntah sengaja, haid/nifas, murtad, berhubungan siang hari. Hikmah: takwa, empati, sehat, disiplin.",
+M("Zakat")+": Fitrah (akhir Ramadhan, 2,5 kg makanan pokok) & Mal (harta sudah nisab & haul 1 tahun, 2,5%). Penerima: 8 asnaf (fakir, miskin, amil, muallaf, riqab, gharimin, fisabilillah, ibnu sabil).",
+M("Haji")+": Rukun Islam ke-5, wajib bagi yang mampu. Rukun: ihram, wukuf di Arafah, thawaf, sa'i, tahallul, tertib."
+])
++B("Bab 6: Sejarah Islam — Komplit",[
+M("Sejarah")+": Lahir Nabi 571 M (Tahun Gajah), Wahyu pertama 610 M di Gua Hira (Al-Alaq 1-5), Hijrah 622 M (awal Hijriah), Wafat 632 M.",
+M("Khulafaur Rasyidin")+": Abu Bakar (632-634, perangi murtad, kumpulkan Al-Qur'an), Umar (634-644, perluasan besar, kalender Hijriah), Utsman (644-656, mushaf resmi), Ali (656-661).",
+M("Peradaban")+": Umayyah (Damaskus), Abbasiyah (Baghdad, zaman keemasan ilmu), Ayyubiyah (Shalahuddin), Utsmaniyah (Turki). Ilmuwan: Al-Khawarizmi (aljabar), Ibnu Sina (kedokteran), Al-Ghazali.",
+H("Trik")+": 571 lahir, 610 wahyu, 622 hijrah, 632 wafat."
+])},
+pjok:{t:"⚽ BUPENA PJOK",
+c:"5 Bab • Komplit",w:"#1976d2",isi:
+B("Bab 1: Bola Besar — Komplit",[
+M("Sepak Bola")+": 11 pemain, 2x45 menit, istirahat 15 menit. Teknik: passing, dribbling, shooting, heading, controlling, tackling. Posisi: kiper, bek, gelandang, penyerang. Pelanggaran: handsball, offside, foul → kartu kuning & merah.",
+M("Voli")+": 6 pemain, net putra 2,43 m, putri 2,24 m. Teknik: servis (bawah/atas/jump), passing bawah, passing atas (set up), smash, block, dig. Rally point: 25 poin, 3 set menang.",
+M("Basket")+": 5 pemain, 4x10 menit (FIBA). Teknik: dribbling, passing (chest, bounce, overhead), shooting (lay up, jump shot, free throw), rebound, pivot, block. Nilai: free throw 1, dalam garis 2, luar garis 3. Pelanggaran: travelling, double dribble, 3 detik, 24 detik harus shooting."
+])
++B("Bab 2: Bola Kecil — Komplit",[
+M("Bulu Tangkis")+": Servis, lob (tinggi jauh), dropshot (jatuh dekat net), smash (keras menukik), drive (cepat datar), netting. Lapangan 13,4 x 6,1 m. Poin 21, rally point.",
+M("Tenis Meja")+": Bet, bola kecil, meja 2,74 x 1,525 m. Teknik: forehand, backhand, push, drive, spin (topspin, backspin), smash, servis. Poin 11, deuce kalau 10-10.",
+M("Kasti & Rounders")+": Kasti: memukul bola, lari ke pos. Rounders mirip, ada pemukul & pelambung. Melatih kerjasama & kecepatan."
+])
++B("Bab 3: Atletik — Komplit",[
+M("Lari")+": Sprint 100m (start jongkok), 200m, 400m, 800m (menengah), 1500m+, maraton 42,195 km (daya tahan). Start: jongkok, melayang, berdiri. Finish: dada condong ke depan.",
+M("Lompat")+": Lompat jauh (awalan, tolakan 1 kaki, melayang, mendarat 2 kaki), Lompat tinggi (straddle, flop/Fosbury), Lompat galah.",
+M("Lempar")+": Tolak peluru (tolak, bukan lempar, dari leher), Lempar lembing, Lempar cakram, Lontar martil. Sudut terbaik sekitar 45°.",
+M("Jalan Cepat")+": Satu kaki selalu kontak tanah, lutut lurus saat menapak. Beda dengan lari (ada fase melayang)."
+])
++B("Bab 4: Senam — Komplit",[
+M("Senam Lantai")+": Tanpa alat. Roll depan, roll belakang, kayang, handstand, headstand, cartwheel (meroda), sikap lilin, salto. Prinsip: kelenturan, keseimbangan, kekuatan.",
+M("Senam Irama")+": Dengan iringan musik/hitungan, mengutamakan keindahan & kelenturan. Alat: pita, bola, simpai, gada.",
+M("Senam Ketangkasan")+": Pakai alat: palang, kuda-kuda, gelang-gelang. Melatih keberanian & kekuatan."
+])
++B("Bab 5: Kebugaran — Komplit",[
+M("Kebugaran")+": Kemampuan tubuh melakukan aktivitas tanpa lelah berlebihan. Komponen: 1) Kekuatan (push up), 2) Daya tahan (lari 12 menit), 3) Kecepatan (sprint 50m), 4) Kelenturan (sit & reach), 5) Kelincahan (shuttle run), 6) Keseimbangan (stork stand), 7) Koordinasi, 8) Power (vertical jump).",
+M("Latihan")+": Prinsip: overload (bertahap naik), spesifitas (sesuai tujuan), reversibilitas (kalau berhenti, turun lagi), individual. Pemanasan → inti → pendinginan.",
+M("Gizi & Istirahat")+": Karbohidrat (energi), Protein (otot), Lemak (cadangan), Vitamin & Mineral, Air. Tidur 7-9 jam untuk remaja. Hindari rokok, alkohol, narkoba.",
+M("Penyakit")+": Obesitas (kurangi gula, olahraga), Anemia (makan zat besi), Dehidrasi (minum cukup)."
+])},
+bk:{t:"💬 BUPENA BK",
+c:"5 Bab • Komplit",w:"#7b1fa2",isi:
+B("Bab 1: Konsep Diri — Komplit",[
+M("Konsep Diri")+": Cara kita memandang diri sendiri: siapa aku, apa kelebihan/kekurangan. Terdiri: gambaran diri (fisik), harga diri (apakah aku berharga), ideal diri (ingin jadi apa).",
+M("Harga Diri")+": Tinggi = percaya diri, berani coba, tidak mudah down. Rendah = minder, takut salah, mudah ikut-ikutan. Cara naikkan: kenali kelebihan, fokus proses, bergaul positif, catat prestasi kecil.",
+M("Identitas Remaja")+": Masa mencari jati diri (Erikson: identity vs role confusion). Wajar bingung mau jadi apa. Jangan sampai merusak diri (tawuran, narkoba) hanya biar diterima teman."
+])
++B("Bab 2: Belajar Efektif — Komplit",[
+M("Gaya Belajar")+": Visual (lihat gambar/video, suka catatan warna), Auditori (dengar, suka diskusi/rekam), Kinestetik (praktek, gerak). Kenali gayamu, belajar jadi lebih cepat.",
+M("Teknik")+": Pomodoro: 25 menit fokus, 5 menit istirahat, ulang 4x lalu istirahat panjang 15-30 menit. Active recall: tutup buku, coba jawab dari ingatan. Spaced repetition: ulang hari ke-1, ke-3, ke-7. Feynman: jelaskan ke orang lain dengan bahasa sederhana.",
+M("Manajemen Waktu")+": Buat jadwal, kerjakan yang sulit saat masih segar (pagi), jangan SKS. Jauhi HP: matikan notif, taruh jauh.",
+M("Motivasi")+": Tujuan jelas (mau masuk kuliah apa/kerja apa), reward kecil setelah belajar, lingkungan positif, jangan bandingkan diri terus."
+])
++B("Bab 3: Stres & Emosi — Komplit",[
+M("Stres")+": Reaksi tubuh saat tertekan: pusing, susah tidur, mudah marah, tidak nafsu makan. Penyebab: tugas menumpuk, masalah teman/keluarga, takut ujian. Stres ringan wajar, bahkan bisa bikin semangat. Kalau berlebihan & lama, bahaya.",
+M("Cara Kelola")+": 1) Cerita ke orang dipercaya (guru BK, orang tua), 2) Olahraga, 3) Tarik napas dalam (4 detik tarik, tahan 4, hembus 6), 4) Tulis jurnal, 5) Tidur cukup, 6) Kurangi kafein & begadang, 7) Pecah tugas besar jadi kecil.",
+M("Emosi")+": Kenali emosi: marah, sedih, takut, senang itu normal. Jangan dipendam, jangan dilampiaskan dengan merusak. Teknik: STOP (Stop, Tarik napas, Observasi, Pilih respon).",
+M("Kapan ke Guru BK?")+": Kalau sedih >2 minggu, ada pikiran menyakiti diri, dibully, kecanduan game/HP, masalah keluarga berat. Guru BK itu rahasia."
+])
++B("Bab 4: Karir — Komplit",[
+M("Pilih Karir")+": Pertimbangkan 4: Minat (suka apa), Bakat (jago apa), Kemampuan (nilai apa yang bagus), Peluang (pekerjaan apa yang dibutuhkan). Jangan hanya ikut teman / gaji besar.",
+M("Jalur Setelah SMA")+": 1) Kuliah (universitas, politeknik), 2) Kerja langsung, 3) Wirausaha, 4) Kursus/pelatihan (BLK, kursus komputer, bahasa). Semua mulia.",
+M("Soft Skill")+": Komunikasi, kerjasama, jujur, disiplin, tanggung jawab, manajemen waktu, bisa komputer & bahasa Inggris. Ini yang dicari perusahaan selain nilai.",
+M("Rencana")+": Buat target: 1 tahun, 5 tahun, 10 tahun. Contoh: Tahun ini lulus dengan nilai baik → kuliah jurusan X → magang → kerja/usaha."
+])
++B("Bab 5: Bullying — Komplit",[
+M("Bullying")+": Perundungan berulang & disengaja, ada ketidakseimbangan kekuatan. Bentuk: fisik (pukul), verbal (ejek, hina), sosial (dikucilkan, gosip), cyber (di sosmed, sebar foto, hujat). Bukan bercanda kalau yang dibully sakit hati terus.",
+M("Dampak")+": Korban: minder, takut sekolah, depresi, nilai turun. Pelaku: bisa kena sanksi, hukum, kebiasaan buruk terbawa dewasa. Penonton yang diam juga ikut salah.",
+M("Cara Hadapi")+": 1) Jangan balas kekerasan, 2) Bilang tegas 'Stop, saya tidak suka', 3) Jauhi pelaku, 4) Simpan bukti (screenshot, saksi), 5) Lapor guru BK / orang tua — MELAPOR BUKAN PENGADU, tapi melindungi diri. 6) Cari teman suportif.",
+M("Pergaulan Sehat")+": Pilih teman yang mendukung kebaikan, berani bilang tidak pada ajakan buruk (rokok, tawuran, bolos), saling menghargai."
+])},
+sejarah:{t:"🏛️ BUPENA Sejarah",
+c:"5 Bab • Komplit",w:"#795548",isi:
+B("Bab 1: Masuknya Islam — Komplit",[
+M("Jalur")+": 1) Perdagangan: pedagang Gujarat, Arab, Persia dagang + dakwah, menikah dengan penduduk. 2) Perkawinan: pedagang menikah anak raja, keluarga ikut Islam. 3) Dakwah: Wali Songo di Jawa, ulama di Sumatera. 4) Pesantren/pendidikan. 5) Tasawuf: ajaran damai, mudah diterima. 6) Politik: raja masuk Islam, rakyat ikut.",
+M("Bukti")+": Batu nisan Malik Ibrahim di Gresik (1419, tertua), Masjid Demak, Masjid Kudus (menara mirip candi = akulturasi), catatan Tome Pires.",
+M("Akulturasi")+": Islam masuk tidak menghapus budaya lama, tapi menyatu: wayang dipakai dakwah (Sunan Kalijaga), gamelan, sekaten, masjid beratap tumpang (mirip meru Hindu), kaligrafi."
+])
++B("Bab 2: Kerajaan Islam — Komplit",[
+M("Demak")+": Kerajaan Islam pertama di Jawa (1478-1546), pendiri Raden Patah. Pelabuhan ramai, pusat penyebaran Islam. Peninggalan: Masjid Agung Demak, Soko Guru.",
+M("Aceh")+": Di ujung Sumatera, pusat dagang & ilmu, melawan Portugis. Sultan terkenal: Iskandar Muda (1607-1636, masa keemasan). Peninggalan: Masjid Baiturrahman.",
+M("Mataram Islam")+": Sultan Agung (1613-1645) menyerang VOC di Batavia 2x, menyatukan Jawa, membuat kalender Jawa-Islam. Peninggalan: Masjid Gedhe Kauman, Makam Imogiri.",
+M("Gowa-Tallo")+": Sultan Hasanuddin (Ayam Jantan dari Timur) melawan VOC, kalah lewat Perjanjian Bongaya 1667.",
+M("Ternate & Tidore")+": Kerajaan rempah (cengkeh, pala), rebutan VOC, Portugis, Spanyol."
+])
++B("Bab 3: VOC & Kolonial — Komplit",[
+M("VOC")+": Perusahaan dagang Belanda, berdiri 1602, bermarkas di Batavia. Punya hak: monopoli, punya tentara, cetak uang, buat perjanjian, bangun benteng. Disebut 'negara dalam negara'.",
+M("Monopoli")+": Hanya VOC boleh beli rempah, harga dipatok murah, petani tidak boleh jual ke lain. Pelanggar dihukum / tanaman dimusnahkan (Hongi Tochten di Banda).",
+M("Bangkrut 1799")+": Sebab: korupsi, biaya perang besar, persaingan Inggris & Prancis, pegawai hidup mewah, utang menumpuk. Aset diambil Kerajaan Belanda.",
+M("Tanam Paksa 1830-1870")+": Van den Bosch. Rakyat wajib tanam tanaman ekspor (kopi, tebu, nila) 20% tanah / 66 hari kerja. Akibat: rakyat kelaparan, Belanda untung besar. Dikritik Multatuli (Max Havelaar).",
+M("Politik Etis 1901")+": Balas budi: irigasi, emigrasi (transmigrasi), edukasi (sekolah untuk pribumi). Efek samping: lahir kaum terpelajar yang sadar nasionalisme → pergerakan nasional."
+])
++B("Bab 4: Perlawanan — Komplit",[
+M("Pattimura 1817")+": Thomas Matulessy, melawan Belanda karena monopoli & pajak. Benteng Duurstede direbut. Ditangkap & dihukum gantung.",
+M("Diponegoro 1825-1830")+": Perang Jawa, paling besar & mahal bagi Belanda. Sebab: Belanda buat jalan lewat makam leluhur, pajak, campur urusan keraton. Diponegoro ditangkap dengan tipu muslihat di Magelang, dibuang ke Makassar.",
+M("Imam Bonjol 1821-1837")+": Perang Padri di Sumbar: Padri (ulama) vs Adat → Belanda ikut campur. Imam Bonjol ditangkap & dibuang.",
+M("Cut Nyak Dien")+": Perang Aceh (1873-1904). Setelah suami gugur, lanjut perang gerilya di hutan, ditangkap karena sakit, dibuang ke Sumedang.",
+M("Kartini")+": Perjuangan lewat pendidikan & surat, bukan perang. Buku 'Habis Gelap Terbitlah Terang'."
+])
++B("Bab 5: Pergerakan — Komplit",[
+M("Budi Utomo 20 Mei 1908")+": Organisasi pergerakan pertama, dr. Soetomo, dr. Wahidin. Fokus: pendidikan & kebudayaan. Tanggal ini jadi Hari Kebangkitan Nasional.",
+M("Sarekat Islam")+": Awalnya Sarekat Dagang Islam (1911, Haji Samanhudi) untuk lindungi pedagang pribumi. Jadi organisasi massa besar, dipimpin H.O.S. Tjokroaminoto.",
+M("Indische Partij 1912")+": Douwes Dekker, Suwardi Suryaningrat (Ki Hajar Dewantara), Cipto Mangunkusumo. Pertama yang terang-terangan mau merdeka. Dibubarkan Belanda.",
+M("Sumpah Pemuda 28 Okt 1928")+": Kongres Pemuda II di Jakarta. Isi: 1) Satu tanah air: Indonesia, 2) Satu bangsa: Indonesia, 3) Satu bahasa: Indonesia.",
+M("Pergerakan Lain")+": PNI (Soekarno, 1927), Muhammadiyah (1912, Ahmad Dahlan), NU (1926, Hasyim Asy'ari), Taman Siswa (1922, Ki Hajar Dewantara), Gerakan Wanita, Jong Java.",
+M("Menuju Merdeka")+": Jepang 1942-1945 (romusha), BPUPKI (29 Mei-1 Juni 1945), PPKI (7 Agustus 1945), Bom Hiroshima-Nagasaki Agustus 1945, Proklamasi 17 Agustus 1945."
+])},
+pkwu:{t:"💡 BUPENA PKWU",
+c:"5 Bab • Komplit",w:"#ff8f00",isi:
+B("Bab 1: Wirausaha — Komplit",[
+M("Wirausaha")+": Orang yang berani ambil risiko untuk buat usaha baru yang bernilai. Wira=berani, Usaha=kegiatan. Beda dengan pedagang: pedagang hanya jual-beli, wirausaha menciptakan nilai baru (inovasi).",
+M("Ciri")+": Kreatif & inovatif, Berani ambil risiko terukur, Mandiri & percaya diri, Jujur & tanggung jawab, Pantang menyerah, Bisa lihat peluang, Komunikatif.",
+M("Fungsi")+": Buka lapangan kerja, kurangi pengangguran, tambah pendapatan negara (pajak), majukan ekonomi, ciptakan produk baru.",
+M("Motivasi")+": Ingin bebas, ingin kaya, ingin bantu orang, hobi jadi cuan, tidak suka diperintah."
+])
++B("Bab 2: Ide & Peluang — Komplit",[
+M("Sumber Ide")+": Hobi (suka masak → jual makanan), Masalah sehari-hari (susah cari sarapan → jual sarapan), Tren (apa yang lagi viral), Kebutuhan yang belum terpenuhi, Pengalaman, Media sosial.",
+M("Peluang Bagus")+": Ada yang butuh, belum banyak saingan, modal terjangkau, bisa untung, sesuai kemampuan. Cara cek: tanya teman (apakah mau beli?), survei kecil, lihat kompetitor.",
+M("SWOT")+": Strength (kelebihan dalam), Weakness (kekurangan dalam), Opportunity (peluang luar), Threat (ancaman luar). Contoh: Strength=jago masak, Weakness=modal kecil, Opportunity=banyak anak kos lapar, Threat=banyak warung saingan.",
+M("Validasi")+": Jangan langsung produksi banyak! Coba jual sedikit dulu (pre-order), lihat respon. Kalau laku, baru tambah."
+])
++B("Bab 3: Kerajinan & Rekayasa — Komplit",[
+M("Kerajinan")+": Produk buatan tangan, mengutamakan keindahan & keterampilan. Bahan: kayu, bambu, kain, tanah liat, kertas, limbah. Contoh: tas rajut, pot dari botol bekas, gantungan resin.",
+M("Rekayasa")+": Produk teknologi / tepat guna. Contoh: alat penyiram otomatis, lampu tenaga surya, alat pemotong singkong. Mengutamakan fungsi & teknologi.",
+M("Proses")+": 1) Cari ide, 2) Desain/sketsa, 3) Pilih bahan, 4) Buat prototipe, 5) Uji coba, 6) Perbaiki, 7) Produksi, 8) Kemas, 9) Jual.",
+M("Desain")+": Harus: fungsional (berguna), estetis (indah), aman, nyaman, harga terjangkau. Prinsip: kontras, repetisi, keseimbangan."
+])
++B("Bab 4: Budidaya — Komplit",[
+M("Budidaya")+": Memelihara makhluk hidup untuk diambil hasilnya. Contoh: lele, ayam, tanaman hidroponik, jamur tiram.",
+M("Tahapan")+": 1) Perencanaan (pilih komoditas, modal, pasar), 2) Persiapan (lahan, bibit, pakan, alat), 3) Pemeliharaan (kasih makan, siram, obat, jaga kebersihan), 4) Panen (tepat waktu), 5) Pascapanen (sortir, kemas, simpan), 6) Pemasaran.",
+M("Faktor Berhasil")+": Bibit unggul, pakan/pupuk tepat, air cukup, kebersihan kandang/lahan, pengendalian hama, catatan keuangan.",
+M("Hidroponik")+": Tanam tanpa tanah, pakai air + nutrisi. Kelebihan: hemat lahan, bersih, cepat panen. Cocok untuk kota. Contoh: selada, pakcoy, kangkung."
+])
++B("Bab 5: Pemasaran & Keuangan — Komplit",[
+M("4P")+": 1) Product (kualitas, kemasan, merek), 2) Price (harga: jangan terlalu murah/mahal, hitung modal), 3) Place (dimana jual, online/offline), 4) Promotion (sosmed, diskon, testimoni, endorse).",
+H("Harga Jual")+": Harga Jual = Biaya Produksi + Keuntungan. Biaya: bahan + tenaga + listrik + kemasan + ongkir. Jangan lupa hitung tenaga sendiri!",
+H("Untung")+": Untung = Harga Jual - Biaya Total. Kalau negatif → rugi.",
+H("BEP")+": Titik impas, tidak untung tidak rugi. BEP (unit) = Biaya Tetap / (Harga - Biaya Variabel per unit). Contoh: Biaya tetap 100.000, harga 10.000, biaya variabel 6.000 → BEP = 100.000/4.000 = 25 unit. Harus jual >25 baru untung.",
+M("Promosi")+": Foto produk bagus, video cara pakai, testimoni, giveaway, kolaborasi, live TikTok/IG, WhatsApp Business, marketplace (Shopee, Tokopedia).",
+M("Laporan")+": Catat: pemasukan, pengeluaran, untung/rugi tiap minggu. Ini yang bikin usaha bisa berkembang, bukan cuma feeling."
+])},
+seni:{t:"🎨 BUPENA Seni",
+c:"5 Bab • Komplit",w:"#d81b60",isi:
+B("Bab 1: Seni Rupa — Komplit",[
+M("Unsur")+": Titik, Garis, Bidang, Bentuk, Warna, Tekstur, Ruang, Gelap-Terang.",
+M("Prinsip")+": Kesatuan, Keseimbangan (simetris/asimetris), Irama, Kontras, Gradasi, Proporsi, Keselarasan, Penekanan.",
+M("2D")+": Hanya panjang & lebar. Contoh: lukisan, gambar, poster, batik, fotografi.",
+M("3D")+": Panjang, lebar, tinggi/volume. Contoh: patung, keramik, instalasi, arsitektur. Bisa dilihat dari semua arah.",
+M("Aliran")+": Realisme (mirip asli), Naturalisme (alam), Impresionisme (kesan cahaya), Ekspresionisme (perasaan), Kubisme (geometris, Picasso), Abstrak (tidak mirip nyata), Surealisme (mimpi, Dali), Pop Art (budaya pop).",
+M("Teknik")+": Aquarel (cat air), Plakat (cat tebal), Pointilis (titik-titik), Arsir (garis), Mozaik, Kolase (tempel bahan), Cetak (sablon)."
+])
++B("Bab 2: Seni Musik — Komplit",[
+M("Unsur")+": Melodi (rangkaian nada), Ritme (pola ketukan), Harmoni (paduan nada), Tempo (cepat-lambat: largo lambat, andante sedang, allegro cepat, presto sangat cepat), Dinamika (keras-lembut: piano lembut, forte keras), Timbre (warna suara).",
+M("Tradisional")+": Gamelan (Jawa-Bali), Angklung (Sunda, bambu, digoyang), Sasando (NTT), Tifa (Papua), Kolintang (Sulawesi), Sampek (Kalimantan).",
+M("Modern")+": Gitar, piano, drum, bass, keyboard, biola, saksofon.",
+M("Jenis")+": Tradisional, pop, rock, jazz, dangdut, keroncong, klasik, hip hop. Lagu wajib: Indonesia Raya, Garuda Pancasila. Lagu daerah: Ampar-Ampar Pisang (Kalsel), Bungong Jeumpa (Aceh), Yamko Rambe Yamko (Papua)."
+])
++B("Bab 3: Seni Tari — Komplit",[
+M("Unsur")+": Gerak (wiraga), Iringan (wirama), Rasa (wirasa), Tata rias & busana, Panggung, Properti.",
+M("Jenis")+": Tradisional (Saman Aceh - tepuk kompak, Kecak Bali - cak cak cak, Jaipong Jabar, Piring Minang, Legong Bali, Serimpi Jawa), Kreasi Baru, Modern (breakdance, hip hop), Balet.",
+M("Fungsi")+": Hiburan, upacara/ritual, pendidikan, pergaulan, terapi.",
+M("Saman")+": Dari Aceh, 1 syair, gerakan kompak, tanpa alat musik, hanya tepuk + nyanyi. Sudah diakui UNESCO."
+])
++B("Bab 4: Teater — Komplit",[
+M("Unsur")+": Naskah, Pemain/Aktor, Sutradara (yang mengatur), Penata panggung, Tata cahaya, Tata suara, Kostum, Penonton.",
+M("Jenis")+": Tradisional (Wayang, Ludruk Jatim, Ketoprak Jateng, Randai Sumbar, Lenong Betawi), Modern (drama, musikal), Pantomim (tanpa suara, hanya gerak), Monolog (1 orang).",
+M("Teknik Akting")+": Olah tubuh (gerak), Olah vokal (suara jelas, intonasi), Olah rasa (menghayati emosi), Improvisasi (spontan), Blocking (posisi di panggung).",
+M("Naskah")+": Dialog, Prolog (pembuka), Epilog (penutup), Babak, Adegan."
+])
++B("Bab 5: Desain — Komplit",[
+M("Prinsip")+": Kontras (beda biar menonjol), Repetisi (pengulangan biar konsisten), Alignment (rata biar rapi), Proximity (yang berhubungan didekatkan) = CRAP. Tambah: Hierarki, White space.",
+M("Warna")+": Primer (merah, kuning, biru), Sekunder (oranye, hijau, ungu), Tersier (campuran). Hangat (merah, oranye) = semangat. Dingin (biru, hijau) = tenang. Komplementer (berlawanan) bikin kontras kuat.",
+M("Tipografi")+": Serif (ada kaki, Times New Roman, formal), Sans-serif (tanpa kaki, Arial, modern), Script (tulisan tangan), Display (hiasan). Jangan pakai >2-3 jenis font dalam 1 desain.",
+M("Aplikasi")+": Poster, Logo, Kemasan, Feed Instagram, Banner, Brosur, Undangan, UI Aplikasi."
+])},
+geografi:{t:"🌍 BUPENA Geografi",
+c:"6 Bab • Komplit",w:"#388e3c",isi:
+B("Bab 1: Flora Fauna — Komplit",[
+M("Garis Wallace")+": Antara Kalimantan/Sulawesi & Bali/Lombok. Memisahkan fauna Asiatis (barat) & Peralihan (tengah). Dinamai Alfred Russel Wallace.",
+M("Garis Weber")+": Antara Sulawesi & Maluku/Papua. Memisahkan Peralihan & Australis.",
+M("Asiatis")+": Gajah, Harimau Sumatera, Orangutan, Badak, Bekantan. Ciri: mamalia besar, mirip Asia. Wilayah: Sumatera, Jawa, Kalimantan, Bali.",
+M("Peralihan")+": Anoa, Komodo, Babirusa, Burung Maleo, Kuskus. Ciri: campuran Asia+Australia, banyak endemik. Wilayah: Sulawesi, Nusa Tenggara, Maluku.",
+M("Australis")+": Kanguru, Cendrawasih, Kasuari, Kakatua. Ciri: berkantung (marsupial), burung warna-warni. Wilayah: Papua.",
+M("Flora")+": Barat: hutan hujan tropis lebat (meranti). Tengah: campuran, banyak anggrek. Timur: hutan sagu, kayu putih, matoa.",
+M("Faktor Persebaran")+": Iklim (curah hujan), tanah, ketinggian, sejarah geologi (dulu Indonesia pernah nyambung ke Asia/Australia saat zaman es)."
+])
++B("Bab 2: SDA — Komplit",[
+M("Dapat Diperbarui")+": Bisa tumbuh lagi / tidak habis. Contoh: hutan, air, tanah, hewan, tumbuhan, matahari, angin, panas bumi. Tapi kalau dipakai berlebihan, tetap bisa habis (hutan gundul, air tercemar).",
+M("Tidak Dapat Diperbarui")+": Habis kalau dipakai terus, pembentukannya jutaan tahun. Contoh: minyak, batu bara, gas, emas, timah, nikel, besi. Harus hemat & cari pengganti.",
+M("SDA Energi")+": Minyak (Riau, Kalimantan), Batu bara (Kalimantan), Gas (Natuna), Panas bumi (Jabar), Air (PLTA), Matahari (PLTS), Angin (PLTB). Indonesia kaya panas bumi karena di Ring of Fire.",
+M("Pengelolaan")+": Berkelanjutan (jangan habiskan untuk generasi sekarang saja), hemat, daur ulang, reboisasi, jaga lingkungan. Tambang harus reklamasi (tanam lagi)."
+])
++B("Bab 3: Mitigasi Bencana — Komplit",[
+M("Mitigasi")+": Usaha kurangi risiko bencana. 1) Pra-bencana: edukasi, peta rawan, latih evakuasi, bangunan tahan gempa, tanam mangrove. 2) Saat: evakuasi, selamatkan diri, ikuti BPBD, jangan panik. 3) Pasca: rehabilitasi, rekonstruksi, trauma healing, bantuan.",
+M("Siklus")+": Pencegahan → Kesiapsiagaan → Tanggap Darurat → Pemulihan.",
+M("Peran")+": Pemerintah (BPBD, BMKG), sekolah (simulasi), masyarakat (siaga), keluarga (tas siaga: air, makanan, obat, dokumen, senter)."
+])
++B("Bab 4: Bencana — Komplit",[
+M("Geologi")+": Gempa (tektonik: lempeng bergeser, vulkanik: gunung meletus), Tsunami (gelombang besar setelah gempa bawah laut), Letusan gunung (lava, abu, lahar), Longsor.",
+M("Ring of Fire")+": Jalur gunung berapi di Pasifik. Indonesia di tengahnya, punya 127 gunung api aktif. Makanya sering gempa & letusan, tapi tanahnya subur.",
+M("Hidrometeorologi")+": Banjir, Kekeringan, Puting beliung, Badai, Kebakaran hutan. Disebabkan cuaca + ulah manusia (hutan gundul, sampah, pemanasan global).",
+M("Tanda")+": Gempa: hewan gelisah, air sumur keruh. Tsunami: air laut surut tiba-tiba setelah gempa. Gunung: suara gemuruh, asap, hewan turun. Banjir: hujan deras lama + sungai meluap.",
+M("Saat Gempa")+": Drop (jongkok), Cover (lindungi kepala di bawah meja), Hold On (pegang). Jangan pakai lift, jauhi kaca & bangunan. Di pantai setelah gempa kuat, lari ke tempat tinggi (tsunami)."
+])
++B("Bab 5: Peta & Penginderaan — Komplit",[
+M("Peta")+": Gambaran permukaan bumi di bidang datar, diperkecil dengan skala. Wajib: Judul, Skala, Legenda, Orientasi (mata angin, Utara), Garis tepi, Sumber, Tahun, Inset.",
+M("Skala")+": Angka (1:100.000 artinya 1 cm di peta = 1 km di dunia). Garis (batang). Verbal (1 cm = 1 km). Makin besar skala, makin detail.",
+M("Jenis")+": Umum (dunia, jalan), Tematik (curah hujan, tambang, kepadatan penduduk).",
+M("Proyeksi")+": Cara pindahkan bumi bulat ke datar, pasti ada distorsi. Silinder (Mercator, pelayaran), Kerucut (lintang tengah), Azimut (kutub).",
+M("Penginderaan Jauh")+": Ambil data dari jauh (satelit, pesawat, drone) tanpa sentuh langsung. Hasil: foto udara, citra satelit. Manfaat: pantau banjir, hutan, kota. Contoh: Google Maps, citra BMKG.",
+M("SIG")+": Sistem Informasi Geografis: komputer untuk simpan, olah, analisis data peta. Layer: jalan, sungai, penduduk, dll bisa ditumpuk."
+])
++B("Bab 6: Penduduk & Mobilitas — Komplit",[
+M("Penduduk")+": Jumlah, persebaran, komposisi (umur, jenis kelamin, pendidikan, pekerjaan). Indonesia penduduk ke-4 terbesar dunia, paling padat di Jawa (60% penduduk di Jawa).",
+M("Piramida")+": Muda (melebar bawah, banyak anak, negara berkembang), Stasioner (hampir sama), Tua (melebar atas, banyak lansia, negara maju seperti Jepang).",
+M("Urbanisasi")+": Desa → kota. Sebab: kota ada kerja, sekolah, hiburan (pull), desa susah kerja (push). Dampak: kota padat, macet, kumuh, tapi ekonomi maju.",
+M("Transmigrasi")+": Perpindahan resmi dari padat (Jawa) ke jarang (Kalimantan, Sumatera, Papua) dibantu pemerintah. Tujuan: pemerataan, buka lahan.",
+M("Migrasi")+": Imigrasi (masuk), Emigrasi (keluar), Remigrasi (balik). Sirkuler (pulang-pergi), Komuter (tiap hari, Bekasi-Jakarta).",
+M("Masalah")+": Pengangguran, kemiskinan, kepadatan, sampah, banjir. Solusi: pemerataan pembangunan, lapangan kerja di desa, KB, pendidikan."
+])},
+sosiologi:{t:"👥 BUPENA Sosiologi",
+c:"6 Bab • Komplit",w:"#6a1b9a",isi:
+B("Bab 1: Kelompok Sosial — Komplit",[
+M("Primer")+": Akrab, tatap muka, lama, emosional, bukan materi. Contoh: keluarga, sahabat dekat. Cooley.",
+M("Sekunder")+": Formal, tidak akrab, tujuan tertentu. Contoh: sekolah, perusahaan, partai.",
+M("In-Group & Out-Group")+": In-group = kelompok kita ('kami'), Out-group = kelompok luar ('mereka'). Bisa timbul fanatisme & prasangka kalau berlebihan.",
+M("Kelompok Acuan")+": Jadi patokan / panutan. Contoh: idol, influencer.",
+M("Kerumunan")+": Kumpulan orang sementara, tidak terstruktur. Contoh: penonton konser, orang di pasar."
+])
++B("Bab 2: Interaksi Sosial — Komplit",[
+M("Syarat")+": 1) Kontak sosial (bertemu langsung / lewat media), 2) Komunikasi (ada pesan yang dipahami). Tanpa keduanya, belum interaksi.",
+M("Asosiatif")+": Kerja sama (gotong royong), Akomodasi (menyesuaikan, mengalah), Asimilasi (2 budaya jadi 1 baru), Akulturasi (budaya baru diterima tapi lama tetap ada, Islam + wayang).",
+M("Disosiatif")+": Persaingan (lomba sehat), Kontravensi (tidak suka diam-diam, gosip), Konflik (perang, tawuran).",
+M("Faktor")+": Imitasi (meniru), Sugesti, Identifikasi (ingin jadi seperti idol), Simpati, Empati, Motivasi."
+])
++B("Bab 3: Konflik & Penyelesaian — Komplit",[
+M("Konflik")+": Pertentangan karena beda kepentingan, nilai, pendapat, sumber daya. Tidak selalu buruk, bisa bikin perubahan positif kalau diselesaikan baik.",
+M("Mediasi")+": Pihak ketiga NETRAL bantu damai, tapi tidak memutuskan. Contoh: guru BK mediasi 2 siswa.",
+M("Konsiliasi")+": Pihak ketiga mempertemukan & memberi saran, keputusan tetap di pihak yang konflik.",
+M("Arbitrase")+": Pihak ketiga (arbiter) yang DIPILIH kedua pihak, keputusannya MENGIKAT. Contoh: sengketa bisnis.",
+M("Ajudikasi")+": Lewat pengadilan, hakim memutuskan, mengikat & ada sanksi. Contoh: kasus pidana.",
+M("Kompromi")+": Kedua pihak sama-sama mengalah sedikit, ketemu di tengah. Toleransi: membiarkan perbedaan. Koersi: paksaan (cara terakhir).",
+H("Trik")+": Mediasi=dibantu damai, tidak memutus. Arbitrase=memutus, mengikat, bukan pengadilan. Ajudikasi=pengadilan."
+])
++B("Bab 4: Stratifikasi & Mobilitas — Komplit",[
+M("Stratifikasi")+": Lapisan: atas, menengah, bawah. Berdasarkan: kekayaan, kekuasaan, kehormatan/pendidikan, keturunan.",
+M("Sifat")+": Terbuka (bisa pindah kelas, Indonesia, Amerika), Tertutup (tidak bisa pindah, kasta dulu), Campuran.",
+M("Vertikal")+": Pindah kelas: naik (karyawan jadi manajer) atau turun (kaya jadi miskin karena bangkrut).",
+M("Horizontal")+": Pindah tapi kelas sama. Contoh: pindah kerja gaji sama, pindah guru Jakarta ke Bandung.",
+M("Antargenerasi")+": Anak beda kelas dengan orang tua. Contoh: orang tua petani, anak jadi dokter.",
+M("Saluran")+": Pendidikan, Pekerjaan, Perkawinan, Organisasi, Kekayaan, Tentara/Politik. Pendidikan adalah saluran paling adil."
+])
++B("Bab 5: Lembaga Sosial — Komplit",[
+M("Keluarga")+": Reproduksi, sosialisasi, ekonomi, perlindungan, pendidikan, kasih sayang. Inti (ayah-ibu-anak), besar (kakek-nenek-paman).",
+M("Pendidikan")+": Ajari ilmu, keterampilan, nilai. Formal: sekolah. Nonformal: kursus. Informal: keluarga.",
+M("Agama")+": Ajari iman, moral, pedoman hidup. Contoh: masjid, gereja, pura, vihara.",
+M("Ekonomi")+": Produksi, distribusi, konsumsi. Contoh: pasar, bank, koperasi, e-commerce.",
+M("Politik")+": Atur kekuasaan, buat aturan, jaga ketertiban. Contoh: pemerintah, DPR, partai, pemilu.",
+M("Hukum")+": Tegakkan hukum, keadilan. Contoh: polisi, jaksa, pengadilan, KPK."
+])
++B("Bab 6: Penyimpangan — Komplit",[
+M("Penyimpangan")+": Perilaku melanggar norma/nilai. Tidak selalu jahat: positif (terlalu rajin) juga ada. Negatif: mencuri, tawuran, narkoba.",
+M("Penyebab")+": Sosialisasi tidak sempurna, tekanan teman, anomie (bingung karena norma tidak jelas), label (dicap nakal terus jadi nakal beneran), ekonomi, lingkungan.",
+M("Jenis")+": Primer (sekali-sekali, bolos 1x), Sekunder (berulang, jadi kebiasaan, dicap penyimpang), Individu, Kelompok (geng).",
+M("Pengendalian")+": Preventif (mencegah sebelum terjadi): pendidikan, nasihat, penyuluhan, patroli. Represif (setelah terjadi): teguran, hukuman, denda, penjara, skorsing.",
+M("Cara")+": Formal (hukum, polisi, sekolah), Informal (teguran orang tua, dikucilkan), Persuasif (ajakan baik), Koersif (paksaan)."
+])},
+informatika:{t:"💻 BUPENA Informatika",
+c:"6 Bab • Komplit",w:"#0288d1",isi:
+B("Bab 1: Berpikir Komputasional — Komplit",[
+M("Dekomposisi")+": Pecah masalah besar jadi kecil. Contoh: buat aplikasi kasir → pecah jadi login, input barang, hitung total, cetak struk.",
+M("Pola")+": Cari kesamaan. Contoh: 1,3,5,7 → polanya +2.",
+M("Abstraksi")+": Ambil yang penting saja. Contoh: peta hanya tunjukkan jalan, bukan semua pohon.",
+M("Algoritma")+": Langkah urut untuk selesaikan masalah. Harus: jelas, berurutan, ada awal & akhir. Contoh: resep masak."
+])
++B("Bab 2: Sistem Komputer — Komplit",[
+M("Hardware")+": Fisik. Input: keyboard, mouse, scanner. Proses: CPU (otak), RAM, Motherboard. Output: monitor, printer, speaker. Storage: HDD, SSD, flashdisk, cloud. CPU=otak, RAM=meja kerja (sementara), ROM=permanen, Storage=lemari.",
+M("Software")+": Program. Sistem Operasi (Windows, Android, iOS, Linux). Aplikasi (Word, Canva). Bahasa pemrograman (Python, Java).",
+M("Brainware")+": Pengguna: programmer, admin, user.",
+M("Satuan")+": Bit (0/1), Byte (8 bit), KB, MB, GB, TB. Kecepatan CPU: Hz (GHz).",
+M("Jaringan")+": LAN (gedung), MAN (kota), WAN (dunia, internet). Perangkat: router, switch, modem."
+])
++B("Bab 3: Jaringan & Internet — Komplit",[
+M("Internet")+": Jaringan global yang hubungkan komputer di dunia. Berasal dari ARPANET (1969).",
+M("Protokol")+": HTTP/HTTPS (web, HTTPS lebih aman ada gembok), TCP/IP (kirim data), DNS (ubah nama jadi IP), FTP (kirim file), SMTP (email).",
+M("IP Address")+": Alamat komputer. IPv4: 192.168.1.1. IPv6: lebih panjang.",
+M("Domain")+": .com (komersial), .id (Indonesia), .go.id (pemerintah), .ac.id (akademi), .sch.id (sekolah), .org (organisasi).",
+M("Keamanan")+": Jangan bagi password, pakai 2FA, jangan klik link sembarangan (phishing), cek HTTPS, update aplikasi, backup data.",
+M("Dampak")+": Positif: belajar cepat, komunikasi mudah, bisnis online. Negatif: hoaks, cyberbullying, kecanduan, privasi bocor. Saring sebelum sharing."
+])
++B("Bab 4: Algoritma & Pemrograman — Komplit",[
+M("Struktur")+": 1) Sequence (urutan). 2) Selection (pilihan): IF-ELSE. Contoh: IF nilai>=75 THEN lulus ELSE remedial. 3) Repetition: FOR, WHILE.",
+M("Flowchart")+": Oval (mulai/selesai), Persegi panjang (proses), Belah ketupat (keputusan IF), Jajar genjang (input/output), Panah (alur).",
+M("Bahasa")+": Python (mudah, AI, web), Java (Android), JavaScript (web interaktif), C++ (game, cepat), Scratch (blok).",
+M("Variabel & Tipe")+": Variabel=wadah. Integer (bulat), Float (desimal), String (teks), Boolean (True/False).",
+M("Debugging")+": Cari & perbaiki error. Syntax (salah tulis), Logic (hasil salah), Runtime (crash saat jalan)."
+])
++B("Bab 5: Data & Informasi — Komplit",[
+M("Data")+": Fakta mentah, belum diolah. Contoh: 7,8,9. Informasi: data yang sudah diolah jadi bermakna. Contoh: rata-rata 8,5.",
+M("Basis Data")+": Kumpulan data terstruktur. Tabel, baris (record), kolom (field). Contoh: tabel siswa: NIS, Nama, Kelas. DBMS: MySQL, PostgreSQL.",
+M("Big Data")+": Data sangat besar, cepat, beragam (teks, foto, video). Contoh: TikTok, Gojek. Manfaat: prediksi tren.",
+M("Visualisasi")+": Bar chart (bandingkan), Line chart (tren), Pie chart (persentase), Scatter (hubungan).",
+M("Privasi")+": Nama, alamat, NIK, password, foto. Jangan sebar sembarangan. UU ITE & UU PDP melindungi data pribadi."
+])
++B("Bab 6: Etika Digital — Komplit",[
+M("Positif")+": Belajar mudah, kerja remote, UMKM jualan online, telemedicine.",
+M("Negatif")+": Hoaks, ujaran kebencian, cyberbullying, kecanduan, privasi bocor, penipuan, plagiarisme.",
+M("Etika")+": 1) Jangan plagiat (cantumkan sumber), 2) Jangan sebar hoaks (cek dulu), 3) Hargai karya (hak cipta), 4) Jaga privasi orang, 5) Komentar sopan, 6) Jangan hack.",
+M("Hak Cipta")+": Lagu, film, buku, software dilindungi. Tidak boleh bajak/reupload tanpa izin. Pakai yang legal / Creative Commons.",
+M("Jejak Digital")+": Semua yang kita posting/klik terekam & sulit dihapus. HRD/kampus bisa cek sosmed kamu. Posting yang baik-baik saja."
+])},
+rumusfisika:{t:"📐 Rumus Fisika",
+c:"Rumus Kilat",w:"#7c4dff",isi:
+B("Rumus Kilat Fisika — Komplit",[
+H("GLB")+": s = v x t | v = s/t",
+H("GLBB")+": v = v0 + a.t | s = v0.t + 1/2 a.t² | v² = v0² + 2.a.s",
+H("Gaya")+": F = m x a | W = m x g",
+H("Usaha")+": W = F x s x cos θ",
+H("EK")+": 1/2 m v²",
+H("EP")+": m g h | EM = EK + EP",
+H("Daya")+": P = W/t = F x v",
+H("Momentum")+": p = m x v | I = F x Δt = Δp",
+H("Tekanan")+": P = F/A | Ph = ρ x g x h",
+H("Archimedes")+": Fa = ρ x g x Vcelup",
+H("Debit")+": Q = V/t = A x v",
+H("Melingkar")+": v = ω r | a = v²/r | F = m v²/r"
+])},
+rumusmatematika:{t:"🧮 Rumus Matematika",
+c:"Rumus Kilat",w:"#0d47a1",isi:
+B("Rumus Kilat Matematika — Komplit",[
+H("Lingkaran")+": (x-a)²+(y-b)²=r² | x²+y²=r² | x²+y²+Ax+By+C=0",
+H("Peluang")+": P(A)=n(A)/n(S) | P(A')=1-P(A) | P(A∪B)=P(A)+P(B)-P(A∩B)",
+H("Mean")+": Σx/n | Median = nilai tengah | Modus = paling sering",
+H("Determinan 2x2")+": det = a.d - b.c",
+H("Invers 2x2")+": A⁻¹ = 1/det x [[d,-b],[-c,a]]",
+H("Sisa")+": Sisa = P(k) jika dibagi (x-k)",
+H("Fungsi")+": (f o g)(x) = f(g(x))",
+H("Kuartil")+": Q1 25%, Q2 50%, Q3 75%"
+])},
+rumuskimia:{t:"⚗️ Rumus Kimia",
+c:"Rumus Kilat",w:"#ec407a",isi:
+B("Rumus Kilat Kimia — Komplit",[
+H("Mol")+": massa/Mr | Partikel = mol x 6,02 x 10²³",
+H("Volume STP")+": mol x 22,4 L | RTP = mol x 24,4 L",
+H("Molaritas")+": mol/Volume(L) | Pengenceran: M1V1 = M2V2",
+H("pH")+": -log[H+] | pH+pOH=14",
+H("ΔH")+": Σ produk - Σ reaktan | ΔH = Σ energi putus - Σ energi bentuk",
+H("Termokimia")+": Eksoterm ΔH (-) lepas panas, Endoterm ΔH (+) serap panas",
+H("Laju")+": Naik 10°C → laju 2x lipat"
+])}
+};
