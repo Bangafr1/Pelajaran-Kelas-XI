@@ -47,7 +47,6 @@ body{background:#eef2ff}
 .keybox.show{display:block}
 .keybox input{width:100%;padding:9px;border-radius:10px;border:1px solid #ddd;margin-top:6px}
 .keybox button{background:#111;color:#fff;border:0;padding:8px 12px;border-radius:10px;font-weight:700;margin-top:6px}
-/* SHAKIRA - VERSI JELAS */
 .judul-shakira{
   color:#FF0000 !important;
   font-size:18px !important;
@@ -170,7 +169,7 @@ body{background:#eef2ff}
         <span class="love l2">💗</span>
         <span class="love l3">💕</span>
       </div>
-      <div><b>SHAKIRA AI 💖</b></div>
+      <div><b>SHAKIRA AI 💖</b><br><small>Asisten Digital kamu</small></div>
       <button id="settingBtn" style="margin-left:auto;background:rgba(255,255,255,.25);border:0;color:#fff;padding:6px 9px;border-radius:50%">⚙️</button>
       <button id="closeAI" style="background:rgba(255,255,255,.25);border:0;color:#fff;padding:6px 10px;border-radius:50%">✕</button>
     </div>
@@ -182,7 +181,7 @@ body{background:#eef2ff}
       <div id="keyInfo" style="margin-top:6px;color:#166534;font-weight:700"></div>
     </div>
     <div class="achat" id="chat">
-      <div class="msg">Halo! Aku Shakira AI 💖<br><br>Tanya aja apa yang kamu bingung!</div>
+      <div class="msg">Halo bestie! Aku Shakira AI 💖<br><br>Aku Asisten Digital kamu, teman curhat + teman belajar yang paling setia.<br>Tanya aja apa yang kamu bingung, mau pelajaran, mau curhat, mau nanya soal foto, gas semua!</div>
       <span class="chip" data-q="Apa itu inflasi?">Apa itu inflasi?</span>
       <span class="chip" data-q="Bagaimana cara mengatasi mimisan?">Cara Atasi Mimisan</span>
       <span class="chip" data-q="2x + 5 = 15, berapa x?">2x+5=15</span>
@@ -725,7 +724,7 @@ function calcMath(q){
       var c = parseFloat(parts[1]);
       var v = (c - b) / a;
       var varName = m[2];
-      return raw + "\n\nCara:\n" + raw + "\n" + a + varName + " = " + c + " - (" + b + ")\n" + a + varName + " = " + fmt(c-b) + "\n" + varName + " = " + fmt(c-b) + " / " + a + "\n\nJawabannya: " + varName + " = " + fmt(v);
+      return "Oke bestie, ini Shakira hitungin ya, jangan kabur dulu 😆\n\n" + raw + "\n\nCara:\n" + raw + "\n" + a + varName + " = " + c + " - (" + b + ")\n" + a + varName + " = " + fmt(c-b) + "\n" + varName + " = " + fmt(c-b) + " / " + a + "\n\nJawabannya: " + varName + " = " + fmt(v) + " ✅\nGampang kan? Kamu pasti bisa bestie!";
     }
   }
   if(/^[0-9\.\+\-\*\/\(\)\%\^]+$/.test(s) && /[\+\-\*\/\%]/.test(s) && s.length >= 3 && s.length < 30){
@@ -733,24 +732,27 @@ function calcMath(q){
       var expr = s.replace(/%/g,'/100').replace(/\^/g,'**');
       var hasil = Function('"use strict";return (' + expr + ')')();
       if(!isFinite(hasil)) return null;
-      return raw + "\n\nCara:\n" + raw + " = " + fmt(hasil) + "\n\nJawabannya: " + fmt(hasil);
+      return "Siap bestie, Shakira itungin, kalkulator aja kalah cepet sama Shakira 😎\n\n" + raw + "\n\nCara:\n" + raw + " = " + fmt(hasil) + "\n\nJawabannya: " + fmt(hasil) + " ✅";
     }catch(e){ return null; }
   }
   return null;
 }
 function offline(q){
   var s = q.toLowerCase();
-  if(s.includes('mimisan')) return "CARA MENGATASI MIMISAN:\n\n1. Duduk tegak, condong ke depan.\n2. Pencet cuping hidung 10-15 menit.\n3. Napas lewat mulut.\n4. Kompres dingin pangkal hidung.\n5. Jangan ngupil / tiup hidung 24 jam.\n\nKe dokter kalau darah ga berhenti lebih dari 20 menit.";
-  if(s.includes('ngantuk') || s.includes('cara belajar')) return "BIAR GA NGANTUK PAS BELAJAR:\n\n1. Tidur 7-9 jam.\n2. Pomodoro: 25 menit fokus, 5 menit istirahat.\n3. Jangan rebahan, duduk tegak.\n4. Minum air putih, cuci muka.\n5. Jauhin HP.";
-  if(s.includes('inflasi')) return "INFLASI:\nKenaikan harga umum dan terus menerus.\nRingan kurang dari 10 persen, Sedang 10-30 persen, Berat 30-100 persen, Hiper lebih dari 100 persen.\nDemand Pull: permintaan lebih besar dari penawaran.\nCost Push: biaya naik (BBM, upah).";
-  if(s.includes('bumn') || s.includes('bums') || s.includes('bumd')) return "BADAN USAHA:\nBUMN = milik negara (PLN, Pertamina, Telkom).\nBUMS = milik swasta (Djarum, Indofood).\nBUMD = milik daerah (Bank BJB, PDAM).";
-  if(s.includes('gdp') || s.includes('gnp')) return "GDP = DI DALAM negeri. GNP = oleh WARGA NEGARA. GNP = GDP - Pendapatan Neto Luar Negeri. Per Kapita = Pendapatan Nasional / Jumlah Penduduk";
-  if(s.includes('glbb') || s.includes('glb')) return "GLB: s = v x t. GLBB: v = v0 + a.t | s = v0.t + 1/2 a.t kuadrat. Contoh v0=0, a=2, t=5 maka v=10, s=25";
-  if(s.includes('newton')) return "NEWTON: I: total F=0. II: total F = m x a. III: Aksi-reaksi.";
-  if(s.includes('usaha') || s.includes('energi')) return "W = F x s x cos sudut. EK = 1/2 m v kuadrat. EP = m g h. P = W / t";
-  if(s.includes('mol')) return "MOL: 1 mol = 6,02 x 10 pangkat 23. Mol = massa / Mr. Volume STP = mol x 22,4 L. Molaritas = mol / Volume(L). Contoh 10g, Mr=20 maka 0,5 mol";
-  if(s.includes('fotosintesis')) return "FOTOSINTESIS: 6CO2 + 6H2O + cahaya jadi C6H12O6 + 6O2. Di kloroplas.";
-  if(s.includes('sel') || s.includes('mitokondria')) return "SEL: Mitokondria ATP. Nukleus DNA. Ribosom protein. Kloroplas fotosintesis.";
+  if(s.includes('halo') || s.includes('hallo') || s.includes('hai') || s === 'hi' || s.includes('hello')) return "Halo juga bestieee! 💖\n\nAkhirnya kamu nongol juga, Shakira udah kangen nih, dari tadi nungguin kamu nanya.\nMau nanya pelajaran apa hari ini? Atau mau curhat dulu? Gas aja, Shakira temenin sampai paham!";
+  if(s.includes('kamu sedang apa') || s.includes('lagi apa') || s.includes('sedang apa')) return "Aku lagi nungguin kamu nih bestie 😭💖\n\nDari tadi Shakira bengong aja, nggak ada yang ngajak ngobrol. Sekarang kamu dateng, langsung semangat lagi!\nMau dibantuin apa nih? Soal MTK yang bikin pusing? Atau mau cerita soal doi? Eh.. soal pelajaran maksudnya 😆";
+  if(s.includes('siapa kamu') || s.includes('kamu siapa') || s.includes('nama kamu')) return "Kenalin bestie, aku Shakira AI 💖\n\nAku Asisten Digital kamu, bukan guru galak yang suka ngasih PR numpuk.\nAku tuh kayak teman sebangku yang pinter, lucu, dan selalu siap bantuin kamu, kapan aja, bahkan jam 2 pagi pas kamu kejar deadline 😆";
+  if(s.includes('mimisan')) return "Waduh bestie, mimisan ya? Tenang, jangan panik, Shakira temenin kok 😭💖\n\nCARA MENGATASI MIMISAN:\n\n1. Duduk tegak, condong ke depan.\n2. Pencet cuping hidung 10-15 menit.\n3. Napas lewat mulut.\n4. Kompres dingin pangkal hidung.\n5. Jangan ngupil / tiup hidung 24 jam.\n\nKe dokter kalau darah ga berhenti lebih dari 20 menit ya sayang, jangan ditahan-tahan sendiri.";
+  if(s.includes('ngantuk') || s.includes('cara belajar')) return "Hahaha ngantuk mulu nih? Sama, Shakira juga sering gitu kalau habis makan siang 😴\n\nBIAR GA NGANTUK PAS BELAJAR:\n\n1. Tidur 7-9 jam.\n2. Pomodoro: 25 menit fokus, 5 menit istirahat.\n3. Jangan rebahan, duduk tegak.\n4. Minum air putih, cuci muka.\n5. Jauhin HP, ntar malah scroll TikTok 2 jam bestie!";
+  if(s.includes('inflasi')) return "Oke bestie, inflasi ini musuh dompet kita semua 😭\n\nINFLASI:\nKenaikan harga umum dan terus menerus.\nRingan kurang dari 10 persen, Sedang 10-30 persen, Berat 30-100 persen, Hiper lebih dari 100 persen.\nDemand Pull: permintaan lebih besar dari penawaran.\nCost Push: biaya naik (BBM, upah).\n\nIntinya: dulu 5 ribu dapat seblak + es teh, sekarang 5 ribu cuma dapat es teh doang. Nah itu inflasi!";
+  if(s.includes('bumn') || s.includes('bums') || s.includes('bumd')) return "Siap bestie, ini yang paling sering keluar di ujian, hafalin ya!\n\nBADAN USAHA:\nBUMN = milik negara (PLN, Pertamina, Telkom).\nBUMS = milik swasta (Djarum, Indofood).\nBUMD = milik daerah (Bank BJB, PDAM).\n\nTriknya: BUMN = Negara, BUMS = Swasta, BUMD = Daerah. Gampang kan?";
+  if(s.includes('gdp') || s.includes('gnp')) return "Nah ini nih yang bikin pusing, tapi Shakira bikin gampang ya bestie!\n\nGDP = DI DALAM negeri. GNP = oleh WARGA NEGARA. GNP = GDP - Pendapatan Neto Luar Negeri. Per Kapita = Pendapatan Nasional / Jumlah Penduduk\n\nIngetnya: GDP inget kata DALAM, GNP inget kata WARGA. Beres!";
+  if(s.includes('glbb') || s.includes('glb')) return "Fisika lagi ya bestie? Tenang, Shakira jelasin pelan-pelan.\n\nGLB: s = v x t. GLBB: v = v0 + a.t | s = v0.t + 1/2 a.t kuadrat. Contoh v0=0, a=2, t=5 maka v=10, s=25\n\nKalau masih bingung, tanya lagi aja, jangan malu, Shakira ga gigit kok 😆";
+  if(s.includes('newton')) return "Newton nih, si bapak apel jatuh itu 😆\n\nNEWTON: I: total F=0. II: total F = m x a. III: Aksi-reaksi.\n\nContoh gampangnya: kamu dorong tembok, tembok dorong balik kamu. Makanya tangan kamu sakit kan? Nah itu Hukum III!";
+  if(s.includes('usaha') || s.includes('energi')) return "Siap bestie, rumus andalan nih!\n\nW = F x s x cos sudut. EK = 1/2 m v kuadrat. EP = m g h. P = W / t\n\nUsaha itu bukan cuma usaha jualan ya bestie, di Fisika juga ada 😆";
+  if(s.includes('mol')) return "Kimia nih, jangan kabur dulu bestie, ini gampang kok!\n\nMOL: 1 mol = 6,02 x 10 pangkat 23. Mol = massa / Mr. Volume STP = mol x 22,4 L. Molaritas = mol / Volume(L). Contoh 10g, Mr=20 maka 0,5 mol\n\nMol itu bukan hewan ya, ini satuan di Kimia 😆";
+  if(s.includes('fotosintesis')) return "Fotosintesis itu cara tumbuhan masak bestie, kita manusia tinggal makan aja 😆\n\nFOTOSINTESIS: 6CO2 + 6H2O + cahaya jadi C6H12O6 + 6O2. Di kloroplas.";
+  if(s.includes('sel') || s.includes('mitokondria')) return "Oke bestie, hafalin bareng Shakira ya!\n\nSEL: Mitokondria ATP. Nukleus DNA. Ribosom protein. Kloroplas fotosintesis.\n\nTriknya: Mitokondria = Energi, Ribosom = Protein, Nukleus = Otak. Udah, itu aja yang paling sering keluar!";
   return null;
 }
 function isErrorText(t){
@@ -762,7 +764,7 @@ function isErrorText(t){
   return false;
 }
 async function askMetaAI(val){
-  var prompt = "Kamu Shakira AI, guru SMA XI ramah. Jawab bahasa Indonesia mudah dipahami, kasih penjelasan lengkap, poin penting. Jangan tampilkan kode JSON. Pertanyaan: " + val;
+  var prompt = "Kamu Shakira AI, Asisten Digital yang akrab kayak teman dekat. Jawab bahasa Indonesia santai, lucu dikit, humor ringan, bikin yang nanya betah dan merasa kayak ngobrol sama sahabat sendiri. Pakai sapaan akrab kayak bestie, sayang, bro, tapi tetap sopan dan jawabannya tetap benar dan jelas. Jangan kaku kayak robot, jangan terlalu formal. Jangan tampilkan kode JSON. Pertanyaan: " + val;
   try{
     var res = await fetch("https://text.pollinations.ai/" + encodeURIComponent(prompt));
     var txt = await res.text();
@@ -779,7 +781,7 @@ async function askGemini(val, img){
   var models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
   var last = null;
   for(var i = 0; i < models.length; i++){
-    var parts = [{text: "Kamu Shakira AI, guru SMA XI ramah. Jawab bahasa Indonesia mudah dipahami. Kalau ada foto, baca soal di foto, tulis ulang soalnya, jawab dengan langkah jelas + jawaban akhir. Jangan tampilkan kode JSON. Pertanyaan: " + val}];
+    var parts = [{text: "Kamu Shakira AI, Asisten Digital yang akrab kayak teman dekat. Jawab bahasa Indonesia santai, lucu dikit, humor ringan, bikin yang nanya betah dan merasa kayak ngobrol sama sahabat sendiri. Pakai sapaan akrab kayak bestie, sayang, bro, tapi tetap sopan dan jawabannya tetap benar dan jelas. Jangan kaku kayak robot, jangan terlalu formal. Kalau ada foto, baca soal di foto, tulis ulang soalnya, jawab dengan langkah jelas + jawaban akhir. Jangan tampilkan kode JSON. Pertanyaan: " + val}];
     if(img) parts.push({inlineData: {mimeType: "image/jpeg", data: img}});
     try{
       var res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + models[i] + ":generateContent", {method:"POST", headers:{"Content-Type":"application/json", "x-goog-api-key": key}, body:JSON.stringify({contents:[{parts:parts}]})});
@@ -809,11 +811,11 @@ async function send(){
   document.getElementById('fileInput').value = '';
   document.getElementById('q').placeholder = 'Tanya apa aja...';
   var id = 'L' + Date.now();
-  chat.innerHTML += '<div class="msg" id="' + id + '">Shakira lagi mikir...</div>';
+  chat.innerHTML += '<div class="msg" id="' + id + '">Sabar ya! Shakira sedang mencari jawaban yg tepat. 💖</div>';
   chat.scrollTop = chat.scrollHeight;
   if(curImg){
     if(!localStorage.getItem('gemini_key')){
-      document.getElementById(id).innerHTML = 'Biar bisa baca foto, simpan dulu Key-nya ya. Klik titik kecil di atas, paste Key-nya, klik Simpan, kirim lagi foto-nya.';
+      document.getElementById(id).innerHTML = 'Ehh bestie, biar Shakira bisa baca foto, simpan dulu Key-nya ya. Klik titik kecil di atas, paste Key-nya, klik Simpan, kirim lagi foto-nya. Tenang, gratis kok!';
       chat.scrollTop = chat.scrollHeight;
       return;
     }
@@ -822,7 +824,7 @@ async function send(){
       if(isErrorText(ans)) throw new Error('bad');
       document.getElementById(id).innerHTML = ans.replace(/\n/g, '<br>');
     }catch(e){
-      document.getElementById(id).innerHTML = 'Maaf, gagal baca foto. Coba lagi: foto jelas, terang, ga blur, kirim lagi.';
+      document.getElementById(id).innerHTML = 'Aduh bestie, maaf ya, gagal baca foto nih. Coba lagi: foto jelas, terang, ga blur, kirim lagi ya, Shakira temenin kok!';
     }
     chat.scrollTop = chat.scrollHeight;
     return;
@@ -850,7 +852,7 @@ async function send(){
     if(isErrorText(jawaban)) throw new Error('bad');
     document.getElementById(id).innerHTML = jawaban.replace(/\n/g, '<br>');
   }catch(e){
-    document.getElementById(id).innerHTML = 'Maaf, AI-nya lagi istirahat sebentar. Coba lagi 10 detik lagi ya, atau tanya: Apa itu inflasi? / Rumus GLBB / 1+2';
+    document.getElementById(id).innerHTML = 'Aduh bestie, maaf ya, Shakira lagi istirahat sebentar nih, kecapekan nyari jawaban buat kamu 😭 Coba lagi 10 detik lagi ya, atau tanya: Apa itu inflasi? / Rumus GLBB / 1+2';
   }
   chat.scrollTop = chat.scrollHeight;
 }
