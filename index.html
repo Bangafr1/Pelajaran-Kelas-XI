@@ -3,29 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pelajaran Kelas XI - Shakira</title>
+<title>BUPENA Kelas XI</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#f6f7fb;color:#222;padding-bottom:120px}
-header{background:linear-gradient(135deg,#7b2ff7,#ff2e88);color:#fff;padding:22px 16px 30px;text-align:center;border-radius:0 0 22px 22px}
-header h1{font-size:24px}
-header p{opacity:.9;font-size:13px;margin-top:4px}
-.search{max-width:720px;margin:-14px auto 0;background:#fff;border-radius:14px;padding:10px;display:flex;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,.1)}
-.search input{flex:1;border:none;outline:none;padding:8px;font-size:14px}
-.search button{background:#7b2ff7;color:#fff;border:none;padding:8px 14px;border-radius:10px;font-weight:700}
-.wrap{max-width:720px;margin:16px auto;padding:0 14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}}
-.card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.card h3{font-size:15px;margin:8px 0 4px;line-height:1.3}
-.card p{font-size:12px;color:#666;min-height:28px}
-.card button{margin-top:10px}
-.box{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+body{background:#f1f2f6;color:#222;padding-bottom:20px}
+header{background:linear-gradient(180deg,#ff7a00,#ff5e00);color:#fff;text-align:center;padding:18px 14px 20px;border-radius:0 0 18px 18px}
+header h1{font-size:28px;letter-spacing:4px}
+header p{font-size:12px;opacity:.95;line-height:1.5}
+.shakira-banner{display:flex;align-items:center;gap:12px;background:#ffe0ec;border:2px solid #ffb3c8;border-radius:16px;padding:10px 12px;margin:12px 10px 0;cursor:pointer}
+.shakira-banner img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid #ff2e88;background:#fff}
+.shakira-banner .txt{flex:1;text-align:left}
+.shakira-banner h2{color:#e60023;font-size:20px;letter-spacing:.5px}
+.shakira-banner p{color:#2196f3;font-weight:800;font-size:17px}
+.shakira-banner .arrow{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#ff8c00,#ffd600);display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;font-weight:900;flex-shrink:0}
+.search{max-width:720px;margin:12px auto 0;background:#fff;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-left:10px;margin-right:10px}
+.search input{flex:1;border:none;outline:none;font-size:14px}
+.search button{border:none;background:#eee;width:28px;height:28px;border-radius:8px;font-weight:800}
+.wrap{max-width:720px;margin:12px auto;padding:0 10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;flex-direction:column;text-align:center}
+.card .ico{font-size:28px;padding:12px 6px 2px}
+.card h3{font-size:12px;line-height:1.3;padding:0 6px;min-height:32px}
+.card p{font-size:11px;color:#888;padding:0 6px 8px;min-height:26px}
+.card button{border:none;color:#fff;font-weight:800;font-size:12px;padding:9px 0;width:100%;cursor:pointer;margin-top:auto}
+.box{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px}
 .box h4{margin-bottom:8px;font-size:16px}
-.box p{font-size:14px;line-height:1.7;margin:6px 0;color:#222}
-.ai-btn{position:fixed;right:14px;bottom:14px;background:linear-gradient(135deg,#7b2ff7,#ff2e88);color:#fff;border:none;padding:12px 16px;border-radius:999px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:50}
-.chat{position:fixed;left:10px;right:10px;bottom:64px;max-width:720px;margin:auto;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;z-index:60;overflow:hidden}
-.chat-head{background:linear-gradient(135deg,#7b2ff7,#ff2e88);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.box p{font-size:14px;line-height:1.7;margin:6px 0}
+.kunci{color:#e53935;font-weight:800}
+.chat{position:fixed;left:10px;right:10px;bottom:14px;max-width:720px;margin:auto;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;z-index:60;overflow:hidden}
+.chat-head{background:linear-gradient(135deg,#7b2ff7,#ff2e88);color:#fff;padding:12px 14px;display:flex;justify-content:space-between}
 .chat-head button{background:#fff;border:none;padding:6px 10px;border-radius:8px;font-weight:700}
 #chatBox{height:280px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
 .msg{max-width:85%;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.5}
@@ -34,58 +40,38 @@ header p{opacity:.9;font-size:13px;margin-top:4px}
 .chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid #eee}
 .chat-input input{flex:1;border:1px solid #ddd;border-radius:999px;padding:10px 12px;outline:none}
 .chat-input button{background:#7b2ff7;color:#fff;border:none;padding:10px 14px;border-radius:999px;font-weight:700}
-.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 10px}
-.chips button{border:1px solid #ddd;background:#fff;padding:6px 10px;border-radius:999px;font-size:12px}
-@keyframes floaty{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(-6px);opacity:1}}
+.footer{text-align:center;margin:18px 0 8px}
+.footer .wa{display:inline-block;background:#22c55e;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none}
+.footer p{font-size:13px;color:#777;margin-top:8px}
+.footer b{color:#e53935}
 </style>
 </head>
 <body>
-<header>
-<h1>✨ Pelajaran Kelas XI ✨</h1>
-<p>Belajar lengkap • Gratis • Bareng Shakira AI 💖</p>
-</header>
+<header><h1>BUPENA</h1><p>Buku Pendamping Siswa • SMA / MA Kelas XI<br>Kurikulum Merdeka • Rangkuman + Soal PG & Isian</p></header>
 
-<div class="wrap" id="home">
-<div class="search">
-<input id="search" placeholder="Cari materi... misal: fotosintesis, negosiasi, mol">
-<button onclick="document.getElementById('search').dispatchEvent(new Event('input'))">Cari</button>
-</div>
-<div style="margin:16px 0 12px"><h3 style="font-size:17px">📚 Semua Mapel</h3><p style="font-size:12px;color:#666">Klik BUKA untuk buka materinya</p></div>
-<div class="grid" id="grid"></div>
+<div class="shakira-banner" onclick="toggleChat()">
+<img src="shakira.jpg" onerror="this.src='https://cdn-icons-png.flaticon.com/512/4140/4140048.png'">
+<div class="txt"><h2>SHAKIRA AI</h2><p>💬 Shakira sekarang</p></div>
+<div class="arrow">→</div>
 </div>
 
+<div class="search"><span>🔍</span><input id="search" placeholder="Cari buku..."><button onclick="document.getElementById('search').value='';document.getElementById('search').dispatchEvent(new Event('input'))">✕</button></div>
+
+<div class="wrap" id="home"><div class="grid" id="grid"></div></div>
 <div class="wrap" id="view" style="display:none"></div>
 
-<button class="ai-btn" onclick="toggleChat()">💬 SHAKIRA AI</button>
+<div class="footer"><a class="wa" href="https://wa.me/6285886601086">💬 Contact Support : 085886601086</a><p>Created by : <b>Bang Afri @2026</b></p></div>
 
 <div class="chat" id="chatPanel">
 <div class="chat-head"><span>💖 Shakira AI</span><button onclick="toggleChat()">✕</button></div>
-<div id="chatBox"><div class="msg ai">Halo bestie! 💖 Aku Shakira! Mau belajar apa hari ini? Tulis di bawah ya, atau klik mapel di atas!</div></div>
-<div class="chips">
-<button onclick="askChip('apa itu fotosintesis')">Fotosintesis</button>
-<button onclick="askChip('apa itu negosiasi')">Negosiasi</button>
-<button onclick="askChip('rumus gaya')">Rumus Gaya</button>
-<button onclick="askChip('apa itu mol')">Mol</button>
-</div>
-<div class="chat-input">
-<label style="background:#eee;padding:10px;border-radius:999px;cursor:pointer">📷<input type="file" id="fotoInput" accept="image/*" style="display:none"></label>
-<input id="chatInput" placeholder="Tanya Shakira...">
-<button id="sendBtn">Kirim</button>
-</div>
+<div id="chatBox"><div class="msg ai">Halo bestie! 💖 Aku Shakira! Mau belajar apa hari ini?</div></div>
+<div class="chat-input"><label style="background:#eee;padding:10px;border-radius:999px;cursor:pointer">📷<input type="file" id="fotoInput" accept="image/*" style="display:none"></label><input id="chatInput" placeholder="Tanya Shakira..."><button id="sendBtn">Kirim</button></div>
 </div>
 
 <script src="materi.js"></script>
 <script src="app.js"></script>
 <script>
-function toggleChat(){
-var p=document.getElementById('chatPanel');
-p.style.display = p.style.display==='block' ? 'none' : 'block';
-}
-function askChip(t){
-document.getElementById('chatPanel').style.display='block';
-document.getElementById('chatInput').value=t;
-document.getElementById('sendBtn').click();
-}
+function toggleChat(){var p=document.getElementById('chatPanel');p.style.display=p.style.display==='block'?'none':'block';}
 </script>
 </body>
 </html>
