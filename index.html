@@ -43,7 +43,7 @@ body{background:#eef2ff}
 .ainput input{flex:1;padding:11px;border-radius:20px;border:1px solid #ddd}
 .ainput button{background:#be185d;color:#fff;border:0;padding:11px 16px;border-radius:20px;font-weight:700}
 .chip{background:#fce7f3;color:#be185d;padding:6px 10px;border-radius:20px;font-size:12px;display:inline-block;margin:3px;cursor:pointer}
-.keybox{display:none;background:#eef6ff;padding:10px;font-size:12px;border-bottom:1px solid #cbd5e1}
+.keybox{display:none;background:#fff3cd;padding:10px;font-size:12px;border-bottom:2px solid #f59e0b}
 .keybox.show{display:block}
 .keybox input{width:100%;padding:9px;border-radius:10px;border:1px solid #ddd;margin-top:6px}
 .keybox button{background:#111;color:#fff;border:0;padding:8px 12px;border-radius:10px;font-weight:700;margin-top:6px}
@@ -58,13 +58,19 @@ body{background:#eef2ff}
   overflow:hidden;
   white-space:nowrap;
   width:100%;
+  margin-top:3px;
 }
 .tanya-shakira{
-  color:#00E676 !important;
-  font-size:14px !important;
+  color:#00C853 !important;
+  font-size:16px !important;
   font-weight:900 !important;
+  letter-spacing:0.5px;
   display:inline-block;
-  animation:geserKanan 2.8s linear infinite;
+  text-shadow:0 0 2px #ffffff, 0 0 6px #00E676;
+  background:rgba(255,255,255,0.9);
+  padding:3px 10px;
+  border-radius:10px;
+  animation:geserKanan 6s linear infinite;
 }
 @keyframes geserKanan{
   0%{transform:translateX(-100%)}
@@ -122,6 +128,34 @@ body{background:#eef2ff}
 .imgPrev{display:none;padding:0 10px 8px;background:#fff}
 .imgPrev img{max-width:130px;max-height:130px;border-radius:12px;border:1px solid #ddd;display:block}
 .imgPrev button{background:#fee2e2;color:#991b1b;border:0;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:800;margin-top:5px}
+.typing{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.typing .pen{
+  font-size:22px;
+  display:inline-block;
+  animation:menulis 0.6s infinite alternate;
+}
+@keyframes menulis{
+  0%{transform:rotate(-8deg) translateY(0)}
+  100%{transform:rotate(10deg) translateY(-3px)}
+}
+.typing .dot{
+  width:8px;
+  height:8px;
+  background:#be185d;
+  border-radius:50%;
+  display:inline-block;
+  animation:loncat 1s infinite;
+}
+.typing .dot.d2{animation-delay:0.2s}
+.typing .dot.d3{animation-delay:0.4s}
+@keyframes loncat{
+  0%,100%{transform:translateY(0);opacity:0.4}
+  50%{transform:translateY(-6px);opacity:1}
+}
 </style>
 </head>
 <body>
@@ -170,14 +204,15 @@ body{background:#eef2ff}
         <span class="love l3">💕</span>
       </div>
       <div><b>SHAKIRA AI 💖</b><br><small>Asisten Digital kamu</small></div>
-      <button id="settingBtn" style="margin-left:auto;background:rgba(255,255,255,.25);border:0;color:#fff;padding:6px 9px;border-radius:50%">⚙️</button>
-      <button id="closeAI" style="background:rgba(255,255,255,.25);border:0;color:#fff;padding:6px 10px;border-radius:50%">✕</button>
+      <button id="closeAI" style="margin-left:auto;background:rgba(255,255,255,.25);border:0;color:#fff;padding:6px 10px;border-radius:50%">✕</button>
     </div>
     <div class="keybox" id="keybox">
-      <b>Gemini Key (Opsional):</b><br>
+      <b>🔐 Mode Admin - Gemini Key (Rahasia, jangan dishare):</b><br>
       <input id="geminiKey" type="password" placeholder="Paste Key di sini...">
       <button id="saveGeminiBtn">💾 Simpan</button>
+      <button id="showGeminiBtn" style="background:#2563eb">👁️ Lihat Key</button>
       <button id="clearGeminiBtn" style="background:#fee2e2;color:#991b1b">Hapus</button>
+      <button id="hideGeminiBtn" style="background:#666">Tutup</button>
       <div id="keyInfo" style="margin-top:6px;color:#166534;font-weight:700"></div>
     </div>
     <div class="achat" id="chat">
@@ -646,26 +681,26 @@ document.getElementById('closeAI').onclick = function(){
 document.getElementById('ai').onclick = function(e){
   if(e.target.id === 'ai') this.classList.remove('open');
 };
-document.getElementById('settingBtn').onclick = function(){
-  var kb = document.getElementById('keybox');
-  kb.classList.toggle('show');
-  if(kb.classList.contains('show')){
-    var g = localStorage.getItem('gemini_key') || "";
-    if(g) document.getElementById('geminiKey').value = g;
-    document.getElementById('keyInfo').textContent = g ? 'Key tersimpan' : 'Belum ada Key.';
-  }
-};
+
 document.getElementById('saveGeminiBtn').onclick = function(){
   var k = document.getElementById('geminiKey').value.trim();
   if(k.length < 10){ alert('Key-nya kependekan, cek lagi'); return; }
   localStorage.setItem('gemini_key', k);
-  document.getElementById('keyInfo').textContent = 'Tersimpan!';
+  document.getElementById('keyInfo').textContent = 'Tersimpan! Jangan dishare ke siapa-siapa ya.';
   alert('Berhasil tersimpan!');
+};
+document.getElementById('showGeminiBtn').onclick = function(){
+  var inp = document.getElementById('geminiKey');
+  if(inp.type === 'password'){ inp.type = 'text'; }
+  else { inp.type = 'password'; }
 };
 document.getElementById('clearGeminiBtn').onclick = function(){
   localStorage.removeItem('gemini_key');
   document.getElementById('geminiKey').value = '';
   document.getElementById('keyInfo').textContent = 'Key dihapus.';
+};
+document.getElementById('hideGeminiBtn').onclick = function(){
+  document.getElementById('keybox').classList.remove('show');
 };
 
 var pendingImg = null;
@@ -799,6 +834,23 @@ async function send(){
   if(!val && !pendingImg) return;
   if(!val) val = "Tolong jawab soal di foto ini";
   var chat = document.getElementById('chat');
+  if(val === 'gantikey123'){
+    inp.value = '';
+    var g = localStorage.getItem('gemini_key') || "";
+    document.getElementById('geminiKey').value = g;
+    document.getElementById('keyInfo').textContent = g ? 'Key lama udah keisi, tinggal ganti kalau mau.' : 'Belum ada Key.';
+    document.getElementById('keybox').classList.add('show');
+    chat.innerHTML += '<div class="msg">Oke, mode admin dibuka ya. Jangan dishare ke siapa-siapa! 🔐</div>';
+    chat.scrollTop = chat.scrollHeight;
+    return;
+  }
+  if(val === 'tutupkunci'){
+    inp.value = '';
+    document.getElementById('keybox').classList.remove('show');
+    chat.innerHTML += '<div class="msg">Siap, kotak key udah ditutup lagi, aman! 🔒</div>';
+    chat.scrollTop = chat.scrollHeight;
+    return;
+  }
   var myHtml = "";
   if(pendingImgUrl) myHtml += '<img src="' + pendingImgUrl + '">';
   myHtml += val;
@@ -811,11 +863,11 @@ async function send(){
   document.getElementById('fileInput').value = '';
   document.getElementById('q').placeholder = 'Tanya apa aja...';
   var id = 'L' + Date.now();
-  chat.innerHTML += '<div class="msg" id="' + id + '">Sabar ya! Shakira sedang mencari jawaban yg tepat. 💖</div>';
+  chat.innerHTML += '<div class="msg" id="' + id + '"><div class="typing"><span class="pen">✍️</span><span class="dot"></span><span class="dot d2"></span><span class="dot d3"></span></div></div>';
   chat.scrollTop = chat.scrollHeight;
   if(curImg){
     if(!localStorage.getItem('gemini_key')){
-      document.getElementById(id).innerHTML = 'Ehh bestie, biar Shakira bisa baca foto, simpan dulu Key-nya ya. Klik titik kecil di atas, paste Key-nya, klik Simpan, kirim lagi foto-nya. Tenang, gratis kok!';
+      document.getElementById(id).innerHTML = 'Ehh bestie, foto-nya belum bisa dibaca nih, key-nya belum ada. Coba tanya pakai ketik dulu ya, atau hubungi Bang Afri biar dibenerin. Tenang, Shakira temenin kok!';
       chat.scrollTop = chat.scrollHeight;
       return;
     }
