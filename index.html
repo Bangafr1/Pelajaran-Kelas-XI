@@ -10,10 +10,11 @@ body{background:#eef2ff}
 .header{background:linear-gradient(90deg,#ff5722,#ff9800);color:#fff;text-align:center;padding:8px;border-radius:0 0 18px 18px}
 .header h1{letter-spacing:8px}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px}
-.card{background:#fff;border-radius:12px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.1);cursor:pointer;overflow:hidden;padding:10px}
+.card{background:#fff;border-radius:12px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.1);cursor:pointer;overflow:hidden}
+.card div{padding:8px 2px}
 .card b{font-size:11px}
 .card small{font-size:9px;color:#888}
-.card button{width:100%;border:0;color:#fff;font-weight:800;padding:7px;cursor:pointer;margin-top:6px}
+.card button{width:100%;border:0;color:#fff;font-weight:800;padding:7px;cursor:pointer}
 .shakira{background:#fce7f3;margin:6px 8px 0;padding:10px;border-radius:14px;display:flex;gap:10px;align-items:center;border:1px solid #f9a8d4;cursor:pointer}
 .shakira img{width:48px;height:48px;border-radius:50%;object-fit:cover}
 .footer{text-align:center;padding:8px;font-size:12px}
@@ -61,31 +62,7 @@ body{background:#eef2ff}
 <span><b>SHAKIRA AI</b><br><b style="color:#111;font-size:14px">Tanya Shakira sekarang</b><br>Shakira akan bantu semua masalah pelajaran kamu</span>
 <span style="margin-left:auto;background:#be185d;color:#fff;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center">-></span>
 </button>
-
-<div class="grid">
-<div class="card" onclick="openBab('ekonomi')"><b>Ekonomi</b><br><small>6 Bab</small><br><button style="background:#ff9800">BUKA</button></div>
-<div class="card" onclick="openBab('fisika')"><b>Fisika</b><br><small>6 Bab</small><br><button style="background:#009688">BUKA</button></div>
-<div class="card" onclick="openBab('kimia')"><b>Kimia</b><br><small>8 Bab</small><br><button style="background:#ff5722">BUKA</button></div>
-<div class="card" onclick="openBab('matematika')"><b>Matematika</b><br><small>6 Bab</small><br><button style="background:#f5a623">BUKA</button></div>
-<div class="card" onclick="openBab('indonesia')"><b>Indonesia</b><br><small>5 Bab</small><br><button style="background:#2196f3">BUKA</button></div>
-<div class="card" onclick="openBab('english')"><b>English</b><br><small>5 Unit</small><br><button style="background:#e91e63">BUKA</button></div>
-<div class="card" onclick="openBab('biologi')"><b>Biologi</b><br><small>6 Bab</small><br><button style="background:#4caf50">BUKA</button></div>
-<div class="card" onclick="openBab('pancasila')"><b>Pancasila</b><br><small>6 Bab</small><br><button style="background:#e53935">BUKA</button></div>
-<div class="card" onclick="openBab('arab')"><b>Arab</b><br><small>5 Bab</small><br><button style="background:#009688">BUKA</button></div>
-<div class="card" onclick="openBab('pai')"><b>PAI</b><br><small>6 Bab</small><br><button style="background:#2e7d32">BUKA</button></div>
-<div class="card" onclick="openBab('pjok')"><b>PJOK</b><br><small>5 Bab</small><br><button style="background:#1976d2">BUKA</button></div>
-<div class="card" onclick="openBab('bk')"><b>BK</b><br><small>5 Bab</small><br><button style="background:#7b1fa2">BUKA</button></div>
-<div class="card" onclick="openBab('sejarah')"><b>Sejarah</b><br><small>5 Bab</small><br><button style="background:#795548">BUKA</button></div>
-<div class="card" onclick="openBab('pkwu')"><b>PKWU</b><br><small>5 Bab</small><br><button style="background:#ff8f00">BUKA</button></div>
-<div class="card" onclick="openBab('seni')"><b>Seni</b><br><small>5 Bab</small><br><button style="background:#d81b60">BUKA</button></div>
-<div class="card" onclick="openBab('geografi')"><b>Geografi</b><br><small>6 Bab</small><br><button style="background:#388e3c">BUKA</button></div>
-<div class="card" onclick="openBab('sosiologi')"><b>Sosiologi</b><br><small>6 Bab</small><br><button style="background:#6a1b9a">BUKA</button></div>
-<div class="card" onclick="openBab('informatika')"><b>Informatika</b><br><small>6 Bab</small><br><button style="background:#0288d1">BUKA</button></div>
-<div class="card" onclick="openBab('rumusfisika')"><b>Rumus Fisika</b><br><small>Rumus Kilat</small><br><button style="background:#7c4dff">BUKA</button></div>
-<div class="card" onclick="openBab('rumusmatematika')"><b>Rumus Matematika</b><br><small>Rumus Kilat</small><br><button style="background:#0d47a1">BUKA</button></div>
-<div class="card" onclick="openBab('rumuskimia')"><b>Rumus Kimia</b><br><small>Rumus Kilat</small><br><button style="background:#ec407a">BUKA</button></div>
-</div>
-
+<div class="grid" id="grid"></div>
 <div class="footer">
 <div class="wa">Contact Support : 085886601086</div>
 <p>Created by : <b style="color:#e11d48">Bang Afri @2026</b></p>
@@ -127,21 +104,21 @@ function B(t,ps){var s="<div class=box><h4>"+t+"</h4>";ps.forEach(function(p){s+
 function M(t){return "<span class=merah>"+t+"</span>";}
 function H(t){return "<span class=hijau>"+t+"</span>";}
 var DATA={};
-DATA.ekonomi={t:"BUPENA Ekonomi",isi:
+DATA.ekonomi={t:"BUPENA Ekonomi",c:"6 Bab",w:"#ff9800",isi:
 B("Bab 1: Badan Usaha",[M("BUMN")+" : milik negara (PLN, Pertamina, Telkom).",M("BUMS")+" : milik swasta (Djarum, Indofood).",M("BUMD")+" : milik daerah (Bank BJB, PDAM).",M("Koperasi")+" : milik anggota, untungnya SHU.",M("PT")+" : modal saham, tanggung jawab terbatas."])
 +B("Bab 2: Pendapatan Nasional",[M("GDP")+" : DI DALAM negeri. "+M("GNP")+" : oleh WARGA NEGARA.",H("GNP")+" = GDP - Pendapatan Neto Luar Negeri",H("Per Kapita")+" = Pendapatan Nasional / Jumlah Penduduk"])
 +B("Bab 3: Pertumbuhan",[M("Pertumbuhan")+" : kenaikan GDP.",M("Pembangunan")+" : pertumbuhan + kualitas hidup."])
 +B("Bab 4: Ketenagakerjaan",[M("Tenaga Kerja")+" : 15-64 th siap kerja.",M("Terbuka")+" : tidak bekerja dan cari kerja.",M("Struktural")+" : skill tidak sesuai.",M("Musiman")+" : petani paceklik.",M("Friksional")+" : baru lulus."])
 +B("Bab 5: Inflasi",[M("Inflasi")+" : harga umum naik terus.",M("Ringan")+" kurang dari 10 persen. "+M("Sedang")+" 10-30 persen. "+M("Berat")+" 30-100 persen. "+M("Hiper")+" lebih dari 100 persen.",M("Demand Pull")+" : permintaan lebih besar dari penawaran.",M("Cost Push")+" : biaya naik (BBM, upah)."])
 +B("Bab 6: Moneter dan Fiskal",[M("Moneter")+" : Bank Indonesia (suku bunga, GWM).",M("Fiskal")+" : Pemerintah (pajak, APBN).",M("Kontraktif")+" : kurangi uang beredar saat inflasi.",M("Ekspansif")+" : tambah uang beredar saat pengangguran."])};
-DATA.fisika={t:"BUPENA Fisika",isi:
+DATA.fisika={t:"BUPENA Fisika",c:"6 Bab",w:"#009688",isi:
 B("Bab 1: Gerak Lurus",[H("GLB")+" : s = v x t",H("GLBB")+" : v = v0 + a.t | s = v0.t + 1/2 a.t kuadrat | v kuadrat = v0 kuadrat + 2.a.s",M("Jatuh Bebas")+" : g=10, v0=0."])
 +B("Bab 2: Parabola dan Melingkar",[M("Parabola")+" : GLB X + GLBB Y. Titik tertinggi vy=0. Jarak terjauh sudut 45 derajat.",H("w")+" = v / r. "+H("Sentripetal")+" : a = v kuadrat / r"])
 +B("Bab 3: Newton",[M("I")+" : total F=0. "+M("II")+" : total F = m x a. "+M("III")+" : aksi-reaksi."])
 +B("Bab 4: Usaha dan Energi",[H("W")+" = F x s x cos sudut. "+H("EK")+" = 1/2 m v kuadrat. "+H("EP")+" = m g h. "+H("Daya")+" : P = W / t"])
 +B("Bab 5: Momentum",[H("p")+" = m x v. "+H("I")+" = F x delta t. Kekekalan: p sebelum = sesudah."])
 +B("Bab 6: Fluida",[H("P")+" = F/A. "+H("Ph")+" = rho x g x h. "+M("Pascal")+" : tekanan diteruskan sama besar. "+M("Archimedes")+" : Fa = rho x g x Vcelup. "+H("Q")+" = V/t = A x v"])};
-DATA.kimia={t:"BUPENA Kimia",isi:
+DATA.kimia={t:"BUPENA Kimia",c:"8 Bab",w:"#ff5722",isi:
 B("Bab 1: Atom",[M("Dalton")+" : bola pejal. "+M("Thomson")+" : roti kismis. "+M("Rutherford")+" : inti + elektron. "+M("Bohr")+" : orbit. "+M("Kuantum")+" : orbital.",M("Isotop")+" : atom sama, massa beda."])
 +B("Bab 2: Periodik",[M("Golongan")+" : kolom, valensi sama. "+M("Periode")+" : baris, kulit sama."])
 +B("Bab 3: Ikatan",[M("Ion")+" : serah terima (NaCl). "+M("Kovalen")+" : berbagi (H2O, CO2). "+M("Logam")+" : lautan elektron."])
@@ -150,117 +127,119 @@ B("Bab 1: Atom",[M("Dalton")+" : bola pejal. "+M("Thomson")+" : roti kismis. "+M
 +B("Bab 6: Stoikiometri",[H("Mol")+" = massa / Mr. "+H("Partikel")+" = mol x 6,02 x 10 pangkat 23. "+H("Volume STP")+" = mol x 22,4 L. "+H("Molaritas")+" = mol / Volume(L)"])
 +B("Bab 7: Termokimia",[M("Eksoterm")+" : delta H negatif. "+M("Endoterm")+" : delta H positif. "+M("Hess")+" : delta H total = jumlah delta H tahap."])
 +B("Bab 8: Laju dan Kesetimbangan",[M("Laju")+" : naik 10 derajat, laju naik 2x. "+M("Katalis")+" : percepat, turunkan energi aktivasi. "+M("Kesetimbangan")+" : laju maju = mundur."])};
-DATA.matematika={t:"BUPENA Matematika",isi:
+DATA.matematika={t:"BUPENA Matematika",c:"6 Bab",w:"#f5a623",isi:
 B("Bab 1: Fungsi",[H("(f o g)(x)")+" = f(g(x)). "+H("(g o f)(x)")+" = g(f(x)). "+M("Invers")+" : kebalikan, syarat bijektif."])
 +B("Bab 2: Lingkaran",[H("(a,b)")+" : (x-a) kuadrat + (y-b) kuadrat = r kuadrat. "+H("(0,0)")+" : x kuadrat + y kuadrat = r kuadrat."])
 +B("Bab 3: Statistika",[H("Mean")+" = total x / n. "+M("Median")+" : nilai tengah. "+M("Modus")+" : paling sering muncul."])
 +B("Bab 4: Peluang",[H("P(A)")+" = n(A)/n(S). "+H("Komplemen")+" : P(A komplen) = 1 - P(A)."])
 +B("Bab 5: Polinomial",[H("Sisa")+" = P(k) jika dibagi (x-k). "+M("Faktor")+" : jika P(k)=0, maka (x-k) faktor."])
 +B("Bab 6: Matriks",[H("det")+" = a.d - b.c. "+H("Invers")+" : A invers = 1/det x adjoin. "+M("Singular")+" : det=0."])};
-DATA.indonesia={t:"BUPENA Indonesia",isi:
+DATA.indonesia={t:"BUPENA Indonesia",c:"5 Bab",w:"#2196f3",isi:
 B("Bab 1: Argumentasi",[M("Argumentasi")+" : meyakinkan dengan data. "+M("Fakta")+" : bisa dibuktikan. "+M("Opini")+" : pendapat."])
 +B("Bab 2: Cerpen",[M("Cerpen")+" : 1 konflik, 1 tokoh. Unsur: Tema, Tokoh, Alur, Latar, Amanat."])
 +B("Bab 3: Negosiasi",[M("Negosiasi")+" : tawar-menawar win-win."])
 +B("Bab 4: Biografi",[M("Biografi")+" : kisah orang lain. "+M("Autobiografi")+" : kisah sendiri."])
 +B("Bab 5: Karya Ilmiah",[M("Karya Ilmiah")+" : baku, objektif, sistematis."])};
-DATA.english={t:"BUPENA English",isi:
+DATA.english={t:"BUPENA English",c:"5 Unit",w:"#e91e63",isi:
 B("Unit 1: Opinion",[M("Opinion")+" : I think. "+M("Suggestion")+" : You should. "+M("Agreement")+" : I agree."])
 +B("Unit 2: Narrative",[M("Narrative")+" : Orientation, Complication, Resolution. Past Tense Verb 2."])
 +B("Unit 3: Analytical",[M("Analytical")+" : Thesis, Arguments, Reiteration."])
 +B("Unit 4: Hortatory",[M("Hortatory")+" : Thesis, Arguments, Recommendation."])
 +B("Unit 5: Song",[M("Metaphor")+" : perumpamaan langsung. "+M("Simile")+" : like / as. "+M("Personification")+" : benda mati seolah hidup."])};
-DATA.biologi={t:"BUPENA Biologi",isi:
+DATA.biologi={t:"BUPENA Biologi",c:"6 Bab",w:"#4caf50",isi:
 B("Bab 1: Sel",[M("Mitokondria")+" : ATP. "+M("Nukleus")+" : DNA. "+M("Ribosom")+" : protein. "+M("Kloroplas")+" : fotosintesis. "+M("Lisosom")+" : pencernaan."])
 +B("Bab 2: Jaringan",[M("Xilem")+" : air akar ke daun. "+M("Floem")+" : hasil fotosintesis."])
 +B("Bab 3: Gerak",[M("Engsel")+" : 1 arah (lutut). "+M("Peluru")+" : segala arah (bahu). "+M("Putar")+" : memutar (leher)."])
 +B("Bab 4: Darah",[M("Jantung")+" : 4 ruang. "+M("Eritrosit")+" : bawa O2. "+M("Leukosit")+" : lawan penyakit. "+M("Trombosit")+" : bekukan darah."])
 +B("Bab 5: Pencernaan",[M("Amilase")+" : amilum jadi gula. "+M("Pepsin")+" : protein jadi pepton. "+M("Lipase")+" : lemak jadi asam lemak. "+M("Alveolus")+" : O2/CO2."])
 +B("Bab 6: Ekskresi",[M("Nefron")+" : unit ginjal."])};
-DATA.pancasila={t:"BUPENA Pancasila",isi:
+DATA.pancasila={t:"BUPENA Pancasila",c:"6 Bab",w:"#e53935",isi:
 B("Bab 1: Pancasila",[M("Pancasila")+" : dasar negara. Sila 1 Ketuhanan, 2 Kemanusiaan, 3 Persatuan, 4 Kerakyatan, 5 Keadilan."])
 +B("Bab 2: UUD 1945",[M("UUD")+" : hukum tertinggi. Pasal 1 Ayat 1: negara kesatuan berbentuk republik. Amandemen 4x."])
 +B("Bab 3: HAM",[M("HAM")+" : hak sejak lahir."])
 +B("Bab 4: Bhinneka",[M("Bhinneka")+" : berbeda-beda tetap satu."])
 +B("Bab 5: Demokrasi",[M("Demokrasi")+" : dari, oleh, untuk rakyat."])
 +B("Bab 6: Warga",[M("Hak")+" : pendidikan, pekerjaan. "+M("Kewajiban")+" : pajak, bela negara."])};
-DATA.arab={t:"BUPENA Arab",isi:
+DATA.arab={t:"BUPENA Arab",c:"5 Bab",w:"#009688",isi:
 B("Bab 1: Isim, Fiil, Harf",[M("Isim")+" : kata benda. "+M("Fiil")+" : kata kerja. "+M("Harf")+" : sambung."])
 +B("Bab 2: Mubtada dan Khobar",[M("Mubtada")+" : subjek. "+M("Khobar")+" : predikat."])
 +B("Bab 3: Dhomir",[M("Dhomir")+" : Ana=saya, Anta=kamu (lk), Anti=kamu (pr), Huwa=dia (lk), Hiya=dia (pr), Nahnu=kami."])
 +B("Bab 4: Madhi dan Mudhori",[M("Madhi")+" : lampau. "+M("Mudhori")+" : sekarang / akan."])
 +B("Bab 5: Angka",[M("Angka")+" : wahid, itsnain, tsalatsah, arbaah, khomsah, sittah, sabah, tsamaniyah, tisah, asyroh."])};
-DATA.pai={t:"BUPENA PAI",isi:
+DATA.pai={t:"BUPENA PAI",c:"6 Bab",w:"#2e7d32",isi:
 B("Bab 1: Iman",[M("Rukun Iman")+" : 6: Allah, Malaikat, Kitab, Rasul, Hari Akhir, Qadha Qadar."])
 +B("Bab 2: Kitab dan Rasul",[M("Kitab")+" : Taurat-Musa, Zabur-Daud, Injil-Isa, Al-Quran-Muhammad. Ulul Azmi: Nuh, Ibrahim, Musa, Isa, Muhammad."])
 +B("Bab 3: Hari Akhir",[M("Hari Akhir")+" : kiamat, Barzakh, Hisab."])
 +B("Bab 4: Akhlak",[M("Terpuji")+" : jujur, amanah, sabar. "+M("Tercela")+" : bohong, sombong."])
 +B("Bab 5: Shalat dan Puasa",[M("Shalat")+" : Subuh 2, Dzuhur 4, Ashar 4, Maghrib 3, Isya 4."])
 +B("Bab 6: Sejarah Islam",[M("Sejarah")+" : Lahir 571 M, Hijrah 622 M. Khulafaur Rasyidin: Abu Bakar, Umar, Utsman, Ali."])};
-DATA.pjok={t:"BUPENA PJOK",isi:
+DATA.pjok={t:"BUPENA PJOK",c:"5 Bab",w:"#1976d2",isi:
 B("Bab 1: Bola Besar",[M("Sepak Bola")+" : 11 pemain, 2x45 menit. "+M("Voli")+" : 6 pemain. "+M("Basket")+" : 5 pemain."])
 +B("Bab 2: Bola Kecil",[M("Bulu Tangkis")+" : servis, smash, dropshot."])
 +B("Bab 3: Atletik",[M("Atletik")+" : sprint 100m, 800m, maraton. Lompat jauh / tinggi. Tolak peluru."])
 +B("Bab 4: Senam",[M("Senam")+" : roll, kayang, handstand."])
 +B("Bab 5: Kebugaran",[M("Kebugaran")+" : kekuatan, kecepatan, daya tahan, kelenturan, kelincahan, keseimbangan."])};
-DATA.bk={t:"BUPENA BK",isi:
+DATA.bk={t:"BUPENA BK",c:"5 Bab",w:"#7b1fa2",isi:
 B("Bab 1: Diri",[M("Konsep Diri")+" : cara memandang diri."])
 +B("Bab 2: Belajar",[M("Belajar")+" : jadwal, Pomodoro 25 menit, jangan SKS."])
 +B("Bab 3: Stres",[M("Stres")+" : olahraga, cerita ke guru BK."])
 +B("Bab 4: Karir",[M("Karir")+" : dari minat, bakat, kemampuan, peluang."])
 +B("Bab 5: Bullying",[M("Bullying")+" : perundungan berulang. Lapor guru / orang tua, simpan bukti."])};
-DATA.sejarah={t:"BUPENA Sejarah",isi:
+DATA.sejarah={t:"BUPENA Sejarah",c:"5 Bab",w:"#795548",isi:
 B("Bab 1: Masuk Islam",[M("Masuk Islam")+" : perdagangan, perkawinan, dakwah, pesantren. Demak pertama di Jawa."])
 +B("Bab 2: Kerajaan",[M("Kerajaan")+" : Demak, Aceh, Mataram, Gowa."])
 +B("Bab 3: VOC",[M("VOC")+" : 1602, monopoli rempah, bangkrut 1799."])
 +B("Bab 4: Perlawanan",[M("Perlawanan")+" : Diponegoro 1825-1830, Pattimura, Cut Nyak Dien, Imam Bonjol."])
 +B("Bab 5: Pergerakan",[M("Pergerakan")+" : Budi Utomo 20 Mei 1908. Sumpah Pemuda 28 Okt 1928."])};
-DATA.pkwu={t:"BUPENA PKWU",isi:
+DATA.pkwu={t:"BUPENA PKWU",c:"5 Bab",w:"#ff8f00",isi:
 B("Bab 1: Wirausaha",[M("Wirausaha")+" : berani risiko buat usaha baru. Ciri: kreatif, inovatif."])
 +B("Bab 2: Ide",[M("Ide")+" : dari hobi, masalah, tren."])
 +B("Bab 3: Kerajinan",[M("Kerajinan")+" : produk tangan. "+M("Rekayasa")+" : produk teknologi."])
 +B("Bab 4: Budidaya",[M("Budidaya")+" : perencanaan, persiapan, pemeliharaan, panen, pemasaran."])
 +B("Bab 5: Pemasaran",[M("4P")+" : Product, Price, Place, Promotion. "+H("Untung")+" : Harga Jual - Biaya. "+M("BEP")+" : titik impas."])};
-DATA.seni={t:"BUPENA Seni",isi:
+DATA.seni={t:"BUPENA Seni",c:"5 Bab",w:"#d81b60",isi:
 B("Bab 1: Rupa",[M("Rupa")+" : titik, garis, bidang, bentuk, warna, tekstur. 2D lukisan, 3D patung."])
 +B("Bab 2: Musik",[M("Musik")+" : melodi, ritme, harmoni, tempo. Gamelan, angklung."])
 +B("Bab 3: Tari",[M("Tari")+" : Saman Aceh, Kecak Bali, Jaipong Jabar."])
 +B("Bab 4: Teater",[M("Teater")+" : naskah, pemain, sutradara."])
 +B("Bab 5: Desain",[M("Desain")+" : kontras, repetisi, alignment, proximity."])};
-DATA.geografi={t:"BUPENA Geografi",isi:
+DATA.geografi={t:"BUPENA Geografi",c:"6 Bab",w:"#388e3c",isi:
 B("Bab 1: Flora Fauna",[M("Wallace")+" : Asiatis-Peralihan. "+M("Weber")+" : Peralihan-Australis. Asiatis: gajah, harimau. Australis: kanguru. Peralihan: anoa, komodo."])
 +B("Bab 2: SDA",[M("SDA")+" : dapat diperbarui (hutan, air) vs tidak (minyak, batu bara)."])
 +B("Bab 3: Mitigasi",[M("Mitigasi")+" : pra (edukasi), saat (evakuasi), pasca (rehabilitasi)."])
 +B("Bab 4: Bencana",[M("Bencana")+" : vulkanik, tektonik, hidrometeorologi. Ring of Fire."])
 +B("Bab 5: Peta",[M("Peta")+" : judul, skala, legenda, orientasi."])
 +B("Bab 6: Penduduk",[M("Penduduk")+" : Transmigrasi, Urbanisasi desa ke kota."])};
-DATA.sosiologi={t:"BUPENA Sosiologi",isi:
+DATA.sosiologi={t:"BUPENA Sosiologi",c:"6 Bab",w:"#6a1b9a",isi:
 B("Bab 1: Kelompok",[M("Primer")+" : akrab (keluarga). "+M("Sekunder")+" : formal (organisasi)."])
 +B("Bab 2: Interaksi",[M("Interaksi")+" : kontak + komunikasi. Asosiatif: kerja sama. Disosiatif: persaingan, konflik."])
 +B("Bab 3: Konflik",[M("Konflik")+" : Mediasi, Konsiliasi, Arbitrase, Ajudikasi."])
 +B("Bab 4: Stratifikasi",[M("Stratifikasi")+" : atas-menengah-bawah. "+M("Mobilitas")+" : pindah status."])
 +B("Bab 5: Lembaga",[M("Lembaga")+" : keluarga, pendidikan, agama, ekonomi, politik, hukum."])
 +B("Bab 6: Penyimpangan",[M("Penyimpangan")+" : melanggar norma. Preventif mencegah, Represif setelah terjadi."])};
-DATA.informatika={t:"BUPENA Informatika",isi:
+DATA.informatika={t:"BUPENA Informatika",c:"6 Bab",w:"#0288d1",isi:
 B("Bab 1: Komputasional",[M("Komputasional")+" : Dekomposisi, Pola, Abstraksi, Algoritma."])
 +B("Bab 2: Sistem",[M("Sistem")+" : Hardware fisik, Software program, Brainware pengguna. CPU otak, RAM sementara, ROM permanen."])
 +B("Bab 3: Jaringan",[M("Jaringan")+" : LAN gedung, MAN kota, WAN dunia. HTTP, TCP/IP, DNS."])
 +B("Bab 4: Algoritma",[M("Algoritma")+" : Sequence, Selection if-else, Repetition loop."])
 +B("Bab 5: Data",[M("Data")+" : fakta mentah. "+M("Informasi")+" : data diolah."])
 +B("Bab 6: Keamanan",[M("Keamanan")+" : jangan bagi password, pakai 2FA, jangan klik link sembarangan."])};
-DATA.rumusfisika={t:"Rumus Fisika",isi:
+DATA.rumusfisika={t:"Rumus Fisika",c:"Rumus Kilat",w:"#7c4dff",isi:
 B("Rumus Kilat Fisika",[H("GLB")+" : s = v x t",H("GLBB")+" : v = v0 + a.t | s = v0.t + 1/2 a.t kuadrat",H("Gaya")+" : F = m x a",H("Usaha")+" : W = F x s",H("EK")+" : 1/2 m v kuadrat",H("EP")+" : m g h",H("Momentum")+" : p = m x v",H("Tekanan")+" : P = F/A",H("Hidrostatis")+" : Ph = rho x g x h"])};
-DATA.rumusmatematika={t:"Rumus Matematika",isi:
+DATA.rumusmatematika={t:"Rumus Matematika",c:"Rumus Kilat",w:"#0d47a1",isi:
 B("Rumus Kilat Matematika",[H("Lingkaran")+" : (x-a) kuadrat + (y-b) kuadrat = r kuadrat",H("Peluang")+" : P(A) = n(A)/n(S)",H("Mean")+" : total x / n",H("Determinan")+" : det = a.d - b.c",H("Invers")+" : A invers = 1/det x adjoin",H("Sisa")+" : Sisa = P(k)"])};
-DATA.rumuskimia={t:"Rumus Kimia",isi:
+DATA.rumuskimia={t:"Rumus Kimia",c:"Rumus Kilat",w:"#ec407a",isi:
 B("Rumus Kilat Kimia",[H("Mol")+" : massa / Mr",H("Partikel")+" : mol x 6,02 x 10 pangkat 23",H("Volume STP")+" : mol x 22,4 L",H("Molaritas")+" : mol / Volume(L)",H("Pengenceran")+" : M1xV1 = M2xV2",H("pH")+" : -log[H+] | pH + pOH = 14",H("Delta H")+" : total produk - total reaktan"])};
-function openBab(k){
+var icons={ekonomi:"E",indonesia:"I",english:"EN",fisika:"F",kimia:"K",matematika:"M",pancasila:"P",biologi:"B",arab:"A",pai:"PAI",pjok:"PJOK",bk:"BK",sejarah:"S",pkwu:"PKWU",seni:"SE",geografi:"G",sosiologi:"SO",informatika:"IT",rumusfisika:"RF",rumusmatematika:"RM",rumuskimia:"RK"};
+var grid=document.getElementById('grid');
+Object.keys(DATA).forEach(function(k){
 var d=DATA[k];
-if(!d){alert("Bab belum ke-load, coba refresh");return;}
-document.getElementById('dTitle').textContent=d.t;
-document.getElementById('dBody').innerHTML=d.isi;
-document.getElementById('detail').classList.add('show');
-window.scrollTo(0,0);
-}
+var el=document.createElement('div');
+el.className='card';
+el.innerHTML='<div><div class=ic>'+icons[k]+'</div><b>'+d.t+'</b><br><small>'+d.c+'</small></div><button style="background:'+d.w+'">BUKA</button>';
+el.onclick=function(){document.getElementById('dTitle').textContent=d.t;document.getElementById('dBody').innerHTML=d.isi;document.getElementById('detail').classList.add('show');window.scrollTo(0,0);};
+grid.appendChild(el);
+});
 document.getElementById('btnBack').onclick=function(){document.getElementById('detail').classList.remove('show');};
 document.getElementById('shakiraBtn').onclick=function(){document.getElementById('ai').classList.add('open');};
 document.getElementById('closeAI').onclick=function(){document.getElementById('ai').classList.remove('open');};
