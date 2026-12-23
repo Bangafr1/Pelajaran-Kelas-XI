@@ -46,8 +46,9 @@ body{background:#eef2ff}
 .keybox{display:none;background:#fff3cd;padding:10px;font-size:12px;border-bottom:2px solid #f59e0b}
 .keybox.show{display:block}
 .keybox textarea{width:100%;padding:9px;border-radius:10px;border:1px solid #ddd;margin-top:6px;min-height:70px}
-.keybox button{background:#111;color:#fff;border:0;padding:8px 12px;border-radius:10px;font-weight:700;margin-top:6px;margin-right:4px;cursor:pointer}
-.test-res{margin-top:8px;padding:8px;border-radius:8px;background:#fff;border:1px solid #e5e7eb;font-size:11.5px;line-height:1.5;max-height:120px;overflow-y:auto;white-space:pre-line}
+.key-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.keybox button{background:#111;color:#fff;border:0;padding:8px 10px;border-radius:10px;font-weight:700;cursor:pointer}
+.test-res{margin-top:8px;padding:8px;border-radius:8px;background:#fff;border:1px solid #e5e7eb;font-size:11.5px;line-height:1.5;max-height:130px;overflow-y:auto;white-space:pre-line}
 .judul-shakira{color:#FF0000!important;font-size:18px!important;font-weight:900!important;display:block}
 .tanya-wrap{display:block;overflow:hidden;white-space:nowrap;width:100%;margin-top:3px}
 .tanya-shakira{color:#29B6F6!important;font-size:16px!important;font-weight:900!important;letter-spacing:0.5px;display:inline-block;text-shadow:0 1px 0 #fff,0 0 4px #B3E5FC;animation:geserKanan 10s linear infinite}
@@ -80,7 +81,7 @@ body{background:#eef2ff}
 
 <button id="shakiraBtn" class="shakira" style="width:calc(100% - 16px);text-align:left">
   <div class="avatar-wrap">
-    <img src="shakira.jpg" alt="Shakira AI">
+    <img class="shakira-avatar" src="shakira.jpg" alt="Shakira AI">
     <span class="love l1">💖</span><span class="love l2">💗</span><span class="love l3">💕</span>
   </div>
   <span style="flex:1;min-width:0">
@@ -109,7 +110,7 @@ body{background:#eef2ff}
   <div class="aibox">
     <div class="ahead">
       <div class="avatar-wrap kecil">
-        <img src="shakira.jpg" alt="Shakira">
+        <img class="shakira-avatar" src="shakira.jpg" alt="Shakira">
         <span class="love l1">💖</span><span class="love l2">💗</span><span class="love l3">💕</span>
       </div>
       <div><b>SHAKIRA AI 💖</b><br><small id="adminTrigger">Asisten Digital kamu</small></div>
@@ -117,12 +118,14 @@ body{background:#eef2ff}
     </div>
     <div class="keybox" id="keybox">
       <b>🔐 Mode Admin - Multi Gemini Key (Rahasia):</b><br>
-      <small>1 baris = 1 Key. Fallback otomatis jika kuota habis.</small>
-      <textarea id="geminiKey" placeholder="Paste Key 1 di baris 1&#10;Paste Key 2 di baris 2"></textarea>
-      <button id="saveGeminiBtn">💾 Simpan Semua Key</button>
-      <button id="testGeminiBtn" style="background:#0284c7">🔍 Tes Koneksi Key</button>
-      <button id="clearGeminiBtn" style="background:#fee2e2;color:#991b1b">Hapus Semua</button>
-      <button id="hideGeminiBtn" style="background:#666">Tutup</button>
+      <small>1 baris = 1 Gemini API Key (format AIza...). Fallback otomatis jika kuota habis.</small>
+      <textarea id="geminiKey" placeholder="Paste Gemini Key 1 di baris 1&#10;Paste Gemini Key 2 di baris 2"></textarea>
+      <div class="key-actions">
+        <button id="saveGeminiBtn">💾 Simpan Semua Key</button>
+        <button id="testGeminiBtn" style="background:#0284c7">🔍 Tes Koneksi Key</button>
+        <button id="clearGeminiBtn" style="background:#fee2e2;color:#991b1b">Hapus Semua</button>
+        <button id="hideGeminiBtn" style="background:#666">Tutup</button>
+      </div>
       <div id="keyInfo" style="margin-top:6px;color:#166534;font-weight:700"></div>
       <div id="testResult" class="test-res" style="display:none"></div>
     </div>
@@ -147,6 +150,17 @@ body{background:#eef2ff}
 </div>
 
 <script>
+var FALLBACK_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(
+  "<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><rect width='120' height='120' rx='60' fill='#ec4899'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='54' font-weight='bold' fill='#fff'>S</text></svg>"
+);
+document.querySelectorAll(".shakira-avatar").forEach(function(img){
+  img.addEventListener("error", function(){
+    if(img.dataset.fallbackApplied) return;
+    img.dataset.fallbackApplied = "1";
+    img.src = FALLBACK_AVATAR;
+  });
+});
+
 var B = function(t, ps){
   var s = "<div class='box'><h4>" + t + "</h4>";
   ps.forEach(function(p){ s += "<p>" + p + "</p>"; });
@@ -241,24 +255,27 @@ document.getElementById("testGeminiBtn").onclick = async function(){
     resBox.textContent = "❌ Tidak ada API Key untuk dites.";
     return;
   }
-  resBox.textContent = "⏳ Menguji " + keys.length + " Key...";
+  resBox.textContent = "⏳ Menguji " + keys.length + " Key (generateContent)...";
   var lines = [];
   for(var i = 0; i < keys.length; i++){
     var k = keys[i];
     var masked = k.slice(0, 6) + "..." + k.slice(-4);
+    var prefixNote = /^AIza/.test(k) ? "" : " [bukan format AIza]";
     try{
-      var resp = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(k));
+      var resp = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(k), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: "ping" }] }] })
+      });
+      var data = await resp.json().catch(function(){ return {}; });
       if(resp.ok){
-        lines.push("Key #" + (i+1) + " (" + masked + "): ✅ Aktif");
-      }else if(resp.status === 429){
-        lines.push("Key #" + (i+1) + " (" + masked + "): ⚠️ Kuota Habis / Rate Limit (429)");
-      }else if(resp.status === 400 || resp.status === 403){
-        lines.push("Key #" + (i+1) + " (" + masked + "): ❌ Invalid / Ditolak (" + resp.status + ")");
+        lines.push("Key #" + (i+1) + " (" + masked + "): ✅ Aktif" + prefixNote);
       }else{
-        lines.push("Key #" + (i+1) + " (" + masked + "): ⚠️ Status " + resp.status);
+        var msg = (data && data.error && data.error.message) ? data.error.message : ("HTTP " + resp.status);
+        lines.push("Key #" + (i+1) + " (" + masked + "): ❌ " + resp.status + " - " + msg + prefixNote);
       }
     }catch(err){
-      lines.push("Key #" + (i+1) + " (" + masked + "): 🌐 Gagal jaringan / CORS");
+      lines.push("Key #" + (i+1) + " (" + masked + "): 🌐 Gagal jaringan / CORS" + prefixNote);
     }
   }
   resBox.textContent = lines.join("\n");
@@ -306,6 +323,7 @@ async function askGemini(promptText){
   if(selectedImageBase64){
     parts.push({ inline_data: { mime_type: selectedImageMime, data: selectedImageBase64 } });
   }
+  var errors = [];
   for(var i = 0; i < keys.length; i++){
     try{
       var res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(keys[i]), {
@@ -313,13 +331,16 @@ async function askGemini(promptText){
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ contents: [{ parts: parts }] })
       });
-      var data = await res.json();
+      var data = await res.json().catch(function(){ return {}; });
       if(res.ok && data.candidates && data.candidates[0]){
         return data.candidates[0].content.parts.map(function(p){ return p.text || ""; }).join("");
       }
-    }catch(err){}
+      errors.push("Key #" + (i+1) + ": " + (data.error && data.error.message ? data.error.message : ("HTTP " + res.status)));
+    }catch(err){
+      errors.push("Key #" + (i+1) + ": gagal jaringan/CORS");
+    }
   }
-  return "Semua API Key gagal merespons. Periksa kuota atau koneksi internet.";
+  return "Semua API Key gagal merespons.\n" + errors.join("\n");
 }
 
 async function sendQuestion(text){
