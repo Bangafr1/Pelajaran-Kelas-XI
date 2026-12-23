@@ -1,15 +1,15 @@
-// app.js - VERSI A (Warna-warni + Bisa diklik)
+// app.js - FINAL (Rangkuman Lengkap + Tanpa Komplit + Thinking)
 var grid=document.getElementById('grid');
 var view=document.getElementById('view');
 var home=document.getElementById('home');
 var searchInput=document.getElementById('search');
 
+function clean(s){return (s||'').replace(/• Komplit/g,'').replace(/— Komplit/g,'').replace(/Komplit/g,'');}
+
 function cardHTML(key,d){
-return '<div class="card" style="border-top:5px solid '+d.w+'">'
-+'<div style="font-size:28px">'+d.t.split(' ')[0]+'</div>'
-+'<h3>'+d.t+'</h3><p>'+d.c+'</p>'
-+'<button onclick="openMapel(\''+key+'\')" style="background:'+d.w+';color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:700;width:100%;cursor:pointer">BUKA →</button>'
-+'</div>';
+var icon=d.t.split(' ')[0];
+var judul=d.t.replace(icon,'').trim();
+return '<div class="card"><div class="ico">'+icon+'</div><h3>'+judul+'</h3><p>'+clean(d.c)+'</p><button onclick="openMapel(\''+key+'\')" style="background:'+d.w+'">BUKA →</button></div>';
 }
 
 function render(list){
@@ -27,7 +27,7 @@ function openMapel(key){
 var d=DATA[key];
 home.style.display='none';
 view.style.display='block';
-view.innerHTML='<button onclick="backHome()" style="background:#eee;border:none;padding:8px 14px;border-radius:8px;cursor:pointer">← Kembali</button><h2 style="margin:12px 0 6px">'+d.t+'</h2><p style="color:#666;font-size:13px">'+d.c+'</p><div>'+d.isi+'</div>';
+view.innerHTML='<button onclick="backHome()" style="background:#eee;border:none;padding:8px 14px;border-radius:8px;cursor:pointer">← Kembali</button><h2 style="margin:12px 0 6px">'+d.t+'</h2><p style="color:#666;font-size:13px">'+clean(d.c)+'</p><div>'+clean(d.isi)+'</div>';
 window.scrollTo(0,0);
 }
 
@@ -92,7 +92,17 @@ var q=chatInput.value.trim();
 if(!q) return;
 addMsg(q,'user');
 chatInput.value='';
-setTimeout(function(){addMsg(shakiraJawab(q),'ai');},400);
+var think=document.createElement('div');
+think.className='msg ai';
+think.id='thinking';
+think.innerHTML='<span style="font-size:18px">💖</span> <span class="thinking"><i></i><i></i><i></i></span> Shakira lagi mikir...';
+chatBox.appendChild(think);
+chatBox.scrollTop=chatBox.scrollHeight;
+setTimeout(function(){
+var t=document.getElementById('thinking');
+if(t) t.remove();
+addMsg(shakiraJawab(q),'ai');
+},900);
 }
 
 if(sendBtn) sendBtn.onclick=sendChat;
@@ -104,7 +114,17 @@ fotoInput.addEventListener('change',function(e){
 var file=e.target.files[0];
 if(!file) return;
 addMsg('📷 Foto terkirim! Lagi aku liat ya...','user');
-setTimeout(function(){addMsg('Fotonya udah aku liat! 💖 Ceritain ini soal apa? Tulis soalnya di chat ya, biar aku bantu step by step!','ai');},800);
+var think=document.createElement('div');
+think.className='msg ai';
+think.id='thinking';
+think.innerHTML='<span style="font-size:18px">💖</span> <span class="thinking"><i></i><i></i><i></i></span> Shakira lagi liat fotonya...';
+chatBox.appendChild(think);
+chatBox.scrollTop=chatBox.scrollHeight;
+setTimeout(function(){
+var t=document.getElementById('thinking');
+if(t) t.remove();
+addMsg('Fotonya udah aku liat! 💖 Ceritain ini soal apa? Tulis soalnya di chat ya, biar aku bantu step by step!','ai');
+},900);
 });
 }
 
