@@ -252,8 +252,10 @@ for(var ki=0;ki<keys.length;ki++){
 for(var i=0;i<models.length;i++){
 var parts=[{text:
 "Kamu Shakira AI, Asisten Digital akrab kayak teman dekat. Jawab bahasa Indonesia santai, lucu dikit. Pakai sapaan bestie/sayang/bro, tetap sopan dan benar. Kalau ada foto, baca soal di foto, tulis ulang soalnya, jawab langkah jelas + jawaban akhir. Jangan tampilkan kode JSON. Pertanyaan: "+val}];
-if(img)parts.push({inlineData:
-{mimeType:"image/jpeg",data:[STRIPPED]
+if(img){
+parts.push({inlineData:
+{mimeType:"image/jpeg",data:img}});
+}
 try{
 var res=await fetch(
 "https://generativelanguage.googleapis.com/v1beta/models/"
