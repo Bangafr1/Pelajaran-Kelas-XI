@@ -10,12 +10,23 @@ body{background:#f1f2f6;color:#222;padding-bottom:20px}
 header{background:linear-gradient(180deg,#ff7a00,#ff5e00);color:#fff;text-align:center;padding:18px 14px 20px;border-radius:0 0 18px 18px}
 header h1{font-size:28px;letter-spacing:4px}
 header p{font-size:12px;opacity:.95;line-height:1.5}
-.shakira-banner{display:flex;align-items:center;gap:12px;background:#ffe0ec;border:2px solid #ffb3c8;border-radius:16px;padding:10px 12px;margin:12px 10px 0;cursor:pointer}
-.shakira-banner img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid #ff2e88;background:#fff}
-.shakira-banner .txt{flex:1;text-align:left}
+.shakira-banner{display:flex;align-items:center;gap:12px;background:#ffe0ec;border:2px solid #ffb3c8;border-radius:16px;padding:10px 12px;margin:12px 10px 0;cursor:pointer;overflow:hidden;position:relative}
+.foto-wrap{position:relative;width:58px;height:58px;flex-shrink:0}
+.foto-wrap img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid #ff2e88;background:#fff;position:relative;z-index:2}
+.love{position:absolute;font-size:14px;animation:fly 2.2s infinite;z-index:1;opacity:0}
+.love:nth-child(2){left:-4px;top:-6px;animation-delay:.2s}
+.love:nth-child(3){right:-4px;top:6px;animation-delay:.6s}
+.love:nth-child(4){left:8px;bottom:-6px;animation-delay:1s}
+@keyframes fly{0%{transform:translateY(8px) scale(.6);opacity:0}30%{opacity:1}100%{transform:translateY(-18px) scale(1.2);opacity:0}}
+.shakira-banner .txt{flex:1;text-align:left;overflow:hidden}
 .shakira-banner h2{color:#e60023;font-size:20px;letter-spacing:.5px}
-.shakira-banner p{color:#2196f3;font-weight:800;font-size:17px}
-.shakira-banner .arrow{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#ff8c00,#ffd600);display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;font-weight:900;flex-shrink:0}
+.marquee{overflow:hidden;white-space:nowrap}
+.marquee span{display:inline-block;color:#c084fc;font-weight:900;font-size:16px;animation:jalan 4s linear infinite}
+@keyframes jalan{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.shakira-banner .arrow{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#ff0080,#ff8c00,#ffd600);display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;flex-shrink:0;box-shadow:0 0 0 3px #fff,0 6px 14px rgba(255,0,128,.5);animation:denyut 1.6s infinite;position:relative;overflow:hidden}
+.shakira-banner .arrow::after{content:'';position:absolute;top:-50%;left:-60%;width:50%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:rotate(25deg);animation:kilau 2s infinite}
+@keyframes denyut{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes kilau{0%{left:-60%}100%{left:130%}}
 .search{max-width:720px;margin:12px auto 0;background:#fff;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-left:10px;margin-right:10px}
 .search input{flex:1;border:none;outline:none;font-size:14px}
 .search button{border:none;background:#eee;width:28px;height:28px;border-radius:8px;font-weight:800}
@@ -37,6 +48,11 @@ header p{font-size:12px;opacity:.95;line-height:1.5}
 .msg{max-width:85%;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.5}
 .msg.user{align-self:flex-end;background:#7b2ff7;color:#fff}
 .msg.ai{align-self:flex-start;background:#f0f0f5}
+.thinking{display:flex;gap:4px;align-items:center}
+.thinking i{width:8px;height:8px;border-radius:50%;background:#ff2e88;display:inline-block;animation:lompat .8s infinite}
+.thinking i:nth-child(2){animation-delay:.15s}
+.thinking i:nth-child(3){animation-delay:.3s}
+@keyframes lompat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid #eee}
 .chat-input input{flex:1;border:1px solid #ddd;border-radius:999px;padding:10px 12px;outline:none}
 .chat-input button{background:#7b2ff7;color:#fff;border:none;padding:10px 14px;border-radius:999px;font-weight:700}
@@ -47,27 +63,23 @@ header p{font-size:12px;opacity:.95;line-height:1.5}
 </style>
 </head>
 <body>
-<header><h1>BUPENA</h1><p>Buku Pendamping Siswa • SMA / MA Kelas XI<br>Kurikulum Merdeka • Rangkuman + Soal PG & Isian</p></header>
+<header><h1>BUPENA</h1><p>Buku Pendamping Siswa • SMA / MA Kelas XI<br>Kurikulum Merdeka • Rangkuman Lengkap</p></header>
 
 <div class="shakira-banner" onclick="toggleChat()">
-<img src="shakira.jpg" onerror="this.src='https://cdn-icons-png.flaticon.com/512/4140/4140048.png'">
-<div class="txt"><h2>SHAKIRA AI</h2><p>💬 Shakira sekarang</p></div>
-<div class="arrow">→</div>
+<div class="foto-wrap"><span class="love">💖</span><span class="love">💕</span><span class="love">💖</span><img src="shakira.jpg" onerror="this.src='https://cdn-icons-png.flaticon.com/512/4140/4140048.png'"></div>
+<div class="txt"><h2>SHAKIRA AI</h2><div class="marquee"><span>💬 Tanya Shakira Sekarang 💬 Tanya Shakira Sekarang 💬</span></div></div>
+<div class="arrow">✨➜</div>
 </div>
 
 <div class="search"><span>🔍</span><input id="search" placeholder="Cari buku..."><button onclick="document.getElementById('search').value='';document.getElementById('search').dispatchEvent(new Event('input'))">✕</button></div>
-
 <div class="wrap" id="home"><div class="grid" id="grid"></div></div>
 <div class="wrap" id="view" style="display:none"></div>
-
 <div class="footer"><a class="wa" href="https://wa.me/6285886601086">💬 Contact Support : 085886601086</a><p>Created by : <b>Bang Afri @2026</b></p></div>
-
 <div class="chat" id="chatPanel">
 <div class="chat-head"><span>💖 Shakira AI</span><button onclick="toggleChat()">✕</button></div>
 <div id="chatBox"><div class="msg ai">Halo bestie! 💖 Aku Shakira! Mau belajar apa hari ini?</div></div>
 <div class="chat-input"><label style="background:#eee;padding:10px;border-radius:999px;cursor:pointer">📷<input type="file" id="fotoInput" accept="image/*" style="display:none"></label><input id="chatInput" placeholder="Tanya Shakira..."><button id="sendBtn">Kirim</button></div>
 </div>
-
 <script src="materi.js"></script>
 <script src="app.js"></script>
 <script>
