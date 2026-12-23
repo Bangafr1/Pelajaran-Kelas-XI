@@ -69,11 +69,10 @@ var arr=v.split(/[\n,]+/)
 .map(function(x){return x.trim();})
 .filter(function(x){return x.length>10;});
 if(arr.length===0){
-alert('Key-nya belum diisi / kependekan');
+alert('Key-nya belum diisi');
 return;
 }
 localStorage.setItem('gemini_keys',arr.join("\n"));
-localStorage.removeItem('gemini_key');
 document.getElementById('keyInfo').textContent=
 'Tersimpan '+arr.length+' Key!';
 alert('Berhasil tersimpan '+arr.length+' Key!');
@@ -91,45 +90,6 @@ document.getElementById('keyInfo').textContent=
 };
 document.getElementById('hideGeminiBtn').onclick=function(){
 document.getElementById('keybox').classList.remove('show');
-};
-var pendingImg=null;
-var pendingImgUrl=null;
-document.getElementById('photoBtn').onclick=function(){
-document.getElementById('fileInput').click();
-};
-document.getElementById('fileInput').onchange=function(e){
-var f=e.target.files[0];
-if(!f)return;
-var r=new FileReader();
-r.onload=function(ev){
-var img=new Image();
-img.onload=function(){
-var c=document.createElement('canvas');
-var maxW=1200;
-var sc=Math.min(1,maxW/img.width);
-c.width=img.width*sc;
-c.height=img.height*sc;
-var ctx=c.getContext('2d');
-ctx.drawImage(img,0,0,c.width,c.height);
-var du=c.toDataURL('image/jpeg',0.85);
-pendingImg=du.split(',')[1];
-pendingImgUrl=du;
-document.getElementById('imgThumb').src=du;
-document.getElementById('imgPrev').style.display='block';
-document.getElementById('q').placeholder=
-'Foto udah masuk! Ketik pertanyaanmu';
-document.getElementById('q').focus();
-};
-img.src=ev.target.result;
-};
-r.readAsDataURL(f);
-};
-document.getElementById('removeImgBtn').onclick=function(){
-pendingImg=null;
-pendingImgUrl=null;
-document.getElementById('imgPrev').style.display='none';
-document.getElementById('fileInput').value='';
-document.getElementById('q').placeholder='Tanya apa aja...';
 };
 function fmt(n){
 if(!isFinite(n))return n;
@@ -182,24 +142,13 @@ var s=q.toLowerCase();
 if(s.includes('halo')
 ||s.includes('hai')
 ||s.includes('hello'))
-return "Halo juga bestieee! 💖\n\nAkhirnya kamu nongol juga, Shakira udah kangen nih. Mau nanya pelajaran apa hari ini? Gas aja, Shakira temenin sampai paham!";
-if(s.includes('kamu sedang apa')
-||s.includes('lagi apa'))
-return "Aku lagi nungguin kamu nih bestie 😭💖\n\nMau dibantuin apa nih? Soal MTK yang bikin pusing? Atau mau curhat?";
-if(s.includes('siapa kamu')
-||s.includes('kamu siapa'))
-return "Kenalin bestie, aku Shakira AI 💖\n\nAku Asisten Digital kamu, teman sebangku yang pinter, lucu, dan selalu siap bantuin kamu.";
+return "Halo juga bestieee! 💖 Mau nanya pelajaran apa hari ini?";
+if(s.includes('siapa kamu'))
+return "Kenalin bestie, aku Shakira AI 💖 Aku Asisten Digital kamu.";
 if(s.includes('mimisan'))
-return "Waduh bestie, mimisan ya? Tenang 😭💖\n\n1. Duduk tegak, condong ke depan. 2. Pencet cuping hidung 10-15 menit. 3. Napas lewat mulut. 4. Kompres dingin. 5. Jangan ngupil 24 jam.\n\nKe dokter kalau darah ga berhenti >20 menit ya!";
-if(s.includes('ngantuk')
-||s.includes('cara belajar'))
-return "Hahaha ngantuk mulu nih? Sama 😴\n\n1. Tidur 7-9 jam. 2. Pomodoro 25 menit fokus, 5 menit istirahat. 3. Jangan rebahan. 4. Minum air, cuci muka. 5. Jauhin HP!";
+return "Duduk tegak, condong ke depan. Pencet cuping hidung 10-15 menit. Napas lewat mulut. Kompres dingin.";
 if(s.includes('inflasi'))
-return "Oke bestie, inflasi musuh dompet 😭\n\nInflasi = kenaikan harga umum & terus menerus. Ringan <10%, Sedang 10-30%, Berat 30-100%, Hiper >100%. Demand Pull: permintaan > penawaran. Cost Push: biaya naik.";
-if(s.includes('obat apa')
-||s.includes('cazetin')
-||s.includes('nystatin'))
-return "Itu CAZETIN Nystatin Drops 15 mL 😍\n\nObat jamur (Nystatin) untuk sariawan jamur di mulut / lidah putih karena Candida. Cara di foto: 2 x 1 mL. Tetesin di mulut, tahan sebentar, baru telan. Ini obat resep dokter, jangan minum sembarangan ya, tanya dokter/apoteker dulu!";
+return "Inflasi = kenaikan harga umum & terus menerus. Ringan <10%, Sedang 10-30%, Berat 30-100%, Hiper >100%.";
 return null;
 }
 function isErrorText(t){
@@ -215,7 +164,7 @@ if(x.length<10)return true;
 return false;
 }
 async function askMetaAI(val){
-var prompt="Kamu Shakira AI, Asisten Digital yang akrab kayak teman dekat. Jawab bahasa Indonesia santai, lucu dikit, humor ringan. Pakai sapaan bestie/sayang/bro, tetap sopan dan benar. Jangan kaku. Jangan tampilkan kode JSON. Pertanyaan: "+val;
+var prompt="Kamu Shakira AI, Asisten Digital yang akrab kayak teman dekat. Jawab bahasa Indonesia santai, lucu dikit. Pertanyaan: "+val;
 try{
 var res=await fetch(
 "https://text.pollinations.ai/"
@@ -223,39 +172,14 @@ var res=await fetch(
 var txt=await res.text();
 if(!isErrorText(txt))return txt;
 }catch(e){}
-var res2=await fetch(
-"https://text.pollinations.ai/openai",
-{method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({messages:
-[{role:"user",content:prompt}],
-model:"openai"})});
-var txt2=await res2.text();
-try{
-var j=JSON.parse(txt2);
-if(j.choices&&j.choices[0])
-return j.choices[0].message.content;
-}catch(e){}
-if(isErrorText(txt2))
-throw new Error('meta_error');
-return txt2;
+return "Coba lagi ya bestie";
 }
-async function askGemini(val,img){
+async function askGemini(val){
 var keys=getKeys();
 if(keys.length===0)throw new Error('no_key');
-var models=[
-"gemini-2.5-flash",
-"gemini-2.0-flash",
-"gemini-1.5-flash"];
-var last=null;
+var models=["gemini-2.5-flash","gemini-2.0-flash"];
 for(var ki=0;ki<keys.length;ki++){
 for(var i=0;i<models.length;i++){
-var parts=[{text:
-"Kamu Shakira AI, Asisten Digital akrab kayak teman dekat. Jawab bahasa Indonesia santai, lucu dikit. Pakai sapaan bestie/sayang/bro, tetap sopan dan benar. Kalau ada foto, baca soal di foto, tulis ulang soalnya, jawab langkah jelas + jawaban akhir. Jangan tampilkan kode JSON. Pertanyaan: "+val}];
-if(img){
-parts.push({inlineData:
-{mimeType:"image/jpeg",data:img}});
-}
 try{
 var res=await fetch(
 "https://generativelanguage.googleapis.com/v1beta/models/"
@@ -263,24 +187,21 @@ var res=await fetch(
 {method:"POST",
 headers:{"Content-Type":"application/json",
 "x-goog-api-key":keys[ki]},
-body:JSON.stringify({contents:
-[{parts:parts}]})});
+body:JSON.stringify({contents:[{parts:
+[{text:"Kamu Shakira AI, jawab bahasa Indonesia santai, lucu dikit. Pertanyaan: "+val}]}]})});
 var data=await res.json();
-if(data.error)
-throw new Error(data.error.message);
-var out=data.candidates[0]
-.content.parts[0].text;
+if(data.error)throw new Error(data.error.message);
+var out=data.candidates[0].content.parts[0].text;
 if(!isErrorText(out))return out;
-}catch(e){last=e;}
+}catch(e){}
 }
 }
-throw last||new Error('gemini_error');
+throw new Error('gemini_error');
 }
 async function send(){
 var inp=document.getElementById('q');
 var val=inp.value.trim();
-if(!val&&!pendingImg)return;
-if(!val)val="Tolong jawab soal di foto ini";
+if(!val)return;
 var chat=document.getElementById('chat');
 if(val==='gantikey123'){
 inp.value='';
@@ -290,7 +211,7 @@ getKeys().length?
 'Udah tersimpan '+getKeys().length+' Key.'
 :'Belum ada Key.';
 document.getElementById('keybox').classList.add('show');
-chat.innerHTML+='<div class="msg">Oke, mode admin dibuka ya. Jangan dishare! 🔐<br>1 baris = 1 Key.</div>';
+chat.innerHTML+='<div class="msg">Oke, mode admin dibuka ya. Jangan dishare! 🔐</div>';
 chat.scrollTop=chat.scrollHeight;
 return;
 }
@@ -301,47 +222,11 @@ chat.innerHTML+='<div class="msg">Siap, kotak key udah ditutup lagi, aman! 🔒<
 chat.scrollTop=chat.scrollHeight;
 return;
 }
-var myHtml="";
-if(pendingImgUrl)
-myHtml+='<img src="'+pendingImgUrl+'">';
-myHtml+=val;
-chat.innerHTML+='<div class="msg me">'+myHtml+'</div>';
+chat.innerHTML+='<div class="msg me">'+val+'</div>';
 inp.value='';
-var curImg=pendingImg;
-pendingImg=null;
-pendingImgUrl=null;
-document.getElementById('imgPrev').style.display='none';
-document.getElementById('fileInput').value='';
-document.getElementById('q').placeholder='Tanya apa aja...';
 var id='L'+Date.now();
 chat.innerHTML+='<div class="msg" id="'+id+'"><div class="typing"><span class="pen">✍️</span><span class="dot"></span><span class="dot d2"></span><span class="dot d3"></span></div></div>';
 chat.scrollTop=chat.scrollHeight;
-if(curImg){
-var cepatFoto=offline(val);
-if(cepatFoto){
-document.getElementById(id).innerHTML=
-cepatFoto.replace(/\n/g,'<br>');
-chat.scrollTop=chat.scrollHeight;
-return;
-}
-if(getKeys().length===0){
-document.getElementById(id).innerHTML=
-'Ehh bestie, fotonya belum bisa dibaca karena Key belum ada. Ketik gantikey123 buat cek key-nya ya. Fotomu jelas kok, bukan blur!';
-chat.scrollTop=chat.scrollHeight;
-return;
-}
-try{
-var ans=await askGemini(val,curImg);
-if(isErrorText(ans))throw new Error('bad');
-document.getElementById(id).innerHTML=
-ans.replace(/\n/g,'<br>');
-}catch(e){
-document.getElementById(id).innerHTML=
-'Aduh bestie, Shakira gagal baca foto nih. Bukan karena fotomu blur, fotomu jelas kok! Tapi semua Key-nya kayaknya bermasalah / kuota habis. Coba ketik gantikey123, tambah key baru, kirim lagi ya!';
-}
-chat.scrollTop=chat.scrollHeight;
-return;
-}
 var hitung=calcMath(val);
 if(hitung){
 document.getElementById(id).innerHTML=
@@ -359,7 +244,7 @@ return;
 try{
 var jawaban="";
 if(getKeys().length>0){
-try{jawaban=await askGemini(val,null);}
+try{jawaban=await askGemini(val);}
 catch(e){jawaban=await askMetaAI(val);}
 }else{jawaban=await askMetaAI(val);}
 if(isErrorText(jawaban))throw new Error('bad');
