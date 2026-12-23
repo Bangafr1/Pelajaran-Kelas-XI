@@ -1,8 +1,30 @@
-var B=function(t,ps){
-var s="<div class=box><h4>"+t+"</h4>";
-ps.forEach(function(p){s+="<p>"+p+"</p>";});
-return s+"</div>";
-};
+function B(judul, arr){
+  let isi = arr.map(s=>{
+    // Rumus: Mol = ... -> Mol merah
+    if(s.includes('=') && !s.includes('http')){
+      let i = s.indexOf('=');
+      let kiri = s.slice(0,i).trim();
+      let kanan = s.slice(i).trim();
+      // kalau kiri-nya panjang banget (kalimat), jangan dimerahin semua, ambil 2 kata pertama aja
+      if(kiri.length > 35){
+        return `<p>${s}</p>`;
+      }
+      return `<p><span class="kunci">${kiri}</span> <span style="color:#111">${kanan}</span></p>`;
+    }
+    // Istilah: Penjelasan -> Istilah merah
+    if(s.includes(':')){
+      let i = s.indexOf(':');
+      let kiri = s.slice(0,i).trim();
+      let kanan = s.slice(i).trim();
+      if(kiri.length > 35){
+        return `<p>${s}</p>`;
+      }
+      return `<p><span class="kunci">${kiri}</span> <span style="color:#111">${kanan}</span></p>`;
+    }
+    return `<p style="color:#111">${s}</p>`;
+  }).join('');
+  return `<div class="bab"><div class="bab-judul">${judul}</div><div class="bab-isi">${isi}</div></div>`;
+}
 var DATA={
 ekonomi:{t:"📊 BUPENA Ekonomi",c:"6 Bab • Komplit",w:"#ff9800",isi:
 B("Bab 1: Badan Usaha — Komplit",[
