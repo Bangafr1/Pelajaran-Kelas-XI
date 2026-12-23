@@ -209,6 +209,11 @@ display:inline-block;animation:loncat 1s infinite}
 .bab-isi{color:#111;line-height:1.7}
 .bab-isi p{margin:6px 0}
 .card button{background:#2196f3!important;color:#fff!important;opacity:1!important;pointer-events:auto!important;cursor:pointer!important}
+.card,.card button,#grid{pointer-events:auto!important;position:relative;z-index:10}
+.card button{z-index:20!important}
+#overlay,.overlay,.backdrop,.modal-backdrop{pointer-events:none!important}
+header{pointer-events:none}
+header button,header a{pointer-events:auto}
 </style>
 </head>
 <body>
