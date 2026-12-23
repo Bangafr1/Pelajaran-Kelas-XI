@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUPENA - Kelas XI</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Arial;margin:0;padding:0}
+body{background:#eef2ff;min-height:100vh}
+.header{background:linear-gradient(90deg,#ff5722,#ff9800);color:white;text-align:center;padding:7px 8px 8px;border-radius:0 0 18px 18px}
+.header h1{font-size:23px;letter-spacing:8px;line-height:1}
+.header p{font-size:10px;line-height:1.4;opacity:.95}
+.shakira{background:#fce7f3;margin:6px 8px 0;padding:9px 10px;border-radius:14px;display:flex;gap:10px;align-items:center;box-shadow:0 2px 8px rgba(190,24,93,.15);cursor:pointer;border:1px solid #f9a8d4}
+.shakira img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid white}
+.shakira .mid{flex:1;line-height:1.3}
+.shakira .judul{color:#9d174d;font-size:15px;font-weight:900;letter-spacing:.5px}
+.shakira .tanya{font-size:13.5px;font-weight:800;color:#111;margin-top:1px}
+.shakira .sub{font-size:11.5px;color:#4b5563;margin-top:1px;font-weight:500}
+.shakira .arrow{background:#be185d;color:white;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.search{margin:6px 8px;background:white;border-radius:20px;padding:6px 12px;display:flex;gap:6px;align-items:center;box-shadow:0 1px 5px rgba(0,0,0,.08)}
+.search input{border:none;outline:none;flex:1;font-size:12.5px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:0 8px 5px}
+.card{background:white;border-radius:12px;overflow:hidden;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.07);display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;min-height:92px}
+.card:active{transform:scale(.97)}
+.card .top{padding:6px 2px 2px}
+.card .icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;margin:0 auto 3px;color:white}
+.card b{font-size:10.5px;line-height:1.1;display:block;color:#111}
+.card small{font-size:8.5px;color:#6b7280}
+.card button{width:100%;border:none;color:white;font-weight:800;font-size:10.5px;padding:6px 0;cursor:pointer;display:block}
+.i1{background:linear-gradient(135deg,#f59e0b,#f97316)} .i2{background:linear-gradient(135deg,#3b82f6,#06b6d4)} .i3{background:linear-gradient(135deg,#ec4899,#f43f5e)} .i4{background:linear-gradient(135deg,#14b8a6,#22c55e)} .i5{background:linear-gradient(135deg,#f97316,#eab308)} .i6{background:linear-gradient(135deg,#f59e0b,#facc15)} .i7{background:linear-gradient(135deg,#ef4444,#dc2626)} .i8{background:linear-gradient(135deg,#22c55e,#16a34a)} .i9{background:linear-gradient(135deg,#0ea5e9,#0284c7)} .i10{background:linear-gradient(135deg,#22c55e,#15803d)} .i11{background:linear-gradient(135deg,#2563eb,#1d4ed8)} .i12{background:linear-gradient(135deg,#9333ea,#7c3aed)} .i13{background:linear-gradient(135deg,#78716c,#57534e)} .i14{background:linear-gradient(135deg,#f59e0b,#ea580c)} .i15{background:linear-gradient(135deg,#db2777,#be185d)} .i16{background:linear-gradient(135deg,#16a34a,#15803d)} .i17{background:linear-gradient(135deg,#7e22ce,#6d28d9)} .i18{background:linear-gradient(135deg,#0288d1,#0369a1)} .i19{background:linear-gradient(135deg,#7c3aed,#5b21b6)} .i20{background:linear-gradient(135deg,#1e40af,#1e3a8a)} .i21{background:linear-gradient(135deg,#f43f5e,#e11d48)}
+.b1{background:#ff9800}.b2{background:#2196f3}.b3{background:#e91e63}.b4{background:#009688}.b5{background:#ff5722}.b6{background:#f5a623}.b7{background:#e53935}.b8{background:#4caf50}.b9{background:#009688}.b10{background:#2e7d32}.b11{background:#1976d2}.b12{background:#7b1fa2}.b13{background:#795548}.b14{background:#ff8f00}.b15{background:#d81b60}.b16{background:#388e3c}.b17{background:#6a1b9a}.b18{background:#0288d1}.b19{background:#7c4dff}.b20{background:#0d47a1}.b21{background:#ec407a}
+.footer{text-align:center;padding:6px 0 12px}
+.wa{background:#22c55e;color:white;padding:6px 16px;border-radius:20px;font-weight:bold;display:inline-block;font-size:12px}
+.footer p{font-size:11px;color:#888;margin-top:3px}
+.detail{display:none;position:fixed;inset:0;background:#eef2ff;z-index:50;overflow-y:auto;padding-bottom:20px}
+.detail.show{display:block}
+.detail-head{background:linear-gradient(90deg,#ff5722,#ff9800);color:white;padding:12px;text-align:center;position:sticky;top:0;z-index:2}
+.detail-head h2{font-size:16px}
+.detail-head button{background:white;border:none;padding:6px 12px;border-radius:15px;font-weight:bold;margin-top:6px;cursor:pointer;font-size:12px}
+.bab{padding:10px}
+.rangkuman{background:white;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 1px 5px rgba(0,0,0,.05);border:1px solid #ffe4e6}
+.rangkuman h4{color:#ea580c;font-size:14.5px;margin-bottom:7px}
+.rangkuman p{font-size:13.5px;line-height:1.65;margin:6px 0;color:#111}
+.penting{color:#e11d48;font-weight:800}
+.hijau-tua{color:#006400;font-weight:800}
+.rumus-hitam{color:#111;font-weight:600}
+.tag{background:#fee2e2;color:#dc2626;font-size:11px;padding:3px 8px;border-radius:20px;font-weight:bold}
+#aiModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;align-items:flex-end;justify-content:center}
+#aiModal.open{display:flex}
+.ai-box{background:white;width:100%;max-width:500px;height:88vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.ai-head{background:linear-gradient(90deg,#f9a8d4,#be185d);color:white;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.ai-head img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid white}
+.ai-chat{flex:1;padding:12px;overflow-y:auto;background:#fdf2f8}
+.msg{max-width:88%;padding:10px 12px;border-radius:14px;margin-bottom:8px;font-size:14px;line-height:1.55;white-space:pre-wrap}
+.msg.bot{background:white;border:1px solid #eee}
+.msg.me{background:#be185d;color:white;margin-left:auto}
+.ai-input{display:flex;padding:10px;gap:8px;border-top:1px solid #eee}
+.ai-input input{flex:1;padding:11px;border-radius:20px;border:1px solid #ddd;outline:none}
+.ai-input button{background:#be185d;color:white;border:none;padding:11px 16px;border-radius:20px;font-weight:bold}
+.chip{font-size:12px;background:#fce7f3;color:#be185d;padding:6px 10px;border-radius:20px;cursor:pointer;display:inline-block;margin:3px}
+.keybox{background:#fff7ed;border-bottom:1px solid #fed7aa;padding:8px 10px;font-size:12px}
+.keybox input{width:100%;padding:8px;border-radius:10px;border:1px solid #ddd;margin-top:5px;font-size:12px}
+.keybox button{background:#111;color:white;border:none;padding:7px 12px;border-radius:10px;font-weight:bold;margin-top:5px;font-size:12px;cursor:pointer}
+.src{font-size:11px;color:#6b7280;background:#f3f4f6;padding:6px 8px;border-radius:8px;margin-top:6px}
+.srcBtn{display:inline-block;font-size:11px;font-weight:700;padding:6px 9px;border-radius:20px;margin:3px 2px 0 0;text-decoration:none;color:white}
+</style>
+</head>
+<body>
+<div class="header"><h1>BUPENA</h1><p>Buku Pendamping Siswa • SMA / MA Kelas XI</p><p>Kurikulum Merdeka • Rangkuman Materi Lengkap</p></div>
+<div class="shakira" onclick="openAI()">
+<img src="shakira.jpg" alt="Shakira AI">
+<div class="mid"><div class="judul">SHAKIRA AI</div><div class="tanya">Tanya Shakira sekarang 💬</div><div class="sub">Shakira akan bantu semua masalah pelajaran kamu</div></div>
+<div class="arrow">➡️</div>
+</div>
+<div class="search">🔍 <input id="cari" onkeyup="filterBuku()" placeholder="Cari buku..."> <span onclick="document.getElementById('cari').value='';filterBuku()" style="cursor:pointer">✕</span></div>
+<div class="grid" id="gridBuku">
+<div class="card" data-nama="ekonomi" onclick="bukaMapel('ekonomi')"><div class="top"><div class="icon i1">📊</div><b>BUPENA Ekonomi</b><br><small>6 Bab</small></div><button class="b1">BUKA →</button></div>
+<div class="card" data-nama="indonesia" onclick="bukaMapel('indonesia')"><div class="top"><div class="icon i2">📚</div><b>BUPENA Indonesia</b><br><small>5 Bab</small></div><button class="b2">BUKA →</button></div>
+<div class="card" data-nama="english inggris" onclick="bukaMapel('english')"><div class="top"><div class="icon i3">🇬🇧</div><b>BUPENA English</b><br><small>5 Unit</small></div><button class="b3">BUKA →</button></div>
+<div class="card" data-nama="fisika" onclick="bukaMapel('fisika')"><div class="top"><div class="icon i4">⚛️</div><b>BUPENA Fisika</b><br><small>6 Bab</small></div><button class="b4">BUKA →</button></div>
+<div class="card" data-nama="kimia" onclick="bukaMapel('kimia')"><div class="top"><div class="icon i5">🧪</div><b>BUPENA Kimia</b><br><small>8 Bab</small></div><button class="b5">BUKA →</button></div>
+<div class="card" data-nama="matematika" onclick="bukaMapel('matematika')"><div class="top"><div class="icon i6">🔢</div><b>BUPENA Matematika</b><br><small>6 Bab</small></div><button class="b6">BUKA →</button></div>
+<div class="card" data-nama="pancasila" onclick="bukaMapel('pancasila')"><div class="top"><div class="icon i7">🇮🇩</div><b>BUPENA Pancasila</b><br><small>6 Bab</small></div><button class="b7">BUKA →</button></div>
+<div class="card" data-nama="biologi" onclick="bukaMapel('biologi')"><div class="top"><div class="icon i8">🧬</div><b>BUPENA Biologi</b><br><small>6 Bab</small></div><button class="b8">BUKA →</button></div>
+<div class="card" data-nama="arab" onclick="bukaMapel('arab')"><div class="top"><div class="icon i9">🕌</div><b>BUPENA Arab</b><br><small>5 Bab</small></div><button class="b9">BUKA →</button></div>
+<div class="card" data-nama="pai" onclick="bukaMapel('pai')"><div class="top"><div class="icon i10">☪️</div><b>BUPENA PAI</b><br><small>6 Bab</small></div><button class="b10">BUKA →</button></div>
+<div class="card" data-nama="pjok" onclick="bukaMapel('pjok')"><div class="top"><div class="icon i11">⚽</div><b>BUPENA PJOK</b><br><small>5 Bab</small></div><button class="b11">BUKA →</button></div>
+<div class="card" data-nama="bk" onclick="bukaMapel('bk')"><div class="top"><div class="icon i12">💬</div><b>BUPENA BK</b><br><small>5 Bab</small></div><button class="b12">BUKA →</button></div>
+<div class="card" data-nama="sejarah" onclick="bukaMapel('sejarah')"><div class="top"><div class="icon i13">🏛️</div><b>BUPENA Sejarah</b><br><small>5 Bab</small></div><button class="b13">BUKA →</button></div>
+<div class="card" data-nama="pkwu" onclick="bukaMapel('pkwu')"><div class="top"><div class="icon i14">💡</div><b>BUPENA PKWU</b><br><small>5 Bab</small></div><button class="b14">BUKA →</button></div>
+<div class="card" data-nama="seni" onclick="bukaMapel('seni')"><div class="top"><div class="icon i15">🎨</div><b>BUPENA Seni</b><br><small>5 Bab</small></div><button class="b15">BUKA →</button></div>
+<div class="card" data-nama="geografi" onclick="bukaMapel('geografi')"><div class="top"><div class="icon i16">🌍</div><b>BUPENA Geografi</b><br><small>6 Bab</small></div><button class="b16">BUKA →</button></div>
+<div class="card" data-nama="sosiologi" onclick="bukaMapel('sosiologi')"><div class="top"><div class="icon i17">👥</div><b>BUPENA Sosiologi</b><br><small>6 Bab</small></div><button class="b17">BUKA →</button></div>
+<div class="card" data-nama="informatika" onclick="bukaMapel('informatika')"><div class="top"><div class="icon i18">💻</div><b>BUPENA Informatika</b><br><small>6 Bab</small></div><button class="b18">BUKA →</button></div>
+<div class="card" data-nama="rumus fisika" onclick="bukaMapel('rumusfisika')"><div class="top"><div class="icon i19">📐</div><b>Rumus Fisika</b><br><small>Rumus Kilat</small></div><button class="b19">BUKA →</button></div>
+<div class="card" data-nama="rumus matematika" onclick="bukaMapel('rumusmatematika')"><div class="top"><div class="icon i20">🧮</div><b>Rumus Matematika</b><br><small>Rumus Kilat</small></div><button class="b20">BUKA →</button></div>
+<div class="card" data-nama="rumus kimia" onclick="bukaMapel('rumuskimia')"><div class="top"><div class="icon i21">⚗️</div><b>Rumus Kimia</b><br><small>Rumus Kilat + Alkali</small></div><button class="b21">BUKA →</button></div>
+</div>
+<div class="footer"><div class="wa">💬 Contact Support : 085886601086</div><p>Created by : <b style="color:#e11d48">Bang Afri @2026</b></p></div>
+
+<!-- EKONOMI -->
+<div id="detail-ekonomi" class="detail"><div class="detail-head"><h2>📊 BUPENA Ekonomi</h2><button onclick="tutupMapel('ekonomi')">← Kembali ke Menu</button></div><div class="bab">
+<span class="tag">🔴 MERAH = KATA YANG DIJELASKAN • 🟢 HIJAU TUA = NAMA RUMUS • HITAM = PENJELASAN / ISI RUMUS</span>
+<div class="rangkuman"><h4>Bab 1: Badan Usaha</h4><p><span class="penting">Badan Usaha</span> : adalah kesatuan yuridis dan ekonomis yang bertujuan mencari keuntungan dengan memproduksi barang / jasa.</p><p><span class="penting">BUMN</span> : adalah badan usaha milik negara. Contoh PLN, Pertamina, Telkom, Garuda Indonesia.</p><p><span class="penting">BUMS</span> : adalah badan usaha milik swasta. Contoh PT Djarum, PT Indofood.</p><p><span class="penting">BUMD</span> : adalah badan usaha milik pemerintah daerah. Contoh Bank BJB, PDAM.</p><p><span class="penting">Koperasi</span> : adalah badan usaha milik anggota, berasaskan kekeluargaan, keuntungannya SHU.</p><p><span class="penting">PT</span> : adalah modal dibagi saham, tanggung jawab terbatas sebesar modal disetor.</p><p><span class="penting">CV</span> : adalah sekutu aktif urus perusahaan + sekutu pasif hanya setor modal.</p><p><span class="penting">Firma</span> : adalah semua sekutu aktif, tanggung jawab tidak terbatas.</p></div>
+<div class="rangkuman"><h4>Bab 2: Pendapatan Nasional</h4><p><span class="penting">Pendapatan Nasional</span> : adalah total nilai barang dan jasa negara dalam 1 tahun.</p><p><span class="penting">GDP</span> : adalah nilai barang/jasa DI DALAM negeri.</p><p><span class="penting">GNP</span> : adalah nilai barang/jasa oleh WARGA NEGARA di mana pun berada.</p><p><span class="hijau-tua">Rumus GNP</span> : <span class="rumus-hitam">GNP = GDP - Pendapatan Neto Luar Negeri</span></p><p><span class="hijau-tua">Pendapatan Per Kapita</span> : <span class="rumus-hitam">Pendapatan Nasional / Jumlah Penduduk</span></p></div>
+<div class="rangkuman"><h4>Bab 3: Pertumbuhan & Pembangunan</h4><p><span class="penting">Pertumbuhan Ekonomi</span> : adalah kenaikan produksi / GDP dari tahun ke tahun.</p><p><span class="penting">Pembangunan Ekonomi</span> : adalah pertumbuhan + perubahan kualitas hidup (pendidikan, kesehatan, keadilan).</p><p><span class="penting">Ciri Negara Maju</span> : adalah pendapatan per kapita tinggi, pengangguran rendah, teknologi maju.</p></div>
+<div class="rangkuman"><h4>Bab 4: Ketenagakerjaan</h4><p><span class="penting">Tenaga Kerja</span> : adalah penduduk 15-64 tahun siap bekerja.</p><p><span class="penting">Angkatan Kerja</span> : adalah yang bekerja + yang mencari kerja.</p><p><span class="penting">Pengangguran Terbuka</span> : adalah tidak bekerja dan aktif mencari kerja.</p><p><span class="penting">Pengangguran Struktural</span> : adalah keterampilan tidak sesuai lowongan.</p><p><span class="penting">Pengangguran Musiman</span> : adalah musiman, contoh petani paceklik.</p><p><span class="penting">Pengangguran Friksional</span> : adalah sementara karena baru lulus / baru keluar kerja.</p></div>
+<div class="rangkuman"><h4>Bab 5: Inflasi</h4><p><span class="penting">Inflasi</span> : adalah kenaikan harga umum dan terus menerus.</p><p><span class="penting">Ringan</span> : adalah &lt;10%. <span class="penting">Sedang</span> : adalah 10-30%. <span class="penting">Berat</span> : adalah 30-100%. <span class="penting">Hiperinflasi</span> : adalah &gt;100%.</p><p><span class="penting">Demand Pull</span> : adalah karena permintaan &gt; penawaran. <span class="penting">Cost Push</span> : adalah karena biaya produksi naik (BBM, upah, bahan baku).</p></div>
+<div class="rangkuman"><h4>Bab 6: Kebijakan Moneter & Fiskal</h4><p><span class="penting">Kebijakan Moneter</span> : adalah Bank Indonesia atur jumlah uang beredar lewat suku bunga, GWM, Operasi Pasar Terbuka.</p><p><span class="penting">Kebijakan Fiskal</span> : adalah Pemerintah lewat pajak & belanja negara (APBN).</p><p><span class="penting">Kontraktif</span> : adalah kurangi uang beredar saat inflasi. <span class="penting">Ekspansif</span> : adalah tambah uang beredar saat pengangguran tinggi.</p></div>
+</div></div>
+
+<!-- FISIKA -->
+<div id="detail-fisika" class="detail"><div class="detail-head"><h2>⚛️ BUPENA Fisika</h2><button onclick="tutupMapel('fisika')">← Kembali ke Menu</button></div><div class="bab">
+<span class="tag">🔴 MERAH = KATA YANG DIJELASKAN • 🟢 HIJAU TUA = NAMA RUMUS • HITAM = PENJELASAN / ISI RUMUS</span>
+<div class="rangkuman"><h4>Bab 1: Gerak Lurus</h4><p><span class="penting">Jarak</span> : adalah panjang lintasan total. <span class="penting">Perpindahan</span> : adalah perubahan posisi awal ke akhir + arah.</p><p><span class="hijau-tua">GLB</span> : <span class="rumus-hitam">s = v x t</span> — kecepatan tetap, percepatan 0.</p><p><span class="hijau-tua">GLBB Kecepatan</span> : <span class="rumus-hitam">v = v0 + a.t</span></p><p><span class="hijau-tua">GLBB Jarak</span> : <span class="rumus-hitam">s = v0.t + 1/2 a.t²</span></p><p><span class="hijau-tua">GLBB Tanpa Waktu</span> : <span class="rumus-hitam">v² = v0² + 2.a.s</span></p><p><span class="penting">Gerak Jatuh Bebas</span> : adalah GLBB g=10 m/s², v0=0.</p></div>
+<div class="rangkuman"><h4>Bab 2: Parabola & Melingkar</h4><p><span class="penting">Gerak Parabola</span> : adalah gabungan GLB sumbu X + GLBB sumbu Y.</p><p><span class="penting">Titik Tertinggi</span> : adalah vy = 0. <span class="penting">Jarak Terjauh</span> : adalah sudut 45°.</p><p><span class="hijau-tua">Kecepatan Sudut</span> : <span class="rumus-hitam">ω = v / r</span></p><p><span class="hijau-tua">Percepatan Sentripetal</span> : <span class="rumus-hitam">a = v² / r</span></p></div>
+<div class="rangkuman"><h4>Bab 3: Hukum Newton</h4><p><span class="penting">Hukum I</span> : adalah ΣF=0, diam tetap diam, bergerak tetap GLB. <span class="hijau-tua">Rumus</span> : <span class="rumus-hitam">ΣF = 0</span></p><p><span class="penting">Hukum II</span> : adalah percepatan sebanding gaya, berbanding terbalik massa. <span class="hijau-tua">Rumus</span> : <span class="rumus-hitam">ΣF = m x a</span></p><p><span class="penting">Hukum III</span> : adalah aksi-reaksi sama besar berlawanan arah. Contoh roket.</p></div>
+<div class="rangkuman"><h4>Bab 4: Usaha & Energi</h4><p><span class="hijau-tua">Usaha</span> : <span class="rumus-hitam">W = F x s x cos θ</span> — satuan Joule.</p><p><span class="hijau-tua">Energi Kinetik</span> : <span class="rumus-hitam">EK = 1/2 m v²</span></p><p><span class="hijau-tua">Energi Potensial</span> : <span class="rumus-hitam">EP = m g h</span></p><p><span class="hijau-tua">Energi Mekanik</span> : <span class="rumus-hitam">EM = EK + EP = tetap</span></p><p><span class="hijau-tua">Daya</span> : <span class="rumus-hitam">P = W / t</span> — satuan Watt.</p></div>
+<div class="rangkuman"><h4>Bab 5: Momentum & Impuls</h4><p><span class="hijau-tua">Momentum</span> : <span class="rumus-hitam">p = m x v</span></p><p><span class="hijau-tua">Impuls</span> : <span class="rumus-hitam">I = F x Δt</span> = perubahan momentum.</p><p><span class="penting">Kekekalan Momentum</span> : adalah p sebelum = p sesudah.</p><p><span class="penting">Lenting Sempurna</span> : adalah e=1. <span class="penting">Lenting Sebagian</span> : adalah 0&lt;e&lt;1. <span class="penting">Tidak Lenting</span> : adalah e=0, bergabung.</p></div>
+<div class="rangkuman"><h4>Bab 6: Fluida</h4><p><span class="hijau-tua">Tekanan</span> : <span class="rumus-hitam">P = F / A</span></p><p><span class="hijau-tua">Tekanan Hidrostatis</span> : <span class="rumus-hitam">Ph = ρ x g x h</span></p><p><span class="penting">Hukum Pascal</span> : adalah tekanan ruang tertutup diteruskan sama besar. Contoh dongkrak hidrolik.</p><p><span class="hijau-tua">Gaya Apung</span> : <span class="rumus-hitam">Fa = ρ x g x Vcelup</span></p><p><span class="hijau-tua">Debit</span> : <span class="rumus-hitam">Q = V / t = A x v</span></p></div>
+</div></div>
+
+<!-- KIMIA -->
+<div id="detail-kimia" class="detail"><div class="detail-head"><h2>🧪 BUPENA Kimia</h2><button onclick="tutupMapel('kimia')">← Kembali ke Menu</button></div><div class="bab">
+<span class="tag">🔴 MERAH = KATA YANG DIJELASKAN • 🟢 HIJAU TUA = NAMA RUMUS • HITAM = PENJELASAN / ISI RUMUS</span>
+<div class="rangkuman"><h4>Bab 1: Struktur Atom</h4><p><span class="penting">Dalton</span> : adalah bola pejal kecil. <span class="penting">Thomson</span> : adalah roti kismis. <span class="penting">Rutherford</span> : adalah inti positif dikelilingi elektron. <span class="penting">Bohr</span> : adalah elektron di orbit energi tertentu. <span class="penting">Mekanika Kuantum</span> : adalah elektron di orbital.</p><p><span class="penting">Nomor Atom</span> : adalah jumlah proton. <span class="penting">Nomor Massa</span> : adalah proton + neutron.</p><p><span class="penting">Isotop</span> : adalah atom sama, massa beda. Contoh C-12 & C-14. <span class="penting">Isobar</span> : adalah massa sama, atom beda. <span class="penting">Isoton</span> : adalah neutron sama.</p></div>
+<div class="rangkuman"><h4>Bab 2: Sistem Periodik</h4><p><span class="penting">Golongan</span> : adalah kolom vertikal, elektron valensi sama. <span class="penting">Periode</span> : adalah baris horizontal, kulit sama.</p><p><span class="penting">Jari-jari</span> : adalah periode kiri ke kanan mengecil, golongan atas ke bawah membesar.</p><p><span class="penting">Keelektronegatifan</span> : adalah kemampuan tarik elektron. Periode kiri ke kanan naik, golongan atas ke bawah turun. Terbesar Fluor.</p></div>
+<div class="rangkuman"><h4>Bab 3: Ikatan Kimia</h4><p><span class="penting">Ikatan Ion</span> : adalah serah terima elektron logam-nonlogam. Contoh NaCl.</p><p><span class="penting">Ikatan Kovalen</span> : adalah berbagi elektron nonlogam-nonlogam. Contoh H2O, CO2.</p><p><span class="penting">Ikatan Logam</span> : adalah lautan elektron bebas, logam hantarkan listrik.</p><p><span class="penting">Ikatan Hidrogen</span> : adalah H dengan F/O/N, bikin air titik didih tinggi.</p></div>
+<div class="rangkuman"><h4>Bab 4: Larutan Elektrolit</h4><p><span class="penting">Elektrolit Kuat</span> : adalah lampu terang, banyak gelembung. Contoh HCl, NaCl, NaOH.</p><p><span class="penting">Elektrolit Lemah</span> : adalah lampu redup, sedikit gelembung. Contoh CH3COOH.</p><p><span class="penting">Non-elektrolit</span> : adalah lampu mati. Contoh gula, urea, alkohol.</p></div>
+<div class="rangkuman"><h4>Bab 5: Redoks</h4><p><span class="penting">Oksidasi</span> : adalah naik biloks / lepas elektron. <span class="penting">Reduksi</span> : adalah turun biloks / tangkap elektron.</p><p><span class="penting">Oksidator</span> : adalah menyebabkan oksidasi, dirinya tereduksi. <span class="penting">Reduktor</span> : adalah menyebabkan reduksi, dirinya teroksidasi.</p><p><span class="penting">Aturan Biloks</span> : adalah bebas 0, O umumnya -2 kecuali peroksida -1, H +1 kecuali hidrida -1.</p></div>
+<div class="rangkuman"><h4>Bab 6: Stoikiometri</h4><p><span class="penting">Mol</span> : adalah 1 mol = 6,02 x 10²³ partikel.</p><p><span class="hijau-tua">Mol</span> : <span class="rumus-hitam">massa / Mr</span></p><p><span class="hijau-tua">Jumlah Partikel</span> : <span class="rumus-hitam">mol x 6,02 x 10²³</span></p><p><span class="hijau-tua">Volume Gas STP</span> : <span class="rumus-hitam">mol x 22,4 Liter</span></p><p><span class="hijau-tua">Molaritas</span> : <span class="rumus-hitam">mol / Volume (Liter)</span></p></div>
+<div class="rangkuman"><h4>Bab 7: Termokimia</h4><p><span class="penting">Eksoterm</span> : adalah lepas panas, ΔH negatif (-). Contoh pembakaran.</p><p><span class="penting">Endoterm</span> : adalah serap panas, ΔH positif (+). Contoh es mencair.</p><p><span class="penting">Hukum Hess</span> : adalah ΔH total = jumlah ΔH tahap-tahapnya.</p></div>
+<div class="rangkuman"><h4>Bab 8: Laju Reaksi</h4><p><span class="penting">Laju Reaksi</span> : adalah kecepatan berkurang pereaksi / bertambah produk.</p><p><span class="penting">Pengaruh Suhu</span> : adalah naik 10°C, laju naik 2x.</p><p><span class="penting">Katalis</span> : adalah percepat reaksi tanpa ikut bereaksi, turunkan energi aktivasi.</p><p><span class="penting">Kesetimbangan</span> : adalah laju maju = laju mundur. <span class="penting">Le Chatelier</span> : adalah jika diganggu, sistem bergeser melawan gangguan.</p></div>
+</div></div>
+
+<!-- MATEMATIKA -->
+<div id="detail-matematika" class="detail"><div class="detail-head"><h2>🔢 BUPENA Matematika</h2><button onclick="tutupMapel('matematika')">← Kembali ke Menu</button></div><div class="bab">
+<span class="tag">🔴 MERAH = KATA YANG DIJELASKAN • 🟢 HIJAU TUA = NAMA RUMUS • HITAM = PENJELASAN / ISI RUMUS</span>
+<div class="rangkuman"><h4>Bab 1: Fungsi Komposisi & Invers</h4><p><span class="hijau-tua">(f o g)</span> : <span class="rumus-hitam">(f o g)(x) = f(g(x))</span> — kerjakan g dulu baru f.</p><p><span class="hijau-tua">(g o f)</span> : <span class="rumus-hitam">(g o f)(x) = g(f(x))</span></p><p><span class="penting">Fungsi Invers</span> : adalah kebalikan fungsi. Syarat punya invers: bijektif / satu-satu.</p></div>
+<div class="rangkuman"><h4>Bab 2: Lingkaran</h4><p><span class="hijau-tua">Pusat (a,b)</span> : <span class="rumus-hitam">(x - a)² + (y - b)² = r²</span></p><p><span class="hijau-tua">Pusat (0,0)</span> : <span class="rumus-hitam">x² + y² = r²</span></p><p><span class="hijau-tua">Bentuk Umum</span> : <span class="rumus-hitam">x² + y² + Ax + By + C = 0</span> — pusat (-A/2, -B/2).</p></div>
+<div class="rangkuman"><h4>Bab 3: Statistika</h4><p><span class="hijau-tua">Mean</span> : <span class="rumus-hitam">Σx / n</span></p><p><span class="penting">Median</span> : adalah nilai tengah setelah diurutkan. <span class="penting">Modus</span> : adalah paling sering muncul. <span class="penting">Kuartil</span> : adalah bagi data 4 bagian.</p><p><span class="hijau-tua">Jangkauan</span> : <span class="rumus-hitam">terbesar - terkecil</span></p></div>
+<div class="rangkuman"><h4>Bab 4: Peluang</h4><p><span class="hijau-tua">Peluang</span> : <span class="rumus-hitam">P(A) = n(A) / n(S)</span></p><p><span class="hijau-tua">Komplemen</span> : <span class="rumus-hitam">P(A') = 1 - P(A)</span></p><p><span class="hijau-tua">Saling Lepas</span> : <span class="rumus-hitam">P(A U B) = P(A) + P(B)</span></p><p><span class="hijau-tua">Saling Bebas</span> : <span class="rumus-hitam">P(A ∩ B) = P(A) x P(B)</span></p></div>
+<div class="rangkuman"><h4>Bab 5: Polinomial</h4><p><span class="hijau-tua">Teorema Sisa</span> : <span class="rumus-hitam">Sisa = P(k)</span> jika dibagi (x - k).</p><p><span class="penting">Teorema Faktor</span> : adalah jika P(k)=0, maka (x-k) faktor.</p></div>
+<div class="rangkuman"><h4>Bab 6: Matriks</h4><p><span class="hijau-tua">Determinan 2x2</span> : <span class="rumus-hitam">det = a.d - b.c</span></p><p><span class="hijau-tua">Invers</span> : <span class="rumus-hitam">A⁻¹ = 1/det x adjoin</span></p><p><span class="penting">Singular</span> : adalah det=0, tidak punya invers.</p></div>
+</div></div>
+
+<!-- MAPEL LAIN -->
+<div id="detail-indonesia" class="detail"><div class="detail-head"><h2>📚 BUPENA Indonesia</h2><button onclick="tutupMapel('indonesia')">← Kembali ke Menu</button></div><div class="bab">
+<div class="rangkuman"><h4>Bab 1: Teks Argumentasi</h4><p><span class="penting">Teks Argumentasi</span> : adalah meyakinkan pembaca dengan data & alasan logis. Struktur: Pendahuluan, Tubuh Argumen, Simpulan. <span class="penting">Fakta</span> : adalah bisa dibuktikan. <span class="penting">Opini</span> : adalah pendapat pribadi.</p></div>
+<div class="rangkuman"><h4>Bab 2: Cerpen</h4><p><span class="penting">Cerpen</span> : adalah cerita pendek 1 konflik, 1 tokoh utama. Unsur: Tema, Tokoh, Alur, Latar, Sudut Pandang, Amanat, Gaya Bahasa. Alur Maju = kronologis, Mundur = flashback, Campuran = gabungan.</p></div>
+<div class="rangkuman"><h4>Bab 3: Negosiasi</h4><p><span class="penting">Teks Negosiasi</span> : adalah tawar-menawar win-win. Struktur: Orientasi, Pengajuan, Penawaran, Persetujuan, Penutup.</p></div>
+<div class="rangkuman"><h4>Bab 4: Biografi</h4><p><span class="penting">Biografi</span> : adalah kisah orang lain. <span class="penting">Autobiografi</span> : adalah kisah sendiri. Struktur: Orientasi, Peristiwa Penting, Reorientasi.</p></div>
+<div class="rangkuman"><h4>Bab 5: Karya Ilmiah</h4><p><span class="penting">Karya Ilmiah</span> : adalah tulisan penelitian, baku, objektif, sistematis. Struktur: Pendahuluan, Pembahasan, Simpulan & Saran. Kutipan langsung = persis pakai petik, tidak langsung = parafrase.</p></div>
+</div></div>
+<div id="detail-english" class="detail"><div class="detail-head"><h2>🇬🇧 BUPENA English</h2><button onclick="tutupMapel('english')">← Kembali ke Menu</button></div><div class="bab">
+<div class="rangkuman"><h4>Unit 1: Opinion & Suggestion</h4><p><span class="penting">Opinion</span> : adalah I think..., In my opinion... <span class="penting">Suggestion</span> : adalah You should..., How about...? <span class="penting">Agreement</span> : adalah I agree. <span class="penting">Disagreement</span> : adalah I disagree.</p></div>
+<div class="rangkuman"><h4>Unit 2: Narrative</h4><p><span class="penting">Narrative</span> : adalah cerita menghibur. Struktur: Orientation, Complication, Resolution, Re-orientation. Pakai Past Tense Verb 2.</p></div>
+<div class="rangkuman"><h4>Unit 3-4: Exposition</h4><p><span class="penting">Analytical</span> : adalah Thesis, Arguments, Reiteration. <span class="penting">Hortatory</span> : adalah Thesis, Arguments, Recommendation (ada saran aksi).</p></div>
+<div class="rangkuman"><h4>Unit 5: Song</h4><p><span class="penting">Metaphor</span> : adalah perumpamaan langsung. <span class="penting">Simile</span> : adalah pakai like/as. <span class="penting">Personification</span> : adalah benda mati seolah hidup.</p></div>
+</div></div>
+<div id="detail-biologi" class="detail"><div class="detail-head"><h2>🧬 BUPENA Biologi</h2><button onclick="tutupMapel('biologi')">← Kembali ke Menu</button></div><div class="bab">
+<div class="rangkuman"><h4>Bab 1: Sel</h4><p><span class="penting">Mitokondria</span> : adalah penghasil ATP. <span class="penting">Nukleus</span> : adalah pusat kontrol, berisi DNA. <span class="penting">Ribosom</span> : adalah buat protein. <span class="penting">Kloroplas</span> : adalah fotosintesis. <span class="penting">Lisosom</span> : adalah enzim pencernaan.</p></div>
+<div class="rangkuman"><h4>Bab 2: Jaringan</h4><p><span class="penting">Xilem</span> : adalah air akar ke daun. <span class="penting">Floem</span> : adalah hasil fotosintesis daun ke seluruh tumbuhan.</p></div>
+<div class="rangkuman"><h4>Bab 3: Gerak</h4><p><span class="penting">Engsel</span> : adalah 1 arah (lutut). <span class="penting">Peluru</span> : adalah segala arah (bahu). <span class="penting">Putar</span> : adalah memutar (leher). <span class="penting">Osteoporosis</span> : adalah tulang keropos.</p></div>
+<div class="rangkuman"><h4>Bab 4: Darah</h4><p><span class="penting">Jantung</span> : adalah 4 ruang. <span class="penting">Eritrosit</span> : adalah bawa O2. <span class="penting">Leukosit</span> : adalah lawan penyakit. <span class="penting">Trombosit</span> : adalah bekukan darah.</p></div>
+<div class="rangkuman"><h4>Bab 5-6: Pencernaan & Ekskresi</h4><p><span class="penting">Amilase</span> : adalah amilum jadi gula. <span class="penting">Pepsin</span> : adalah protein jadi pepton. <span class="penting">Lipase</span> : adalah lemak jadi asam lemak. <span class="penting">Alveolus</span> : adalah pertukaran O2/CO2. <span class="penting">Nefron</span> : adalah unit ginjal.</p></div>
+</div></div>
+<div id="detail-pancasila" class="detail"><div class="detail-head"><h2>🇮🇩 BUPENA Pancasila</h2><button onclick="tutupMapel('pancasila')">← Kembali ke Menu</button></div><div class="bab">
+<div class="rangkuman"><h4>Pancasila & UUD 1945</h4><p><span class="penting">Pancasila</span> : adalah dasar negara, ideologi terbuka. Sila 1 Ketuhanan, 2 Kemanusiaan, 3 Persatuan, 4 Kerakyatan (musyawarah), 5 Keadilan. <span class="penting">UUD 1945</span> : adalah hukum tertinggi. Pasal 1 Ayat 1: negara kesatuan berbentuk republik. Amandemen 4x.</p></div>
+<div class="rangkuman"><h4>HAM, Bhinneka, Demokrasi</h4><p><span class="penting">HAM</span> : adalah hak sejak lahir. <span class="penting">Bhinneka Tunggal Ika</span> : adalah berbeda-beda tetap satu. <span class="penting">Demokrasi</span> : adalah dari, oleh, untuk rakyat. Ciri: bebas berpendapat, pemilu jujur, supremasi hukum.</p><p><span class="penting">Hak Warga</span> : adalah pendidikan, pekerjaan, perlindungan hukum. <span class="penting">Kewajiban</span> : adalah pajak, bela negara, taat hukum.</p></div>
+</div></div>
+<div id="detail-arab" class="detail"><div class="detail-head"><h2>🕌 BUPENA Arab</h2><button onclick="tutupMapel('arab')">← Kembali ke Menu</button></div><div class="bab">
+<div class="rangkuman"><h4>Arab Dasar</h4><p><span class="penting">Isim</span> : adalah kata benda (kitab=buku). <span class="penting">Fi'il</span> : adalah kata kerja (kataba=menulis). <span class="penting">Harf</span> : adalah sambung (fi=di dalam). <span class="penting">Mubtada</span> : adalah subjek. <span class="penting">Khobar</span> : adalah predikat.</p><p><span class="penting">Dhomir</span> : adalah Ana=saya, Anta=kamu (lk), Anti=kamu (pr), Huwa=dia (lk), Hiya=dia (pr), Nahnu=kami.</p><p><span class="penting">Madhi</span> : adalah lampau (kataba=telah menulis). <span class="penting">Mudhori'</span> : adalah sekarang/akan (yaktubu=sedang menulis). Angka 1-10: wahid, itsnain, tsalatsah, arba'ah, khomsah, sittah, sab'ah, tsamaniyah, tis'ah, asyroh.</p></div>
+</div></div>
+<div id="detail-pai" class="detail"><div class="detail-head"><h2>☪️ BUPENA PAI</h2><button onclick="tutupMapel('pai')">← Kembali ke Menu</button></div><div class="bab">
+<div class="rangkuman"><h4>PAI</h4><p><span class="penting">Rukun Iman</span> : adalah 6: Allah, Malaikat, Kitab, Rasul, Hari Akhir, Qadha Qadar. Jibril=wahyu, Mikail=rezeki, Israfil=sangkakala, Izrail=nyawa. Kitab: Taurat-Musa, Zabur-Daud, Injil-Isa, Al-Qur'an-Muhammad. Ulul Azmi: Nuh, Ibrahim, Musa, Isa, Muhammad. Shalat 5 waktu: Subuh 2, Dzuhur 4, Ashar 4, Maghrib 3, Isya 4. Tahun Gajah 571 M, Hijrah 622 M. Khulafaur Rasyidin: Abu Bakar, Umar, Utsman, Ali.</p></div>
+</div></div>
+<div id="detail-pjok" class="detail"><div class="detail-head"><h2>⚽ BUPENA PJOK</h2><button onclick="tutupMapel('pjok')">← Kembali ke Menu</button></div><div class="bab">
+<div class="rangkuman"><h4>PJOK</h4><p><span class="penting">Sepak Bola</span> : adalah 11 pemain, 2x45 menit. <span class="penting">Voli</span> : adalah 6 pemain, maks 3 sentuhan. <span class="penting">Basket</span> : adalah 5 pemain. <span class="penting">Bulu Tangkis</span> : adalah servis, smash, dropshot. <span class="penting">Atletik</span> : adalah sprint 100m, menengah 800m, maraton. Lompat jauh/tinggi, tolak peluru, lempar lembing. <span class="penting">Senam Lantai</span> : adalah roll depan/belakang, kayang, handstand. <span class="penting">Kebugaran</span> : adalah kekuatan, kecepatan, daya tahan, kelenturan, kelincahan, keseimbangan.</p></div>
+</div></div>
+<div id="detail-bk" class="detail"><div class="detail-head"><h2>💬 BUPENA BK</h2><button onclick="tutupMapel('bk')">← Kembali ke Menu</button></div><div class="bab">
+<div class="rangkuman"><h4>BK</h4><p><span class="penting">Konsep Diri</span> : adalah cara memandang diri. <span class="penting">Belajar Efektif</span> : adalah jadwal, Pomodoro 25 menit, ulangi, buat rangkuman, jangan SKS. <span class="penting">Atasi Stres</span> : adalah olahraga, cerita ke guru BK, tarik napas, istirahat. <span class="penting">Karir</span> : adalah dari minat, bakat, kemampuan, peluang. <span class="penting">Bullying</span> : adalah perundungan berulang. Jika dibully: jangan diam, lapor guru/orang tua, simpan bukti.</p></div>
+</div></div>
+<div id="detail-sejarah" class="detail"><div class="detail-head"><h2>🏛️ BUPENA Sejarah</h2><button onclick="tutupMapel('sejarah')">← Kembali ke Menu</button></div><div class="bab">
+<div class="rangkuman"><h4>Sejarah</h4><p><span class="penting">Masuk Islam</span> : adalah perdagangan, perkawinan, dakwah, pesantren. Kerajaan Islam pertama di Jawa: Demak (Raden Patah). Aceh: Sultan Iskandar Muda. Mataram: Sultan Agung. Gowa: Sultan Hasanuddin. <span class="penting">VOC</span> : adalah 1602, monopoli rempah, hak oktroi, bangkrut 1799. <span class="penting">Diponegoro</span> : adalah 1825-1830 Perang Jawa. Pattimura Maluku, Cut Nyak Dien Aceh, Imam Bonjol Sumbar, Sisingamangaraja Batak. <span class="penting">Budi Utomo</span> : adalah 20 Mei 1908. <span class="penting">Sumpah Pemuda</span> : adalah 28 Okt 1928: Satu Nusa, Satu Bangsa, Satu Bahasa Indonesia.</p></div>
+</div></div>
+<div id="detail-pkwu" class="detail"><div class="detail-head"><h2>💡 BUPENA PKWU</h2><button onclick="tutupMapel('pkwu')">← Kembali ke Menu</button></div><div class="bab">
+<div class="rangkuman"><h4>PKWU</h4><p><span class="penting">Wirausaha</span> : adalah berani risiko buat usaha baru. Ciri: kreatif, inovatif, pantang menyerah, jujur, disiplin. <span class="penting">Ide Usaha</span> : adalah dari hobi, masalah, tren. <span class="penting">Kerajinan</span> : adalah produk keterampilan tangan. <span class="penting">Rekayasa</span> : adalah produk teknologi. <span class="penting">Budidaya</span> : adalah perencanaan, persiapan, pemeliharaan, panen, pemasaran. <span class="penting">4P</span> : adalah Product, Price, Place, Promotion. <span class="hijau-tua">Untung</span> : <span class="rumus-hitam">Harga Jual - Biaya Produksi</span>. <span class="penting">BEP</span> : adalah titik impas.</p></div>
+</div></div>
+<div id="detail-seni" class="detail"><div class="detail-head"><h2>🎨 BUPENA Seni</h2><button onclick="tutupMapel('seni')">← Kembali ke Menu</button></div><div class="bab">
+<div class="rangkuman"><h4>Seni</h4><p><span class="penting">Unsur Rupa</span> : adalah titik, garis, bidang, bentuk, warna, tekstur, gelap-terang, ruang. Prinsip: keseimbangan, irama, kesatuan, proporsi. 2D = lukisan, 3D = patung. <span class="penting">Musik</span> : adalah melodi, ritme, harmoni, tempo, dinamika, timbre. Tradisional: gamelan, angklung. <span class="penting">Tari</span> : adalah Saman Aceh, Kecak Bali, Jaipong Jabar. <span class="penting">Teater</span> : adalah naskah, pemain, sutradara, panggung. <span class="penting">Desain</span> : adalah kontras, repetisi, alignment, proximity.</p></div>
+</div></div>
+<div id="detail-geografi" class="detail"><div class="detail-head"><h2>🌍 BUPENA Geografi</h2><button onclick="tutupMapel('geografi')">← Kembali ke Menu</button></div><div class="bab">
+<div class="rangkuman"><h4>Geografi</h4><p><span class="penting">Garis Wallace</span> : adalah Asiatis - Peralihan. <span class="penting">Garis Weber</span> : adalah Peralihan - Australis. Asiatis: gajah, harimau, orangutan. Australis: kanguru, cendrawasih. Peralihan: anoa, komodo. <span class="penting">SDA</span> : adalah dapat diperbarui (hutan, air) vs tidak dapat diperbarui (minyak, batu bara). <span class="penting">Mitigasi</span> : adalah pra (edukasi, jalur evakuasi), saat (evakuasi), pasca (rehabilitasi). <span class="penting">Ring of Fire</span> : adalah jalur gunung api & gempa. <span class="penting">Peta</span> : adalah judul, skala, legenda, orientasi. <span class="penting">Urbanisasi</span> : adalah desa ke kota. <span class="penting">Transmigrasi</span> : adalah padat ke jarang.</p></div>
+</div></div>
+<div id="detail-sosiologi" class="detail"><div class="detail-head"><h2>👥 BUPENA Sosiologi</h2><button onclick="tutupMapel('sosiologi')">← Kembali ke Menu</button></div><div class="bab">
+<div class="rangkuman"><h4>Sosiologi</h4><p><span class="penting">Primer</span> : adalah akrab (keluarga). <span class="penting">Sekunder</span> : adalah formal (organisasi). <span class="penting">Interaksi</span> : adalah syarat kontak + komunikasi. Asosiatif: kerja sama, akomodasi, asimilasi. Disosiatif: persaingan, konflik. <span class="penting">Konflik</span> : adalah Mediasi (pihak ketiga netral), Konsiliasi, Arbitrase (mengikat), Ajudikasi (pengadilan). <span class="penting">Stratifikasi</span> : adalah lapisan atas-menengah-bawah. <span class="penting">Mobilitas</span> : adalah pindah status. <span class="penting">Penyimpangan</span> : adalah melanggar norma. Preventif = mencegah, Represif = setelah terjadi.</p></div>
+</div></div>
+<div id="detail-informatika" class="detail"><div class="detail-head"><h2>💻 BUPENA Informatika</h2><button onclick="tutupMapel('informatika')">← Kembali ke Menu</button></div><div class="bab">
+<div class="rangkuman"><h4>Informatika</h4><p><span class="penting">Berpikir Komputasional</span> : adalah Dekomposisi (pecah masalah), Pola, Abstraksi (ambil penting), Algoritma (langkah berurutan). <span class="penting">Hardware</span> : adalah fisik (CPU, RAM). <span class="penting">Software</span> : adalah program. <span class="penting">Brainware</span> : adalah pengguna. CPU=otak, RAM=sementara, ROM=permanen. <span class="penting">LAN</span> : adalah gedung, MAN kota, WAN dunia. Protokol: HTTP, TCP/IP, DNS. <span class="penting">Sequence</span> : adalah berurutan, Selection if-else, Repetition loop. <span class="penting">Data</span> : adalah fakta mentah, <span class="penting">Informasi</span> : adalah data diolah. <span class="penting">Keamanan</span> : adalah jangan bagi password, pakai 2FA, jangan klik link sembarangan.</p></div>
+</div></div>
+<div id="detail-rumusfisika" class="detail"><div class="detail-head"><h2>📐 Rumus Fisika Kilat</h2><button onclick="tutupMapel('rumusfisika')">← Kembali ke Menu</button></div><div class="bab">
+<div class="rangkuman"><h4>Rumus Kilat Fisika</h4>
+<p><span class="hijau-tua">GLB</span> : <span class="rumus-hitam">s = v x t</span></p>
+<p><span class="hijau-tua">GLBB Kecepatan</span> : <span class="rumus-hitam">v = v0 + a.t</span></p>
+<p><span class="hijau-tua">GLBB Jarak</span> : <span class="rumus-hitam">s = v0.t + 1/2 a.t²</span></p>
+<p><span class="hijau-tua">Gaya</span> : <span class="rumus-hitam">F = m x a</span></p>
+<p><span class="hijau-tua">Usaha</span> : <span class="rumus-hitam">W = F x s</span></p>
+<p><span class="hijau-tua">Energi Kinetik</span> : <span class="rumus-hitam">EK = 1/2 m v²</span></p>
+<p><span class="hijau-tua">Energi Potensial</span> : <span class="rumus-hitam">EP = m g h</span></p>
+<p><span class="hijau-tua">Momentum</span> : <span class="rumus-hitam">p = m x v</span></p>
+<p><span class="hijau-tua">Tekanan</span> : <span class="rumus-hitam">P = F / A</span></p>
+<p><span class="hijau-tua">Tekanan Hidrostatis</span> : <span class="rumus-hitam">Ph = ρ x g x h</span></p>
+</div>
+</div></div>
+<div id="detail-rumusmatematika" class="detail"><div class="detail-head"><h2>🧮 Rumus Matematika Kilat</h2><button onclick="tutupMapel('rumusmatematika')">← Kembali ke Menu</button></div><div class="bab">
+<div class="rangkuman"><h4>Rumus Kilat Matematika</h4>
+<p><span class="hijau-tua">Lingkaran (0,0)</span> : <span class="rumus-hitam">x² + y² = r²</span></p>
+<p><span class="hijau-tua">Lingkaran (a,b)</span> : <span class="rumus-hitam">(x - a)² + (y - b)² = r²</span></p>
+<p><span class="hijau-tua">Peluang</span> : <span class="rumus-hitam">P(A) = n(A) / n(S)</span></p>
+<p><span class="hijau-tua">Komplemen</span> : <span class="rumus-hitam">P(A') = 1 - P(A)</span></p>
+<p><span class="hijau-tua">Mean</span> : <span class="rumus-hitam">Σx / n</span></p>
+<p><span class="hijau-tua">Determinan 2x2</span> : <span class="rumus-hitam">det = a.d - b.c</span></p>
+<p><span class="hijau-tua">Invers</span> : <span class="rumus-hitam">A⁻¹ = 1/det x adjoin</span></p>
+<p><span class="hijau-tua">Teorema Sisa</span> : <span class="rumus-hitam">Sisa = P(k)</span></p>
+</div>
+</div></div>
+<div id="detail-rumuskimia" class="detail"><div class="detail-head"><h2>⚗️ Rumus Kimia Kilat</h2><button onclick="tutupMapel('rumuskimia')">← Kembali ke Menu</button></div><div class="bab">
+<div class="rangkuman"><h4>Rumus Kilat Kimia</h4>
+<p><span class="hijau-tua">Mol</span> : <span class="rumus-hitam">massa / Mr</span></p>
+<p><span class="hijau-tua">Jumlah Partikel</span> : <span class="rumus-hitam">mol x 6,02 x 10²³</span></p>
+<p><span class="hijau-tua">Volume Gas STP</span> : <span class="rumus-hitam">mol x 22,4 Liter</span></p>
+<p><span class="hijau-tua">Molaritas</span> : <span class="rumus-hitam">mol / Volume (Liter)</span></p>
+<p><span class="hijau-tua">Pengenceran</span> : <span class="rumus-hitam">M1 x V1 = M2 x V2</span></p>
+<p><span class="hijau-tua">pH</span> : <span class="rumus-hitam">-log [H+]</span></p>
+<p><span class="hijau-tua">pH + pOH</span> : <span class="rumus-hitam">pH + pOH = 14</span></p>
+<p><span class="hijau-tua">ΔH</span> : <span class="rumus-hitam">ΔH = Σ produk - Σ reaktan</span></p>
+</div>
+</div></div>
+<div id="aiModal"><div class="ai-box">
+<div class="ai-head"><img src="shakira.jpg"><div><b>SHAKIRA AI 💖</b><br><small id="aiStatus">● Online - Gemini + Semua Sumber</small></div><button onclick="closeAI()" style="background:rgba(255,255,255,.25);border:none;color:white;padding:6px 10px;border-radius:50%;margin-left:auto;cursor:pointer">✕</button></div>
+<div class="keybox">🌐 <b>Shakira AI - Semua Sumber Belajar:</b><br>Gemini + ChatGPT + Wikipedia + Artikel + BUPENA<br><span style="color:#166534">✅ Jawaban dirangkum dari semua sumber. Di bawah jawaban ada tombol ke Photomath, Wolfram, Brainly, dll.</span><br><details><summary style="cursor:pointer;color:#be185d;font-weight:bold;margin-top:4px">🔑 Masukkan API Key (Gratis) - Klik di sini</summary>
+<div style="margin-top:6px"><b>✨ Gemini (Gratis, Disarankan):</b><br><input id="geminiKey" type="password" placeholder="Paste AIza... Gemini Key di sini"><button onclick="saveGemini()">💾 Simpan Gemini</button> <button onclick="clearGemini()" style="background:#fee2e2;color:#991b1b">Hapus</button><br><small>Dapet di: aistudio.google.com → Get API Key → Create API Key (Gratis)</small></div>
+<div style="margin-top:8px"><b>ChatGPT (Opsional, Berbayar):</b><br><input id="apiKey" type="password" placeholder="Paste sk-... di sini"><button onclick="saveKey()">💾 Simpan ChatGPT</button> <button onclick="clearKey()" style="background:#fee2e2;color:#991b1b">Hapus</button></div>
+<div id="keyInfo" style="margin-top:6px;color:#166534;font-weight:bold"></div></details></div>
+<div class="ai-chat" id="chat">
+<div class="msg bot">Halo! Aku Shakira AI 💖<br><br>Aku sekarang bisa jawab dari <b>Gemini + ChatGPT + Wikipedia + Artikel + BUPENA</b>.<br><br>Di bawah jawaban aku kasih tombol ke <b>Photomath, Wolfram, Khan Academy, Solvely, Brainly, Roboguru</b> biar kamu bisa cek semua sumbernya!<br><br>Tanya aja apa yang kamu bingung!</div>
+<div><span class="chip" onclick="ask('Apa itu inflasi? Jelaskan lengkap + contoh')">Apa itu inflasi?</span><span class="chip" onclick="ask('Selesaikan 2x + 5 = 15, jelaskan langkahnya')">Soal Matematika</span><span class="chip" onclick="ask('Jelaskan fotosintesis lengkap')">Fotosintesis</span></div>
+</div>
+<div class="ai-input"><input id="q" placeholder="Tanya apa aja... contoh: Apa itu BUMN?" onkeypress="if(event.key==='Enter') send()"><button onclick="send()">Kirim</button></div>
+</div></div>
+<script>
+function filterBuku(){let v=document.getElementById('cari').value.toLowerCase();document.querySelectorAll('#gridBuku .card').forEach(c=>{c.style.display=c.dataset.nama.includes(v)?'flex':'none';});}
+function bukaMapel(id){let el=document.getElementById('detail-'+id); if(el){el.classList.add('show'); window.scrollTo(0,0);} }
+function tutupMapel(id){document.getElementById('detail-'+id).classList.remove('show');}
+function openAI(){document.getElementById('aiModal').classList.add('open'); updateKeyUI();}
+function closeAI(){document.getElementById('aiModal').classList.remove('open');}
+function ask(t){document.getElementById('q').value=t; send();}
+function saveKey(){let k=document.getElementById('apiKey').value.trim(); if(!k.startsWith('sk-')){alert('Key ChatGPT harus diawali sk-'); return;} localStorage.setItem('openai_key',k); updateKeyUI(); alert('Berhasil! Shakira pakai ChatGPT 💖');}
+function clearKey(){localStorage.removeItem('openai_key'); document.getElementById('apiKey').value=''; updateKeyUI();}
+function saveGemini(){let k=document.getElementById('geminiKey').value.trim(); if(k.length<10){alert('Key Gemini-nya kependekan, cek lagi di aistudio.google.com'); return;} localStorage.setItem('gemini_key',k); updateKeyUI(); alert('Berhasil! Shakira sekarang pakai Google Gemini ✨ GRATIS!');}
+function clearGemini(){localStorage.removeItem('gemini_key'); document.getElementById('geminiKey').value=''; updateKeyUI();}
+function updateKeyUI(){let g=localStorage.getItem('gemini_key'); let c=localStorage.getItem('openai_key'); let info=document.getElementById('keyInfo'); let st=document.getElementById('aiStatus'); if(g) document.getElementById('geminiKey').value=g; if(c) document.getElementById('apiKey').value=c; if(g&&c){info.textContent='✅ Gemini + ChatGPT aktif!'; st.textContent='● Online - Gemini + ChatGPT + Semua Sumber ✅';} else if(g){info.textContent='✅ Gemini aktif (GRATIS) - jawaban pakai Google Gemini!'; st.textContent='● Online - Gemini + Semua Sumber ✅';} else if(c){info.textContent='✅ ChatGPT aktif'; st.textContent='● Online - ChatGPT + Semua Sumber';} else {info.textContent='Mode: AI Gratis + Wikipedia + BUPENA. Masukkan Key Gemini gratis biar lebih pintar!'; st.textContent='● Online - Semua Sumber Internet';}}
+function offlineAnswer(q){
+q=q.toLowerCase();
+if(q.includes('ujian')||q.includes('nasional')||q.includes('sering keluar')||q.includes('kisi')){return "Soal yang paling sering keluar di ujian Kelas XI 💖:\n\n1. EKONOMI: BUMN/BUMS/BUMD, GDP/GNP, Inflasi, Pengangguran, Moneter vs Fiskal\n2. FISIKA: GLB/GLBB, Hukum Newton (F=m.a), Usaha & Energi, Momentum, Fluida\n3. KIMIA: Struktur Atom, Ikatan Ion/Kovalen, Elektrolit, Redoks, Mol, Termokimia\n4. MATEMATIKA: Fungsi Komposisi & Invers, Lingkaran, Statistika, Peluang, Matriks\n5. BIOLOGI: Sel, Jantung, Enzim, Nefron";}
+if(q.includes('ekonomi')||q.includes('bumn')||q.includes('inflasi')) return "EKONOMI:\nBUMN = milik negara (PLN, Pertamina). BUMS = swasta. BUMD = daerah.\nGDP = DI DALAM negeri. GNP = oleh WARGA NEGARA.\nGNP = GDP - Pendapatan Neto Luar Negeri\nPer Kapita = Pendapatan Nasional / Jumlah Penduduk\nInflasi: Ringan <10%, Sedang 10-30%, Berat 30-100%, Hiper >100%. Demand Pull = permintaan naik. Cost Push = biaya naik.\nMoneter = Bank Indonesia. Fiskal = Pemerintah (APBN).";
+if(q.includes('fisika')||q.includes('glb')||q.includes('glbb')||q.includes('newton')) return "FISIKA - Rumus Kilat:\nGLB: s = v x t\nGLBB: v = v0 + a.t | s = v0.t + 1/2 a.t² | v² = v0² + 2.a.s\nNewton II: F = m x a\nUsaha: W = F x s x cos θ\nEK = 1/2 m v² | EP = m g h | p = m x v | P = F/A | Ph = ρ x g x h";
+if(q.includes('kimia')||q.includes('mol')||q.includes('atom')) return "KIMIA:\nDalton bola pejal, Thomson roti kismis, Rutherford inti+elektron, Bohr orbit, Kuantum orbital.\nIsotop = atom sama massa beda. Ikatan Ion = serah terima (NaCl). Kovalen = berbagi (H2O).\nElektrolit Kuat lampu terang (HCl), Lemah redup (cuka), Non mati (gula).\nRedoks: Oksidasi naik biloks, Reduksi turun biloks.\nMol = massa / Mr | Partikel = mol x 6,02 x 10²³ | Volume STP = mol x 22,4 L | Molaritas = mol / Volume (L)\nEksoterm ΔH negatif, Endoterm ΔH positif";
+if(q.includes('matematika')||q.includes('matriks')||q.includes('peluang')||q.includes('lingkaran')||q.includes('2x')) return "MATEMATIKA:\n(f o g)(x) = f(g(x))\nLingkaran (a,b): (x-a)²+(y-b)²=r² | (0,0): x²+y²=r²\nMean = Σx / n | Peluang P(A)=n(A)/n(S) | Komplemen P(A')=1-P(A)\nDeterminan det = a.d - b.c | Invers A⁻¹ = 1/det x adjoin | Sisa = P(k)\nContoh 2x+5=15 → 2x=15-5=10 → x=5 ✅";
+if(q.includes('fotosintesis')) return "FOTOSINTESIS:\nProses tumbuhan mengubah cahaya + air + CO2 jadi glukosa + oksigen. Tempat di kloroplas (klorofil). Rumus: 6CO2 + 6H2O + cahaya → C6H12O6 + 6O2. Tahap: Reaksi Terang (tilakoid, hasilkan ATP + O2) dan Reaksi Gelap / Siklus Calvin (stroma, buat glukosa). Manfaat: sumber oksigen dunia.";
+if(q.includes('biologi')||q.includes('sel')||q.includes('jantung')) return "BIOLOGI:\nMitokondria = ATP. Nukleus = DNA. Ribosom = protein. Kloroplas = fotosintesis. Lisosom = pencernaan.\nXilem = air akar ke daun. Floem = hasil fotosintesis.\nJantung 4 ruang. Eritrosit bawa O2, Leukosit lawan penyakit, Trombosit bekukan darah.";
+if(q.includes('soal')) return "Contoh Soal:\n1. BUMN adalah... Jawab: Badan usaha milik negara ✅\n2. Massa 10g, Mr=20, mol = 10/20 = 0,5 mol ✅\n3. GLB v=10 m/s, t=5 detik, s = 10x5 = 50 m ✅";
+}
+return "Halo! Aku Shakira AI 💖\nAku bisa bantu jelaskan materi, buat soal + pembahasan, kasih rumus kilat, rangkuman bab.\nCoba ketik: 'Jelaskan Ekonomi Bab 1' / 'Rumus Fisika' / 'Soal yang sering keluar ujian' / 'Apa itu fotosintesis?'";
+}
+function buildSourceButtons(q){
+let e=encodeURIComponent(q);
+return `<div style="margin-top:8px"><b>🔎 Cek juga di sumber lain:</b><br>
+<a class="srcBtn" style="background:#4285F4" href="https://www.google.com/search?q=${e}" target="_blank">🔍 Google</a>
+<a class="srcBtn" style="background:#1a73e8" href="https://gemini.google.com/app?q=${e}" target="_blank">✨ Gemini</a>
+<a class="srcBtn" style="background:#7c3aed" href="https://www.wolframalpha.com/input?i=${e}" target="_blank">∑ Wolfram</a>
+<a class="srcBtn" style="background:#ff6b00" href="https://photomath.com/" target="_blank">📸 Photomath</a>
+<a class="srcBtn" style="background:#00bfa6" href="https://www.khanacademy.org/search?page_search_query=${e}" target="_blank">🎓 Khan Academy</a>
+<a class="srcBtn" style="background:#ff4081" href="https://brainly.co.id/app/ask?q=${e}" target="_blank">🧠 Brainly</a>
+<a class="srcBtn" style="background:#00a8e8" href="https://www.roboguru.ruangguru.com/" target="_blank">🤖 Roboguru</a>
+<a class="srcBtn" style="background:#ff5722" href="https://solvely.ai/" target="_blank">📚 Solvely</a>
+<a class="srcBtn" style="background:#2196f3" href="https://edubrain.ai/" target="_blank">🧩 Edubrain AI</a>
+</div><div class="src">📖 Sumber jawaban: Gemini / AI + Wikipedia + Artikel + BUPENA • Photomath, Wolfram, Brainly, dll dibuka lewat tombol di atas (karena jawaban mereka dikunci login)</div>`;
+}
+async function getWikipedia(query){
+try{
+let clean=query.replace(/apa itu|jelaskan|apa yang dimaksud|tolong jelaskan|jelaskan lengkap/gi,'').trim();
+if(clean.length<3) return null;
+let searchUrl="https://id.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(clean)+"&format=json&origin=*&srlimit=1";
+let sr=await fetch(searchUrl); let sj=await sr.json();
+if(!sj.query || !sj.query.search || !sj.query.search.length) return null;
+let title=sj.query.search[0].title;
+let sumUrl="https://id.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(title);
+let r=await fetch(sumUrl); let j=await r.json();
+if(j.extract) return {title:j.title, text:j.extract};
+return null;
+}catch(e){ return null; }
+}
+async function askGemini(val){
+let key=localStorage.getItem('gemini_key');
+let res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key="+key,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:"Kamu adalah Shakira AI, guru SMA Kelas XI yang ramah. Jawab bahasa Indonesia mudah dipahami anak SMA, kasih penjelasan lengkap, poin penting, contoh soal dan pembahasan jika diminta. Pertanyaan: "+val}]}]})});
+let data=await res.json();
+if(data.error) throw new Error(data.error.message);
+return data.candidates[0].content.parts[0].text;
+}
+async function askChatGPT(val){
+let key=localStorage.getItem('openai_key');
+let res=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model:"gpt-4o-mini",messages:[{role:"system",content:"Kamu adalah Shakira AI, guru SMA Kelas XI yang ramah, jawab bahasa Indonesia mudah dipahami anak SMA."},{role:"user",content:val}],temperature:0.7,max_tokens:1000})});
+let data=await res.json(); if(data.error) throw new Error(data.error.message); return data.choices[0].message.content;
+}
+async function askPollinations(val){
+let prompt="Kamu adalah Shakira AI, guru SMA Kelas XI yang ramah. Jawab bahasa Indonesia mudah dipahami anak SMA. Pertanyaan: "+val;
+let res=await fetch("https://text.pollinations.ai/"+encodeURIComponent(prompt));
+let txt=await res.text();
+if(!txt||txt.length<10||txt.toLowerCase().includes('limit')) throw new Error("limit");
+return txt;
+}
+async function send(){
+let input=document.getElementById('q'); let val=input.value.trim(); if(!val) return;
+let chat=document.getElementById('chat');
+chat.innerHTML+=`<div class="msg me">${val}</div>`; input.value='';
+let loadingId='loading-'+Date.now();
+chat.innerHTML+=`<div class="msg bot" id="${loadingId}">Shakira lagi cari dari semua sumber... 🌐 Gemini + Wikipedia + AI + BUPENA... 💭</div>`; chat.scrollTop=chat.scrollHeight;
+try{
+let parts=[]; let sources=[];
+let wikiP=getWikipedia(val);
+let aiP=null;
+if(localStorage.getItem('gemini_key')){ aiP=askGemini(val).catch(()=>null); sources.push("Google Gemini"); }
+else if(localStorage.getItem('openai_key')){ aiP=askChatGPT(val).catch(()=>null); sources.push("ChatGPT"); }
+else { aiP=askPollinations(val).catch(()=>null); sources.push("AI"); }
+let [wiki, ai] = await Promise.all([wikiP, aiP]);
+if(ai) parts.push(ai);
+if(wiki){ parts.push("📚 Menurut Wikipedia ("+wiki.title+"):\n"+wiki.text); sources.push("Wikipedia"); }
+if(parts.length===0) throw new Error("offline");
+let finalText=parts.join("\n\n---\n\n");
+document.getElementById(loadingId).innerHTML=`<b>Shakira AI 💖 (${sources.join(" + ")}):</b><br>${finalText.replace(/\n/g,'<br>')}${buildSourceButtons(val)}`;
+}catch(e){
+document.getElementById(loadingId).innerHTML=`<b>Shakira AI 💖 (Dari Rangkuman BUPENA):</b><br>${offlineAnswer(val).replace(/\n/g,'<br>')}${buildSourceButtons(val)}`;
+}
+chat.scrollTop=chat.scrollHeight;
+}
+updateKeyUI();
+</script>
+</body>
+</html>
